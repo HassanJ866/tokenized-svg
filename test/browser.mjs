@@ -279,16 +279,21 @@ try {
     console.log(`${evidence.title}: ${evidence.changed} pixels differ`);
   }
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await exampleGallery.getByRole('button', { name: 'Show Spectral valley in live preview' }).press('Enter');
-  await page.waitForFunction(() => document.querySelector('#filename').textContent === 'spectral.tokensvg' &&
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const mobileFailedRequests = await trackFailedRequests(mobile);
+  mobile.on('pageerror', error => failures.push(error.message));
+  await mobile.goto(page.url());
+  await mobile.waitForFunction(() => !document.querySelector('#download').disabled);
+  await mobile.getByRole('button', { name: 'Show Spectral valley in live preview' }).press('Enter');
+  await mobile.waitForFunction(() => document.querySelector('#filename').textContent === 'spectral.tokensvg' &&
     !document.querySelector('#download').disabled);
-  await page.locator('#image').evaluate(image => image.decode());
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
-  await checkPreviewInView(page);
-  await checkWrapping(source);
-  await page.screenshot({ path: fileURLToPath(new URL('playground-mobile.png', artifacts)), fullPage: true });
-  assert.deepEqual([...failures, ...failedRequests()], []);
+  await mobile.locator('#image').evaluate(image => image.decode());
+  assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth), 390);
+  await checkPreviewInView(mobile);
+  await checkWrapping(mobile.getByRole('textbox', { name: 'Packed words' }));
+  await mobile.screenshot({ path: fileURLToPath(new URL('playground-mobile.png', artifacts)), fullPage: true });
+  await mobile.close();
+  assert.deepEqual([...failures, ...failedRequests(), ...mobileFailedRequests()], []);
   console.log(`Playground and pixel checks passed in Chromium ${browser.version()}.`);
 } finally {
   await browser?.close();

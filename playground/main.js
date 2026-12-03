@@ -23,6 +23,7 @@ let documentName = initialExample.id;
 let blobUrl;
 let timer;
 let revision = 0;
+let revealRevision;
 let ready = false;
 let loading = false;
 let copyTimer;
@@ -50,8 +51,10 @@ function begin(status, opening = false) {
   return ++revision;
 }
 
-function render() {
-  compiler.postMessage({ revision: begin('Rendering'), packet: source.value, motion: motion.value });
+function render(reveal = false) {
+  const request = begin('Rendering');
+  revealRevision = reveal ? request : undefined;
+  compiler.postMessage({ revision: request, packet: source.value, motion: motion.value });
 }
 
 function showError(message) {
@@ -100,6 +103,13 @@ compiler.addEventListener('message', ({ data }) => {
   get('status').textContent = 'Ready';
   get('live-dot').removeAttribute('data-error');
   setReady(true);
+  if (data.revision === revealRevision) {
+    requestAnimationFrame(() => {
+      if (data.revision === revision && document.activeElement === preview) {
+        preview.scrollIntoView({ block: 'start', behavior: motionPreference.matches ? 'instant' : 'smooth' });
+      }
+    });
+  }
 });
 
 source.addEventListener('input', () => {
@@ -171,13 +181,13 @@ motionPreference.addEventListener('change', () => {
 });
 motion.addEventListener('change', () => { if (source.value && !loading) render(); });
 
-async function loadExample(example) {
+async function loadExample(example, reveal = false) {
   const request = begin('Loading example', true);
   try {
     const text = await sources['../examples/' + example.id + '.tokensvg']();
     if (request !== revision) return;
     showPacket(text, example.id, example.id);
-    render();
+    render(reveal);
   } catch {
     if (request === revision) showError('Could not load ' + example.title + '.');
   }
@@ -196,9 +206,8 @@ const exampleCards = mountGallery(get('examples'), (example, { caption, descript
   card.setAttribute('aria-controls', preview.id);
   caption.append(exampleAction.content.cloneNode(true));
   card.addEventListener('click', () => {
-    loadExample(example);
     preview.focus({ preventScroll: true });
-    preview.scrollIntoView({ block: 'start', behavior: motionPreference.matches ? 'auto' : 'smooth' });
+    loadExample(example, true);
   });
   return card;
 });
