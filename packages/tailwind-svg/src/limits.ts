@@ -1,0 +1,17 @@
+export const limits = Object.freeze({
+  inputCodeUnits: 1_048_576,
+  inputBytes: 4_194_304,
+  inputDepth: 128,
+  inputNodes: 20_000,
+  outputCodeUnits: 4_194_304,
+  generatedDefinitions: 512,
+  generatedNodes: 16_384,
+  filterPrimitives: 8_192,
+  filterPrimitivesPerGraph: 96,
+  referenceDepth: 256,
+  expandedReferences: 250_000,
+  tokenVisitsPerElement: 4_096,
+  tokenVisitsPerDocument: 100_000,
+  shortcutDepth: 32,
+  motionGroups: 512,
+} as const);

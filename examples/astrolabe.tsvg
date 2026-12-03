@@ -1,0 +1,34 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Gilded astrolabe</title>
+  <rect id="case" class="size-720 h-480 gradient-[#292840,#101421,#080a12] light-top-left"/>
+  <g id="engraving" fill="none" stroke="#ada1df" opacity=".23">
+    <path d="M37 69V37H69m582 0h32v32m0 342v32h-32m-582 0H37v-32"/>
+    <ellipse cx="360" cy="235" rx="279" ry="155" transform="rotate(-13 360 235)" stroke-dasharray="2 7"/>
+    <ellipse cx="360" cy="235" rx="279" ry="155" transform="rotate(13 360 235)"/>
+    <path d="M79 235h562M360 38v397" stroke-dasharray="2 9"/>
+  </g>
+  <g id="instrument">
+    <circle id="bezel" class="x-360 y-235 r-155 material-gold shadow-lift"/>
+    <circle class="x-360 y-235 r-150 fill-none stroke-[#ffdf94] opacity-62"/>
+    <circle id="dial" class="x-360 y-235 r-137 material-obsidian light-top-left shadow-inset"/>
+    <circle class="x-360 y-235 r-128 fill-none stroke-[#e6b565] stroke-width-8 opacity-80"
+      stroke-dasharray="1 9.05"/>
+    <circle class="x-360 y-235 r-116 fill-none stroke-[#dcb878] opacity-52"/>
+    <circle class="x-360 y-235 r-91 fill-none stroke-[#dcb878] opacity-26"/>
+    <ellipse cx="360" cy="235" class="rx-106 ry-42 fill-none stroke-[#e2bd82] opacity-36"
+      transform="rotate(-30 360 235)"/>
+    <ellipse cx="360" cy="235" class="rx-106 ry-42 fill-none stroke-[#e2bd82] opacity-36"
+      transform="rotate(30 360 235)"/>
+    <path d="M360 117V353M242 235H478" stroke="#d7a866" opacity=".38"/>
+    <path id="needle" d="M360 133l18 84 78 18-78 18-18 84-18-84-78-18 78-18Z"
+      class="material-gold light-top-left shadow-contact"/>
+    <path d="M360 144v91h85l-75 10-10 82v-92h-86l76-10Z" fill="#ffdd9b" opacity=".32"/>
+    <circle class="x-360 y-235 r-15 material-chrome shadow-contact"/>
+    <circle class="x-360 y-235 r-7 material-gold"/>
+  </g>
+  <g id="markers" class="fill-[#f3cf86]">
+    <path d="M105 235l8-5 8 5-8 5zm494 0 8-5 8 5-8 5z"/>
+    <circle class="x-552 y-141 r-3"/>
+    <circle class="x-168 y-329 r-3"/>
+  </g>
+</svg>

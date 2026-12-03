@@ -1,0 +1,39 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Material studies</title>
+  <rect class="w-720 h-480 gradient-[#282942,#111421] light-top"/>
+  <g id="gold">
+    <rect class="x-56 y-63 w-174 h-143 rounded-16 gradient-[#3e3542,#1c1c2a]"/>
+    <circle u="dot-143,132,49 opal highlight-rim lift"/>
+  </g>
+  <g id="glass">
+    <rect class="x-273 y-63 w-174 h-143 rounded-16 gradient-[#334968,#181934]"/>
+    <path d="M300 156l116-70M307 177l113-69" stroke="#9c8cff" stroke-width="8" opacity=".4"/>
+    <circle u="dot-360,132,49 enamel tl roughness-17 soft"/>
+    <ellipse cx="344" cy="109" rx="15" ry="5" transform="rotate(-32 344 109)" fill="#effaff" opacity=".83"/>
+  </g>
+  <g id="steel">
+    <rect class="x-490 y-63 w-174 h-143 rounded-16 gradient-[#344057,#1b1e2d]"/>
+    <rect u="box-520,91,114,80,10 anodized-metal lt highlight-strip roughness-22 lift"/>
+  </g>
+  <g id="wood">
+    <rect class="x-56 y-260 w-174 h-143 rounded-16 gradient-[#3b2a34,#231e2b]"/>
+    <rect u="box-83,288,120,80,10 marble lt bevel-soft lift"/>
+  </g>
+  <g id="leather">
+    <rect class="x-273 y-260 w-174 h-143 rounded-16 gradient-[#42303a,#201b29]"/>
+    <rect u="box-300,288,120,80,10 rubber bevel-hard occlusion-contact lift"/>
+    <rect u="box-307,295,106,66,6 f-none stroke-[#b4b1c0] o-37" stroke-dasharray="2 3"/>
+  </g>
+  <g id="fabric">
+    <rect class="x-490 y-260 w-174 h-143 rounded-16 gradient-[#343653,#1b2032]"/>
+    <rect u="box-517,288,120,80,10 satin lt roughness-48 lift"/>
+  </g>
+  <g fill="#e1dceb" font-size="12" font-family="sans-serif" letter-spacing="3" text-anchor="middle">
+    <text x="143" y="229">OPAL</text>
+    <text x="360" y="229">ENAMEL</text>
+    <text x="577" y="229">ANODIZED METAL</text>
+    <text x="143" y="426">MARBLE</text>
+    <text x="360" y="426">RUBBER</text>
+    <text x="577" y="426">SATIN</text>
+  </g>
+</svg>

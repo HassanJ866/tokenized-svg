@@ -1,0 +1,71 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Deep signal</title>
+  <rect id="water" class="w-720 h-480 radial-[#193452,#14213f,#080d21,#050917] light-top-left"/>
+  <ellipse id="bloom" cx="334" cy="176" rx="151" ry="113" class="fill-[#546cff] opacity-22 blur-46"/>
+  <ellipse cx="451" cy="326" rx="107" ry="82" class="fill-[#6534a5] opacity-16 blur-40"/>
+  <g id="plankton" class="fill-[#a9eaff] opacity-45">
+    <circle class="x-109 y-124 r-1.6"/><circle class="x-155 y-94 r-.9"/>
+    <circle class="x-190 y-65 r-1.4"/><circle class="x-124 y-272 r-1.2"/>
+    <circle class="x-199 y-313 r-1.8"/><circle class="x-243 y-388 r-1"/>
+    <circle class="x-483 y-82 r-1.3"/><circle class="x-498 y-239 r-1.6"/>
+    <circle class="x-544 y-171 r-1"/><circle class="x-597 y-122 r-1.9"/>
+    <circle class="x-580 y-327 r-1.2"/><circle class="x-627 y-359 r-1.3"/>
+    <circle class="x-522 y-420 r-1.5"/><circle class="x-384 y-439 r-1"/>
+    <path d="M88 199l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5ZM645 242l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+  </g>
+  <g id="jellyfish" class="rotate-[-13,350,193]" u="a-float ms-4200 n-loop">
+    <g id="fine-tentacles" fill="none" stroke="url(#filament)" stroke-width="1.25" stroke-linecap="round"
+      class="glow-[#785bff]">
+      <path d="M211 210c-24 50 24 61 19 124-3 46-42 74-11 110"/>
+      <path d="M234 218c-22 60 17 74 9 115-10 51 9 79 42 100"/>
+      <path d="M254 219c15 32-19 68-7 109 10 34 47 54 38 92"/>
+      <path d="M277 222c-25 59 59 74 35 128-17 37-8 65 26 89"/>
+      <path d="M300 226c16 33-1 57 24 98 18 31 36 61 9 108"/>
+      <path d="M330 225c-9 49 37 63 26 105-10 35 53 72 38 111"/>
+      <path d="M352 224c40 50-7 66 40 122 24 29 44 31 45 77"/>
+      <path d="M376 220c7 41 59 79 49 112-9 31 30 48 46 78"/>
+      <path d="M400 216c-2 48 70 70 56 113-13 39 5 72 45 93"/>
+      <path d="M427 208c-1 52 72 67 63 115-7 42 38 50 42 83"/>
+      <path d="M451 204c30 42 81 63 81 116-1 39 17 52 46 66"/>
+    </g>
+    <g id="oral-arms" fill="url(#ribbon)">
+      <path d="M280 216c-21 34-28 55 5 81 16 13 32 28 17 52-14 23 7 50 36 66-26-26-31-45-19-64 17-28 2-47-21-66-26-24-16-45 0-67Z"/>
+      <path d="M319 218c26 41-15 69 17 94 32 25 16 47 11 65-7 25 21 41 41 55-16-20-32-37-23-56 12-29 17-47-11-71-25-24 17-48-13-87Z"/>
+      <path d="M362 215c-4 37 13 59 37 68 23 8 42 23 29 41-17 22 5 59 26 72-14-26-27-48-11-69 19-25-4-47-34-59-22-9-33-29-28-54Z"/>
+    </g>
+    <path id="bell" d="M201 198C205 138 252 92 306 81c62-13 126 8 155 56 15 24 22 44 18 58-8 30-73 47-144 47-72 0-136-16-134-44Z"
+      class="radial-[#ccfaff,#78c4f6,#6464bb,#302b72] light-top-left opacity-84 glow-[#6683ff]"/>
+    <path id="bell-shadow" d="M206 197c25-25 76-36 130-32 58 4 105 13 140 30-7 22-69 42-140 42-75 0-128-15-130-40Z"
+      class="gradient-[#c7f7ff,#6a6ccf,#342358] light-top opacity-82"/>
+    <g id="bell-ribs" fill="none" stroke="#dcf8ff" stroke-width="1.4" class="mask-fade-b opacity-46">
+      <path d="M226 196c10-38 44-81 101-96M252 207c7-51 37-94 81-105M284 214c0-49 14-92 54-111M318 217c-2-42 12-89 25-113M352 216c13-41 11-90-4-111M388 215c12-46-11-94-35-108M425 208c7-36-16-78-63-105M452 195c-6-40-32-73-87-92"/>
+    </g>
+    <path id="upper-light" d="M218 174c13-41 64-77 115-80 51-3 91 15 114 40-30-22-74-29-111-25-52 6-88 30-118 65Z"
+      class="gradient-[#efffff,#a9ddff,#8578dc] opacity-60"/>
+    <path id="frill" d="M201 198c9 12 16 3 24 15 7 10 19 3 28 13 10 10 23 1 36 9 10 6 22 0 36 3 11 3 23-3 36-1 13 1 24-5 36-5 11 1 20-8 33-7 11 0 18-11 29-11 10 0 18-9 20-19"
+      fill="none" stroke="#bef6ff" stroke-width="3.3" stroke-linecap="round" class="glow-[#80adff]"/>
+    <path d="M214 198c36-18 83-19 116-19 61 1 114 10 136 21"
+      fill="none" stroke="#f4d0ff" stroke-width="2" opacity=".69"/>
+    <g id="bell-sparks" class="fill-[#e6fbff] opacity-78">
+      <circle class="x-236 y-178 r-2"/><circle class="x-251 y-160 r-1.5"/>
+      <circle class="x-276 y-150 r-2"/><circle class="x-292 y-171 r-1.1"/>
+      <circle class="x-323 y-133 r-1.8"/><circle class="x-347 y-152 r-1.3"/>
+      <circle class="x-375 y-141 r-1.5"/><circle class="x-400 y-159 r-2"/>
+      <circle class="x-421 y-175 r-1.2"/><circle class="x-443 y-186 r-1.5"/>
+    </g>
+  </g>
+  <defs>
+    <linearGradient id="filament" x1="0" y1="170" x2="0" y2="456" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bff9ff"/>
+      <stop offset=".42" stop-color="#88a4ff" stop-opacity=".85"/>
+      <stop offset=".73" stop-color="#e184ed" stop-opacity=".67"/>
+      <stop offset="1" stop-color="#ff9ab6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="265" y1="200" x2="440" y2="426" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d7faff" stop-opacity=".87"/>
+      <stop offset=".38" stop-color="#a88fff" stop-opacity=".65"/>
+      <stop offset=".77" stop-color="#d379de" stop-opacity=".47"/>
+      <stop offset="1" stop-color="#cf6ccf" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
