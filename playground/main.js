@@ -1,38 +1,23 @@
 import { groupUtilities, utilityManifest } from 'tailwind-svg/manifest';
+import { examples, mountGallery } from '../landing/example-gallery.js';
+import { isPacked } from '../packages/tailwind-svg/src/packed-format.ts';
+import defaultSource from '../examples/deep-signal.tsvg?raw';
 import { formatSvg } from './format-svg.js';
-import deepSignal from '../examples/deep-signal.tsvg?raw';
-import prism from '../examples/prism.tsvg?raw';
-import koi from '../examples/koi.tsvg?raw';
-import arc from '../examples/arc.tsvg?raw';
-import materials from '../examples/materials.tsvg?raw';
-import spectral from '../examples/spectral.tsvg?raw';
-import deepSignalImage from '../examples/deep-signal.svg';
-import prismImage from '../examples/prism.svg';
-import koiImage from '../examples/koi.svg';
-import arcImage from '../examples/arc.svg';
-import materialsImage from '../examples/materials.svg';
-import spectralImage from '../examples/spectral.svg';
-import './style.css';
 
-const examples = [
-  { id: 'deep-signal', title: 'Deep signal', description: 'Bioluminescent jellyfish', source: deepSignal, image: deepSignalImage },
-  { id: 'prism', title: 'Prism No. 7', description: 'Studio-lit glass and reflections', source: prism, image: prismImage },
-  { id: 'koi', title: 'Ink and ember', description: 'Koi on textured paper', source: koi, image: koiImage },
-  { id: 'spectral', title: 'Spectral valley', description: 'Grain, glow, and layered masks', source: spectral, image: spectralImage },
-  { id: 'arc', title: 'Arc Studio headphones', description: 'Anodized metal, rubber, and marble', source: arc, image: arcImage },
-  { id: 'materials', title: 'Material studies', description: 'Six surfaces under light', source: materials, image: materialsImage },
-];
+const sources = import.meta.glob(['../examples/*.tsvg', '!../examples/deep-signal.tsvg'], { import: 'default', query: '?raw' });
+const requestedExample = new URLSearchParams(location.search).get('example');
 const get = id => document.getElementById(id);
 const source = get('source');
 const output = get('output');
 const image = get('image');
 const editors = [source, output].map(field => {
   const panel = get(`${field.id}-panel`);
-  return { field, highlight: panel.querySelector('pre'), gutter: panel.querySelector('.gutter') };
+  return { field, highlight: panel.querySelector('pre') };
 });
 const error = get('error');
 const download = get('download');
 const copy = get('copy');
+const packButton = get('pack');
 const motion = get('motion');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const tabs = [get('source-tab'), get('output-tab')];
@@ -40,57 +25,139 @@ const encoder = new TextEncoder();
 const parser = new DOMParser();
 const compiler = new Worker(new URL('./compiler-worker.js', import.meta.url), { type: 'module' });
 let activeTab = 0;
-let activeExample = examples[0];
+let activeExample = examples.find(example => example.id === requestedExample) ?? examples.find(example => example.id === 'deep-signal');
 let blobUrl;
+let pendingExample;
+let pendingOutput;
 let timer;
 let valid = false;
 let revision = 0;
+let highlightFrame;
 
 const formatBytes = text => {
   const bytes = encoder.encode(text).length;
   return bytes >= 1000 ? `${(bytes / 1000).toFixed(1)} kB` : `${bytes} B`;
 };
 
-function syncScroll({ field, highlight, gutter }) {
+function syncScroll({ field, highlight }) {
   highlight.scrollTop = field.scrollTop;
-  highlight.scrollLeft = field.scrollLeft;
-  gutter.scrollTop = field.scrollTop;
+}
+
+function fitHighlight(editor) {
+  const { field, highlight } = editor;
+  if (highlight.hidden || !field.clientWidth) return;
+  // Match the textarea's wrap width after the browser reserves room for its scrollbar.
+  highlight.style.insetInlineEnd = `${field.offsetWidth - field.clientWidth}px`;
+  syncScroll(editor);
+}
+
+function highlightFits(text) {
+  if (text.length > 32_000) return false;
+  let newline = -1;
+  for (let line = 0; line < 500; line++) {
+    newline = text.indexOf('\n', newline + 1);
+    if (newline === -1) return true;
+  }
+  return false;
 }
 
 function colorize(editor) {
-  const { field, highlight, gutter } = editor;
+  const { field, highlight } = editor;
   const text = field.value;
+  // Keep the native textarea responsive when a large paste would create thousands of spans.
+  const plain = !highlightFits(text);
+  highlight.hidden = plain;
+  field.toggleAttribute('data-plain', plain);
+  if (plain) {
+    highlight.replaceChildren();
+    updateEditorMeta();
+    return;
+  }
   const fragment = document.createDocumentFragment();
+  function newLine() {
+    const row = document.createElement('span');
+    row.className = 'code-line';
+    fragment.append(row);
+    return row;
+  }
+  let line = newLine();
+  function append(text, className) {
+    for (const [index, segment] of text.split('\n').entries()) {
+      if (index) line = newLine();
+      if (!segment) continue;
+      if (!className) {
+        line.append(segment);
+        continue;
+      }
+      const span = document.createElement('span');
+      span.className = className;
+      span.textContent = segment;
+      line.append(span);
+    }
+  }
+
   const tokens = /<!--[^]*?-->|<\/?[\w:-]+|(?<=[\s\n])[\w:-]+(?=\s*=)|"[^"]*"|'[^']*'|\/>|>/gu;
   let end = 0;
   for (const token of text.matchAll(tokens)) {
     const value = token[0];
-    fragment.append(text.slice(end, token.index));
-    const span = document.createElement('span');
-    span.className = value.startsWith('<!--') ? 'syntax-comment' :
+    append(text.slice(end, token.index));
+    const className = value.startsWith('<!--') ? 'syntax-comment' :
       /^[<\/>]/u.test(value) ? 'syntax-tag' : /^['"]/u.test(value) ? 'syntax-value' : 'syntax-attr';
-    span.textContent = value;
-    fragment.append(span);
+    append(value, className);
     end = token.index + value.length;
   }
-  fragment.append(text.slice(end), '\n');
+  append(text.slice(end));
   highlight.replaceChildren(fragment);
-  const lines = text.split('\n').length;
-  gutter.textContent = Array.from({ length: lines }, (_, index) => index + 1).join('\n');
-  syncScroll(editor);
-  get('code-size').textContent = formatBytes(editors[activeTab].field.value);
+  fitHighlight(editor);
+  updateEditorMeta();
+}
+
+function scheduleSourceHighlight() {
+  if (highlightFrame !== undefined) return;
+  highlightFrame = requestAnimationFrame(() => {
+    highlightFrame = undefined;
+    colorize(editors[0]);
+  });
+}
+
+function showOutput() {
+  if (!pendingOutput) return;
+  const formatted = formatSvg(pendingOutput);
+  pendingOutput = undefined;
+  if (formatted === output.value) return;
+  output.value = formatted;
+  colorize(editors[1]);
 }
 
 function fileName(extension) {
-  return `${activeExample.id}.${extension}`;
+  const packed = extension === 'tsvg' && isPacked(source.value) ? '.packed' : '';
+  return `${activeExample.id}${packed}.${extension}`;
 }
 
-function render() {
-  clearTimeout(timer);
+function updateEditorMeta() {
+  get('filename').textContent = fileName(activeTab === 0 ? 'tsvg' : 'svg');
+  get('code-size').textContent = formatBytes(editors[activeTab].field.value);
+}
+
+function updatePackButton() {
+  const packed = isPacked(source.value);
+  packButton.textContent = packed ? 'Unpack' : 'Pack';
+  packButton.title = packed ? 'Restore editable TSVG' : 'Pack TSVG for sharing with fewer tokens';
+  packButton.disabled = !source.value.trim();
+}
+
+function markPending(status) {
   valid = false;
   download.disabled = true;
   copy.disabled = activeTab === 1;
-  get('status').textContent = 'Compiling';
+  get('status').textContent = status;
+}
+
+function render() {
+  if (pendingExample) return;
+  clearTimeout(timer);
+  updatePackButton();
+  markPending('Compiling');
   compiler.postMessage({ revision: ++revision, source: source.value, motion: motion.value });
 }
 
@@ -108,6 +175,19 @@ function showError(message) {
 compiler.addEventListener('error', event => showError(event.message || 'The compiler could not start.'));
 compiler.addEventListener('message', ({ data }) => {
   if (data.revision !== revision) return;
+  if (data.operation) {
+    updatePackButton();
+    if (!data.ok) {
+      showError(data.diagnostics[0].message);
+      return;
+    }
+    source.value = data.operation === 'unpack' ?
+      formatSvg(parser.parseFromString(data.source, 'image/svg+xml').documentElement) : data.source;
+    source.scrollTop = 0;
+    scheduleSourceHighlight();
+    render();
+    return;
+  }
   if (!data.ok) {
     const { message, location } = data.diagnostics[0];
     showError(location ? `Line ${location.line}, column ${location.column} · ${message}` : message);
@@ -123,8 +203,8 @@ compiler.addEventListener('message', ({ data }) => {
     blobUrl = URL.createObjectURL(new Blob([data.svg], { type: 'image/svg+xml' }));
     image.src = blobUrl;
     if (previousUrl) URL.revokeObjectURL(previousUrl);
-    output.value = formatSvg(svg);
-    colorize(editors[1]);
+    pendingOutput = svg;
+    if (activeTab === 1) showOutput();
     valid = true;
     error.hidden = true;
     source.removeAttribute('aria-invalid');
@@ -141,11 +221,12 @@ function setTab(index, focus = false) {
     tab.tabIndex = i === index ? 0 : -1;
     get(tab.getAttribute('aria-controls')).hidden = i !== index;
   }
-  get('filename').textContent = fileName(index === 0 ? 'tsvg' : 'svg');
-  get('code-size').textContent = formatBytes(editors[index].field.value);
+  if (index === 1) showOutput();
+  updateEditorMeta();
   copy.disabled = index === 1 && !valid;
+  packButton.hidden = index === 1;
   if (focus) tabs[index].focus();
-  syncScroll(editors[index]);
+  fitHighlight(editors[index]);
 }
 
 for (const [i, tab] of tabs.entries()) {
@@ -158,16 +239,26 @@ for (const [i, tab] of tabs.entries()) {
   });
 }
 
-for (const editor of editors) editor.field.addEventListener('scroll', () => syncScroll(editor));
+const editorResize = new ResizeObserver(() => editors.forEach(fitHighlight));
+for (const editor of editors) {
+  editorResize.observe(editor.field);
+  editor.field.addEventListener('scroll', () => syncScroll(editor));
+}
 source.addEventListener('input', () => {
+  pendingExample = undefined;
   revision++;
-  valid = false;
-  colorize(editors[0]);
+  updatePackButton();
+  scheduleSourceHighlight();
   clearTimeout(timer);
-  download.disabled = true;
-  copy.disabled = activeTab === 1;
-  get('status').textContent = 'Compiling';
+  markPending('Compiling');
   timer = setTimeout(render, 150);
+});
+
+packButton.addEventListener('click', () => {
+  clearTimeout(timer);
+  packButton.disabled = true;
+  const operation = isPacked(source.value) ? 'unpack' : 'pack';
+  compiler.postMessage({ revision: ++revision, source: source.value, operation });
 });
 
 download.addEventListener('click', () => {
@@ -207,52 +298,75 @@ motionPreference.addEventListener('change', () => {
 });
 motion.addEventListener('change', render);
 
-const exampleList = get('example-list');
-function loadExample(example) {
+async function loadExample(example) {
+  clearTimeout(timer);
+  revision++;
+  const request = {};
+  pendingExample = request;
+  markPending('Loading example');
+  packButton.disabled = true;
+  let text;
+  try {
+    text = example.id === 'deep-signal' ? defaultSource : await sources[`../examples/${example.id}.tsvg`]();
+  } catch {
+    if (pendingExample !== request) return;
+    pendingExample = undefined;
+    updatePackButton();
+    showError(`Could not load ${example.title}.`);
+    return;
+  }
+  if (pendingExample !== request) return;
+  pendingExample = undefined;
   activeExample = example;
-  source.value = example.source.trimEnd();
+  source.value = text.trimEnd();
   source.scrollTop = 0;
-  source.scrollLeft = 0;
-  for (const card of exampleList.children) card.setAttribute('aria-pressed', String(card.dataset.example === example.id));
+  for (const [id, card] of exampleCards) card.setAttribute('aria-pressed', String(id === example.id));
   setTab(0);
-  colorize(editors[0]);
+  scheduleSourceHighlight();
   render();
 }
-for (const example of examples) {
+const preview = get('live-preview');
+const exampleAction = get('example-action');
+const exampleCards = mountGallery(get('examples'), (example, { caption, description, savings }) => {
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'example';
-  card.dataset.example = example.id;
-  const thumb = new Image(84, 56);
-  thumb.src = example.image;
-  thumb.alt = '';
-  const caption = document.createElement('span');
-  const name = document.createElement('strong');
-  name.textContent = example.title;
-  const description = document.createElement('small');
-  description.textContent = example.description;
-  caption.append(name, description);
-  card.append(thumb, caption);
-  card.addEventListener('click', () => loadExample(example));
-  exampleList.append(card);
-}
+  description.hidden = true;
+  description.id = `example-${example.id}-description`;
+  savings.id = `example-${example.id}-savings`;
+  card.setAttribute('aria-label', `Show ${example.title} in live preview`);
+  card.setAttribute('aria-describedby', `${description.id} ${savings.id}`);
+  card.setAttribute('aria-controls', preview.id);
+  caption.append(exampleAction.content.cloneNode(true));
+  card.addEventListener('click', () => {
+    loadExample(example);
+    preview.focus({ preventScroll: true });
+    preview.scrollIntoView({ block: 'start', behavior: motionPreference.matches ? 'auto' : 'smooth' });
+  });
+  return card;
+});
 
 const reference = get('reference');
-get('open-reference').addEventListener('click', () => reference.showModal());
-const groups = groupUtilities([...utilityManifest.families, ...utilityManifest.compact.geometry]);
-for (const group of groups) {
-  const section = document.createElement('section');
-  const title = document.createElement('h3');
-  title.textContent = group.name;
-  const items = document.createElement('ul');
-  for (const utility of group.utilities) {
-    const item = document.createElement('li');
-    const code = document.createElement('code');
-    code.textContent = utility;
-    item.append(code);
-    items.append(item);
+get('open-reference').addEventListener('click', () => {
+  const body = get('reference-body');
+  if (!body.hasChildNodes()) {
+    const groups = groupUtilities([...utilityManifest.families, ...utilityManifest.compact.geometry]);
+    for (const group of groups) {
+      const section = document.createElement('section');
+      const title = document.createElement('h3');
+      title.textContent = group.name;
+      const items = document.createElement('ul');
+      for (const utility of group.utilities) {
+        const item = document.createElement('li');
+        const code = document.createElement('code');
+        code.textContent = utility;
+        item.append(code);
+        items.append(item);
+      }
+      section.append(title, items);
+      body.append(section);
+    }
   }
-  section.append(title, items);
-  get('reference-body').append(section);
-}
-loadExample(examples[0]);
+  reference.showModal();
+});
+loadExample(activeExample);

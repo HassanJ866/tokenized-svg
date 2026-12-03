@@ -1,0 +1,30 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Form in Motion</title>
+  <desc>An editorial poster of progressive angular forms with a tightly aligned typographic grid.</desc>
+  <defs>
+    <path id="motion-unit" d="M0 0h130L0 130Z"/>
+    <pattern id="register" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0h32" fill="none" stroke="#aaa896" stroke-width=".6"/></pattern>
+  </defs>
+  <rect u="box-0,0,720,480 f-[#f1ead7]"/>
+  <rect x="36" y="34" width="648" height="322" fill="url(#register)"/>
+  <path d="M36 34h648v322H36Z" fill="none" stroke="#262321" stroke-width="1"/>
+  <g id="kinetic-modules" transform="translate(40 43)">
+    <use href="#motion-unit" transform="translate(0 0) scale(2.35)" fill="#f46236" u="mv-0,9 ms-2400 n-loop"/>
+    <use href="#motion-unit" transform="translate(199 0) scale(2.35)" fill="#222323" u="mv-0,9 ms-2400 d-350 n-loop"/>
+    <use href="#motion-unit" transform="translate(390 0) scale(1.86)" fill="#f46236" u="mv-0,9 ms-2400 d-700 n-loop"/>
+    <path d="M306 306h309V72Z" fill="#24695f"/>
+    <path d="M210 306h94l312-239v-15Z" fill="#f1ead7"/>
+    <path d="M0 306 627 0M306 308 627 69" fill="none" stroke="#1b1b19" stroke-width="1.1"/>
+    <circle cx="113" cy="105" r="13" fill="#f1ead7"/>
+    <circle cx="323" cy="80" r="13" fill="#f1ead7"/>
+    <circle cx="520" cy="48" r="13" fill="#222323"/>
+  </g>
+  <g id="wordmark" fill="#222323" font-family="Helvetica, Arial, sans-serif" font-weight="800">
+    <text x="35" y="438" font-size="72" textLength="563" lengthAdjust="spacingAndGlyphs">FORM IN MOTION</text>
+    <text x="683" y="438" text-anchor="end" font-size="38">03</text>
+  </g>
+  <g font-family="Courier New, monospace" font-size="11" fill="#222323" letter-spacing="1.7">
+    <text x="38" y="25">STUDIES IN VISUAL RHYTHM</text><text x="680" y="25" text-anchor="end">FORM SERIES</text>
+    <text x="39" y="465">DIRECTION / PROGRESSION / INTERVAL</text>
+  </g>
+</svg>

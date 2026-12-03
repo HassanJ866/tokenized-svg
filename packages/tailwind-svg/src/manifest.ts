@@ -1,6 +1,7 @@
 import { family, presets, type UtilityFamily } from './catalog.js';
 import { easings, transformMotions } from './motion.js';
 import { visualFamilies } from './visual.js';
+import { packedFormat } from './packed-format.js';
 
 const geometry = [
   family('canvas', 'Geometry', 'canvas-<size|widthxheight>', 'Set SVG dimensions and viewBox.', ['canvas-512', 'canvas-720x480']),
@@ -17,6 +18,7 @@ const geometry = [
 ];
 const motion = [
   presets('motion', 'Motion', 'Animate a transform or draw a stroked path.', [...transformMotions, 'draw', 'none']),
+  family('motion-drift', 'Motion', 'motion-drift-[<x>,<y>]', 'Glide by a local offset and return to the starting position.', ['motion-drift-[18,-6]']),
   family('motion-duration', 'Motion', 'motion-duration-<100..30000>', 'Set the animation duration in milliseconds.', ['motion-duration-1800']),
   family('motion-delay', 'Motion', 'motion-delay-<0..10000>', 'Set the start delay in milliseconds.', ['motion-delay-100']),
   family('motion-repeat', 'Motion', 'motion-repeat-<1..10|loop>', 'Set a finite number of plays or loop explicitly.', ['motion-repeat-2', 'motion-repeat-loop']),
@@ -37,7 +39,7 @@ const aliases = Object.freeze({
 } as Readonly<Record<string, string>>);
 const prefixes = Object.freeze({
   m: 'material', l: 'light', t: 'texture', sh: 'shadow', g: 'gradient', rg: 'radial',
-  f: 'fill', o: 'opacity', sw: 'stroke-width', a: 'motion', ms: 'motion-duration',
+  f: 'fill', o: 'opacity', sw: 'stroke-width', a: 'motion', mv: 'motion-drift', ms: 'motion-duration',
   d: 'motion-delay', n: 'motion-repeat', e: 'motion-ease',
 } as Readonly<Record<string, string>>);
 
@@ -47,6 +49,7 @@ const freezeFamilies = (families: readonly UtilityFamily[]) => Object.freeze(fam
 
 export const utilityManifest = Object.freeze({
   schemaVersion: 1,
+  packed: packedFormat,
   families: freezeFamilies([...geometry, ...visualFamilies, ...motion]),
   compact: Object.freeze({
     attribute: 'u',

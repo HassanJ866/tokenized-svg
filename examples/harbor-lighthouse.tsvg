@@ -1,0 +1,43 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Harbor Lighthouse</title>
+  <desc>A red-striped isometric lighthouse on layered rock above a turquoise harbor.</desc>
+  <rect u="box-0,0,720,480 f-[#dcebea]"/>
+  <path d="M56 202 292 84 629 237 417 394Z" fill="none" stroke="#a9c9c7" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M115 341 344 228 629 326 404 455Z" fill="#537d86" opacity=".2"/>
+  <g id="water-platform">
+      <polygon points="113,288.5 360,412 360,431 113,307.5" fill="#558f96"/>
+      <polygon points="607,288.5 360,412 360,431 607,307.5" fill="#457e86"/>
+      <polygon points="360,165 607,288.5 360,412 113,288.5" fill="#80c6c1"/>
+    </g>
+  <path d="m154 284 211-104 206 105-210 106Z" fill="none" stroke="#bce3d6" stroke-width="1.4"/>
+  <path d="m169 315 25-13m12 16 24-12m247 19 29-15m-4 27 38-19m-203 50 18-9m-155-78 27-13" fill="none" stroke="#e9f4d8" stroke-width="2.4" stroke-linecap="round"/>
+  <g id="rocks">
+    <path d="m239 245 106-51 136 64-5 41-109 57-126-60Z" fill="#688986"/>
+    <path d="m239 245 128 46v65l-126-60Z" fill="#829887"/>
+    <path d="m239 245 106-51 136 64-114 57Z" fill="#a2b39b"/>
+    <path d="m250 240 72-37 113 35 20 25-107 43-82-37Z" fill="#748a84"/>
+    <path d="m250 240 72-37 113 35-96 47Z" fill="#aebba0"/>
+    <path d="M266 269 339 285v22l-73-38Z" fill="#6d8784"/>
+    <path d="M339 285 435 238l20 25-107 43Z" fill="#879784"/>
+    <path d="M310 245 355 221l36 19-43 26Z" fill="#e6dcc0"/>
+  </g>
+  <g id="lighthouse">
+    <path d="m312 267 15-149 32-19 35 18 15 150-47 26Z" fill="#ede5d0"/>
+    <path d="m359 127 35-10 15 150-47 26Z" fill="#bcbab2"/>
+    <path d="m324 139 35 12 38-15 3 33-39 17-39-15Zm-6 59 43 17 42-19 3 31-44 21-46-17Z" fill="#cd6b5b"/>
+    <path d="m359 151 38-15 3 33-39 17zm2 64 42-19 3 31-44 21z" fill="#a45757"/>
+    <path d="M330 124 359 138 390 121 397 112l-7-11-34-16-37 17-7 11Z" fill="#6a6f75"/>
+    <path d="m327 107 3-37 26-13 27 13 4 37-30 13Z" fill="#475f67"/>
+    <path d="m332 77 22 10v24l-23-10Zm26 10 23-11 3 25-26 10Z" fill="#f4d889"/>
+    <path d="m338 83 11 5v17l-12-5m25-10 12-6v15l-12 5" fill="#fae8ae" u="a-pulse ms-2400 n-loop motion-origin-[355,94]"/>
+    <path d="M322 72 354 39l37 33-32 15Z" fill="#b86158"/>
+    <path d="m354 39 37 33-32 15-3-13Z" fill="#964c50"/>
+    <path d="M354 39v-7" stroke="#485866" stroke-width="3" stroke-linecap="round"/>
+    <path d="m334 243 14 6 2 32-18-8Z" fill="#718489"/>
+  </g>
+  <g id="skiff" u="mv-7,-3 ms-3200 n-loop">
+    <path d="m460 335 38-18 17 3-6 9-35 18Z" fill="#edd2a1"/>
+    <path d="m460 335 14 12 35-18-3 7-33 17-10-8Z" fill="#867181"/>
+    <path d="m474 337 28-14m-12 1 2 13" fill="none" stroke="#987654" stroke-width="1.5"/>
+  </g>
+</svg>

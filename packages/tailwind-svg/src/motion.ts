@@ -8,22 +8,28 @@ export const transformMotions = ['float', 'spin', 'sway', 'pulse', 'bounce'] as 
 export const easings = ['linear', 'in', 'out', 'in-out'] as const;
 type TransformMotion = typeof transformMotions[number];
 type Easing = typeof easings[number];
-type Origin = readonly [number, number];
+type Vector = readonly [number, number];
 
 export interface Motion {
-  transform?: TransformMotion;
+  transform?: TransformMotion | Vector;
   draw?: boolean;
   duration?: number;
   delay?: number;
   repeat?: number | 'loop';
   easing?: Easing;
-  origin?: Origin;
+  origin?: Vector;
 }
 
 function integer(value: string, label: string, min: number, max: number) {
   const parsed = Number(numberValue(value, label, min, max));
   if (!Number.isInteger(parsed)) throw new Error(`${label} expects an integer.`);
   return parsed;
+}
+
+function vector(value: string, label: string): Vector {
+  const coordinates = value.split(',');
+  if (coordinates.length !== 2) throw new Error(`${label} expects x,y.`);
+  return [Number(numberValue(coordinates[0].trim(), label)), Number(numberValue(coordinates[1].trim(), label))];
 }
 
 export function motionRule(family: string, value: string): Partial<Motion> | undefined {
@@ -33,17 +39,14 @@ export function motionRule(family: string, value: string): Partial<Motion> | und
       if (value === 'none') return { transform: undefined, draw: false };
       if (transformMotions.includes(value as TransformMotion)) return { transform: value as TransformMotion };
       throw new Error(`motion expects ${transformMotions.join(', ')}, draw, or none.`);
+    case 'motion-drift': return { transform: vector(value, family) };
     case 'motion-duration': return { duration: integer(value, family, 100, 30_000) };
     case 'motion-delay': return { delay: integer(value, family, 0, 10_000) };
     case 'motion-repeat': return { repeat: value === 'loop' ? value : integer(value, family, 1, 10) };
     case 'motion-ease':
       if (!easings.includes(value as Easing)) throw new Error(`motion-ease expects ${easings.join(', ')}.`);
       return { easing: value as Easing };
-    case 'motion-origin': {
-      const coordinates = value.split(',').map(part => Number(numberValue(part.trim(), family)));
-      if (coordinates.length !== 2) throw new Error('motion-origin expects x,y.');
-      return { origin: [coordinates[0], coordinates[1]] };
-    }
+    case 'motion-origin': return { origin: vector(value, family) };
   }
 }
 
@@ -81,7 +84,7 @@ function cssTransform(source: string | undefined) {
   return operations.join(' ');
 }
 
-function pivot(element: Element, viewport?: Viewport): Origin {
+function pivot(element: Element, viewport?: Viewport): Vector {
   const native = (name: string) => {
     const value = element.attrs[name] ?? '0';
     const units = value.replace(/px$/u, '');
@@ -105,7 +108,11 @@ function pivot(element: Element, viewport?: Viewport): Origin {
   throw new Error('A pivoted motion requires a numeric viewport or motion-origin-[x,y].');
 }
 
-function transformFrames(kind: TransformMotion, element: Element, motion: Motion, viewport?: Viewport) {
+function transformFrames(kind: TransformMotion | Vector, element: Element, motion: Motion, viewport?: Viewport) {
+  if (typeof kind !== 'string') {
+    const [x, y] = kind;
+    return `0%,100%{transform:translate(0px,0px)}50%{transform:translate(${x}px,${y}px)}`;
+  }
   if (kind === 'float' || kind === 'bounce') {
     const zero = 'transform:translateY(0px)';
     return `0%,100%{${zero}}${kind === 'float' ? '50%' : '40%'}{transform:translateY(-${amount[kind]}px)}`;

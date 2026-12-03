@@ -1,0 +1,93 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">The Glasshouse</title>
+  <desc>A low-poly isometric greenhouse with aqua windows, a golden roof, angular trees, and a raised mint plinth.</desc>
+  <defs>
+    <path id="tree-trunk" d="M-4-3 0-5 5-2v38l-5 3-4-2Z" fill="#8e5c4d"/>
+    <g id="tree-crown">
+      <path d="M-41 0-15-52 4-68 29-34 40 6 13 24-19 20Z" fill="#75a586"/>
+      <path d="M-41 0-15-52 4-68 1-14-19 20Z" fill="#b2cf83"/>
+      <path d="M4-68 29-34 40 6 13 24 1-14Z" fill="#578d78"/>
+      <path d="M-19 20 1-14 40 6 13 24Z" fill="#428477"/>
+    </g>
+    <g id="planter-box">
+      <path d="M0 0 16-8 43 5 26 13Z" fill="#e6c19a"/>
+      <path d="M0 0 26 13v13L0 13Z" fill="#cf765b"/>
+      <path d="m26 13 17-8v13l-17 8Z" fill="#ad594b"/>
+      <path d="M5 0 16-5 37 5 27 10Z" fill="#507466"/>
+      <path d="M13 1 11-11l7 6 2-10 5 13 8-7-2 14-9 1Z" fill="#809661"/>
+    </g>
+  </defs>
+
+  <rect id="background" u="box-0,0,720,480 f-[#ece8f2]"/>
+  <circle id="backdrop-sun" u="dot-527,139,92 f-[#f5d992]"/>
+  <g id="floor-guides" fill="none" stroke="#ad9fb9" stroke-width="1" opacity=".55">
+    <path d="M86 305 358 169l278 139-275 138zM49 318l300-150m-211 214 357-179m-265 231 374-187M373 449 65 295m413 103L149 233m444 107L284 185"/>
+    <path d="m76 353 19-9 21 10m477 36 22-11 20 10M478 191l16-9 17 9" stroke-dasharray="3 4"/>
+  </g>
+
+  <g id="island">
+    <path d="M140 336 359 221l273 106-249 126Z" fill="#605978" opacity=".18"/>
+    <path d="m106 295 255 125v22L106 317Z" fill="#92b5a7"/>
+    <path d="m361 420 252-126v22L361 442Z" fill="#537d7b"/>
+    <path d="M106 295 360 170l253 124-252 126Z" fill="#cfe1af"/>
+    <path d="m123 297 236-116 237 116-235 115Z" fill="#dbe8c2" stroke="#f9f2da" stroke-width="2"/>
+    <path d="m158 309 63-31 172 85-65 33ZM400 355l131-66 27 13-131 65Z" fill="#f1e4c6"/>
+    <path d="m147 284 52-27 53 26-51 26Zm331 73 70-35 22 11-68 35Z" fill="#9fbd8e" opacity=".65"/>
+    <path d="m235 273 120-57 167 60-143 87Z" fill="#788f85" opacity=".36"/>
+  </g>
+
+  <g id="greenhouse">
+    <path d="M345 213 493 287 381 343 231 268Z" fill="#d5cbad"/>
+    <g id="left-windows" transform="matrix(1 .5 0 1 231 188)">
+      <rect width="150" height="80" class="gradient-[#c9f1e1,#62b8b5]"/>
+      <path d="M5 61 38 6h12L17 76H5zM75 76 121 8h13l-44 68Z" fill="#fffae5" opacity=".33"/>
+      <path d="M22 75 13 52l14 9 2-14 11 17 5 11m36 0-7-15 12 4 3-18 12 29" fill="#517f6a" opacity=".65"/>
+      <path d="M0 0h150v80H0zm50 0v80m50-80v80M0 52h150" stroke="#fff0c1" stroke-width="4.3" fill="none"/>
+      <path d="M0 78h150v6H0z" fill="#b6a277"/>
+    </g>
+    <g id="entry-windows" transform="matrix(1 -.5 0 1 381 263)">
+      <rect width="112" height="80" fill="#439890"/>
+      <path d="M1 56 33 11h20L12 77H1Zm61 22 37-48h11v18L86 78Z" fill="#a4e0ce" opacity=".56"/>
+      <path d="M0 0h112v80H0zm34 0v80m44-80v80M0 22h112" fill="none" stroke="#ecdcb1" stroke-width="4.3"/>
+      <path d="M55 22v58m-4-24h-5m14 0h5" fill="none" stroke="#ecdcb1" stroke-width="2"/>
+      <path d="M0 78h112v6H0z" fill="#9c8b6a"/>
+    </g>
+    <path id="gable" d="M381 263l58-102 54 46Z" fill="#50908a" stroke="#d5c899" stroke-width="4"/>
+    <path d="m439 170-2 62m-39 2 76-38" stroke="#d5c899" stroke-width="3"/>
+
+    <g id="roof">
+      <path d="m340 125 157 79-58-43-153-76Z" fill="#c48054"/>
+      <path d="m286 85 153 76-58 102-154-76Z" fill="#e8b86d"/>
+      <path d="m286 85 153 76-9 16-153-76Z" fill="#f7d893"/>
+      <path d="m239 170 153 77m-143-94 153 77m-144-94 154 77m-144-94 154 76" fill="none" stroke="#c58c5a" stroke-width="1.7"/>
+      <path d="m266 132 66 33-22 40-67-34Z" fill="#447c80" stroke="#f2d89b" stroke-width="3"/>
+      <path d="m272 137 16 8-22 38-17-8Zm22 12 8 4-23 38-8-4Z" fill="#9dd4c9"/>
+      <path d="m299 148-22 41m38-33-22 40m-41-44 64 33" stroke="#cfe7c8" stroke-width="1.6"/>
+      <path d="m227 187 154 76-1 7-154-76Z" fill="#a56249"/>
+      <path d="m381 263 58-102 58 43 1 6-59-43-59 103Z" fill="#996045"/>
+    </g>
+
+    <g id="stairs">
+      <path d="m418 337 49-24 26 13-48 24Z" fill="#e7ca9f"/>
+      <path d="m424 333 43-21 17 8-42 21Z" fill="#f4dbad"/>
+      <path d="m433 328 34-17 12 6-35 17Z" fill="#fbeac2"/>
+      <path d="m445 350 48-24v5l-48 24-27-13v-5Z" fill="#bfa37a"/>
+    </g>
+  </g>
+
+  <g id="garden">
+    <use href="#planter-box" transform="translate(249 318) scale(.8)"/>
+    <use href="#planter-box" transform="translate(276 332) scale(.8)"/>
+    <path d="m167 277 19-10 24 12-20 10zm339 54 33-17 27 13-33 17Z" fill="#537d75" opacity=".3"/>
+    <g transform="translate(178 248) scale(.72)">
+      <use href="#tree-trunk"/><use href="#tree-crown" u="a-sway ms-3000 n-loop motion-origin-[0,18]"/>
+    </g>
+    <g transform="translate(527 296)">
+      <use href="#tree-trunk"/><use href="#tree-crown" u="a-sway ms-3000 d-450 n-loop motion-origin-[0,18]"/>
+    </g>
+    <path d="m364 389 41-21m-32 25 40-20m-32 24 41-21" stroke="#c2b197" stroke-width="2"/>
+    <path d="m467 363 35-18 16 8-36 17Z" fill="#e3ae77"/>
+    <path d="M467 363v7l15 7v-7Z" fill="#b0765b"/>
+    <path d="m482 370 36-17v7l-36 17Z" fill="#996953"/>
+  </g>
+</svg>

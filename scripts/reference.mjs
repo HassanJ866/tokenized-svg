@@ -23,7 +23,9 @@ for (const [category, families] of categories) {
 lines.push('', '## Compact aliases', '',
   'Exact aliases and prefix aliases are available inside the `u` attribute.', '',
   ...Object.entries(utilityManifest.compact.prefixes).map(([short, full]) => `- \`${short}-\` expands to \`${full}-\`.`),
-  '', 'The [JSON manifest](utilities.json) also contains the complete list of exact aliases.', '');
+  '', 'The [JSON manifest](utilities.json) also contains the complete list of exact aliases.',
+  '', '## Packed TSVG', '',
+  `The version ${utilityManifest.packed.version} packet starts with \`${utilityManifest.packed.marker}\`. Use \`pack()\` to encode editable TSVG, \`unpack()\` to edit it again, and \`compile()\` to generate standalone SVG. [Packed source API](reference.md#packed-tsvg)`, '');
 
 const outputs = [
   ['utility-catalog.md', lines.join('\n')],

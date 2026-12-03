@@ -1,5 +1,9 @@
 {
   "schemaVersion": 1,
+  "packed": {
+    "version": 1,
+    "marker": "TSVG1"
+  },
   "families": [
     {
       "name": "canvas",
@@ -651,6 +655,15 @@
       ]
     },
     {
+      "name": "motion-drift",
+      "category": "Motion",
+      "syntax": "motion-drift-[<x>,<y>]",
+      "description": "Glide by a local offset and return to the starting position.",
+      "examples": [
+        "motion-drift-[18,-6]"
+      ]
+    },
+    {
       "name": "motion-duration",
       "category": "Motion",
       "syntax": "motion-duration-<100..30000>",
@@ -789,6 +802,7 @@
       "o": "opacity",
       "sw": "stroke-width",
       "a": "motion",
+      "mv": "motion-drift",
       "ms": "motion-duration",
       "d": "motion-delay",
       "n": "motion-repeat",

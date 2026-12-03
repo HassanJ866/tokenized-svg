@@ -1,0 +1,239 @@
+{
+  "tokenizer": "o200k_base",
+  "counts": {
+    "tropic-press": {
+      "tsvgTokens": 1911,
+      "nativeTokens": 2054,
+      "packedTokens": 703,
+      "packedSavingsPercent": 65.8
+    },
+    "citrus-parade": {
+      "tsvgTokens": 1299,
+      "nativeTokens": 1314,
+      "packedTokens": 500,
+      "packedSavingsPercent": 61.9
+    },
+    "sunbeat-radio": {
+      "tsvgTokens": 1263,
+      "nativeTokens": 1268,
+      "packedTokens": 449,
+      "packedSavingsPercent": 64.6
+    },
+    "market-toucan": {
+      "tsvgTokens": 1274,
+      "nativeTokens": 1286,
+      "packedTokens": 532,
+      "packedSavingsPercent": 58.6
+    },
+    "pool-club": {
+      "tsvgTokens": 1127,
+      "nativeTokens": 1199,
+      "packedTokens": 447,
+      "packedSavingsPercent": 62.7
+    },
+    "orbit-relay": {
+      "tsvgTokens": 866,
+      "nativeTokens": 883,
+      "packedTokens": 412,
+      "packedSavingsPercent": 53.3
+    },
+    "night-service": {
+      "tsvgTokens": 2586,
+      "nativeTokens": 2581,
+      "packedTokens": 846,
+      "packedSavingsPercent": 67.2
+    },
+    "marsh-heron": {
+      "tsvgTokens": 2454,
+      "nativeTokens": 2452,
+      "packedTokens": 1006,
+      "packedSavingsPercent": 59
+    },
+    "glasshouse": {
+      "tsvgTokens": 2254,
+      "nativeTokens": 2296,
+      "packedTokens": 902,
+      "packedSavingsPercent": 60.7
+    },
+    "paper-fox": {
+      "tsvgTokens": 2141,
+      "nativeTokens": 2227,
+      "packedTokens": 931,
+      "packedSavingsPercent": 58.2
+    },
+    "spectral": {
+      "tsvgTokens": 627,
+      "nativeTokens": 1885,
+      "packedTokens": 323,
+      "packedSavingsPercent": 82.9
+    },
+    "arc": {
+      "tsvgTokens": 1307,
+      "nativeTokens": 6920,
+      "packedTokens": 671,
+      "packedSavingsPercent": 90.3
+    },
+    "deep-signal": {
+      "tsvgTokens": 2237,
+      "nativeTokens": 2895,
+      "packedTokens": 908,
+      "packedSavingsPercent": 68.6
+    },
+    "prism": {
+      "tsvgTokens": 1722,
+      "nativeTokens": 4461,
+      "packedTokens": 827,
+      "packedSavingsPercent": 81.5
+    },
+    "materials": {
+      "tsvgTokens": 677,
+      "nativeTokens": 3854,
+      "packedTokens": 341,
+      "packedSavingsPercent": 91.2
+    },
+    "night-line": {
+      "tsvgTokens": 735,
+      "nativeTokens": 722,
+      "packedTokens": 325,
+      "packedSavingsPercent": 55
+    },
+    "form-motion": {
+      "tsvgTokens": 669,
+      "nativeTokens": 652,
+      "packedTokens": 314,
+      "packedSavingsPercent": 51.8
+    },
+    "type-room": {
+      "tsvgTokens": 792,
+      "nativeTokens": 792,
+      "packedTokens": 386,
+      "packedSavingsPercent": 51.3
+    },
+    "signal-index": {
+      "tsvgTokens": 807,
+      "nativeTokens": 818,
+      "packedTokens": 345,
+      "packedSavingsPercent": 57.8
+    },
+    "pocket-farm": {
+      "tsvgTokens": 1701,
+      "nativeTokens": 1701,
+      "packedTokens": 570,
+      "packedSavingsPercent": 66.5
+    },
+    "moon-port": {
+      "tsvgTokens": 1371,
+      "nativeTokens": 1385,
+      "packedTokens": 495,
+      "packedSavingsPercent": 64.3
+    },
+    "moss-gate": {
+      "tsvgTokens": 1242,
+      "nativeTokens": 1255,
+      "packedTokens": 466,
+      "packedSavingsPercent": 62.9
+    },
+    "sunset-speedway": {
+      "tsvgTokens": 1105,
+      "nativeTokens": 1119,
+      "packedTokens": 414,
+      "packedSavingsPercent": 63
+    },
+    "persimmon-season": {
+      "tsvgTokens": 1271,
+      "nativeTokens": 1267,
+      "packedTokens": 564,
+      "packedSavingsPercent": 55.5
+    },
+    "harbor-wind": {
+      "tsvgTokens": 1281,
+      "nativeTokens": 1278,
+      "packedTokens": 574,
+      "packedSavingsPercent": 55.1
+    },
+    "snow-at-shrine": {
+      "tsvgTokens": 1427,
+      "nativeTokens": 1444,
+      "packedTokens": 604,
+      "packedSavingsPercent": 58.2
+    },
+    "moon-moth": {
+      "tsvgTokens": 1335,
+      "nativeTokens": 1329,
+      "packedTokens": 554,
+      "packedSavingsPercent": 58.3
+    },
+    "corner-bookshop": {
+      "tsvgTokens": 1840,
+      "nativeTokens": 1850,
+      "packedTokens": 740,
+      "packedSavingsPercent": 60
+    },
+    "harbor-lighthouse": {
+      "tsvgTokens": 1224,
+      "nativeTokens": 1219,
+      "packedTokens": 504,
+      "packedSavingsPercent": 58.7
+    },
+    "solar-field": {
+      "tsvgTokens": 2213,
+      "nativeTokens": 2136,
+      "packedTokens": 736,
+      "packedSavingsPercent": 65.5
+    },
+    "arcade-cutaway": {
+      "tsvgTokens": 2142,
+      "nativeTokens": 2122,
+      "packedTokens": 693,
+      "packedSavingsPercent": 67.3
+    },
+    "paper-whale": {
+      "tsvgTokens": 1177,
+      "nativeTokens": 1259,
+      "packedTokens": 533,
+      "packedSavingsPercent": 57.7
+    },
+    "autumn-tram": {
+      "tsvgTokens": 1342,
+      "nativeTokens": 1446,
+      "packedTokens": 527,
+      "packedSavingsPercent": 63.6
+    },
+    "kite-festival": {
+      "tsvgTokens": 1386,
+      "nativeTokens": 1441,
+      "packedTokens": 556,
+      "packedSavingsPercent": 61.4
+    },
+    "paper-poppies": {
+      "tsvgTokens": 1345,
+      "nativeTokens": 1401,
+      "packedTokens": 555,
+      "packedSavingsPercent": 60.4
+    }
+  },
+  "summary": {
+    "o200k_base": {
+      "encoder": "o200k_base",
+      "sceneCount": 35,
+      "tsvgTokens": 50150,
+      "nativeTokens": 64211,
+      "packedTokens": 20253,
+      "editableSavingsPercent": 21.9,
+      "packedSavingsPercent": 68.5,
+      "minimumPackedSavings": 51.3,
+      "maximumPackedSavings": 91.2
+    },
+    "cl100k_base": {
+      "encoder": "cl100k_base",
+      "sceneCount": 35,
+      "tsvgTokens": 49452,
+      "nativeTokens": 63033,
+      "packedTokens": 20253,
+      "editableSavingsPercent": 21.5,
+      "packedSavingsPercent": 67.9,
+      "minimumPackedSavings": 50.7,
+      "maximumPackedSavings": 91
+    }
+  }
+}

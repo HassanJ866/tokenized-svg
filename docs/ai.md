@@ -1,6 +1,6 @@
 # Generating SVG with a model
 
-Ask for a single well-formed `<svg>` document. Use compact utility classes for shading and common geometry. Keep native SVG paths and text where the drawing needs bespoke contours or lettering. Label editable pieces with stable IDs.
+Ask the model for editable TSVG as a single well-formed `<svg>` document. Use utilities for shading and common geometry, native paths and text for custom shapes and lettering, and stable IDs for editable objects.
 
 ```text
 Return a single SVG XML document using Tailwind-SVG utilities.
@@ -12,6 +12,14 @@ Output source without a code fence or explanation.
 ```
 
 Pass the result to `compile(text, { strict: true })`. Corrections can target an element's ID and change its classes or native geometry. The compiler shares equivalent resources across objects automatically.
+
+## Transport and editing
+
+Pack validated source with `pack()` when a tool needs to send or store a scene as fewer tokens. A tool can pass the `TSVG1` packet directly to `compile()` for rendering. Use `unpack()` before asking the model to inspect or edit the named objects. The manifest exposes the packet marker at `utilityManifest.packed.marker`. [Packed source API](reference.md#packed-tsvg)
+
+The gallery benchmark measures representation size for complete scenes. Model evaluation tracks the prompt, generation, repair, and edit tokens needed for an accepted image. [Benchmark methodology](benchmark.md)
+
+## Editable utility vocabulary
 
 For a smaller prompt vocabulary, read [the JSON manifest](utilities.json) and select the families your generator needs. Inside `u`, use geometry tuples such as `dot-110,90,56` or `box-30,20,80,40,4`, exact aliases such as `gold tl soft`, and prefixes such as `g-`, `t-`, and `a-`. Include long-form utilities where the compact vocabulary does not cover the concept.
 

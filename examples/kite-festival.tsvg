@@ -1,0 +1,52 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Kite Festival</title>
+  <desc>Three folded paper kites and ribbon tails over a layered spring skyline.</desc>
+  <defs>
+    <pattern id="fiber" width="21" height="19" patternUnits="userSpaceOnUse"><path d="m2 3 2-.4m12 0 2-.3m-8 9 2-.4m5 5 2-.6M3 16l2-.5" stroke="#525046" stroke-width=".58"/></pattern>
+    <path id="cloud" d="M0 22Q20-1 52 13 62-8 104 1q17 2 32 19 36-9 58 11H0Z"/>
+    <path id="bow" d="M0 0q-20-22-23-8-5 14 23 8 22-20 23-5 0 12-23 5Z"/>
+  </defs>
+  <rect u="box-0,0,720,480 f-[#f6eed9]"/>
+  <rect x="24" y="23" width="672" height="434" rx="25" fill="#b2c7d0"/>
+  <g fill="#f3e8cd" class="shadow-soft">
+    <use href="#cloud" transform="translate(43 94) scale(.92)"/>
+    <use href="#cloud" transform="translate(520 86) scale(.7)"/>
+    <use href="#cloud" transform="translate(130 202) scale(.66)"/>
+  </g>
+  <path d="M24 305q120-40 213-12 67 19 130-4 143-54 329-33v201H24Z" fill="#a6b69b" class="shadow-soft"/>
+  <path d="M24 356q176-60 294-24 107 34 203-12 70-34 175-34v171H24Z" fill="#8da38c" class="shadow-soft"/>
+  <path d="M24 402q98-48 201-30 106 18 208 11 89-9 141-32 48-21 122-19v125H24Z" fill="#6e937b" class="shadow-soft"/>
+  <g id="kite-tails" fill="none" stroke-linecap="round" stroke-width="2.8">
+    <path d="M339 237q45 48-17 75-58 25-20 70 16 21 56 19" stroke="#f1d2a2"/>
+    <path d="M526 202q40 37-3 65-44 29 3 78" stroke="#e7c7bc"/>
+    <path d="M174 274q21 34-21 65-22 14-2 47" stroke="#e5d4ad"/>
+  </g>
+  <g id="gold-kite" class="shadow-soft" u="a-sway ms-3500 n-loop motion-origin-[339,237]">
+    <path d="m356 54 103 91-120 92-66-91Z" fill="#db985e"/>
+    <path d="m356 54-83 92 84 12 102-13Z" fill="#f2bc71"/>
+    <path d="m356 54 1 104-18 79 120-92Z" fill="#e7a469"/>
+    <path d="m356 54 1 104-18 79m-66-91 84 12 102-13" fill="none" stroke="#b48560" stroke-width="1.7"/>
+    <path d="m356 57-75 87 76 11Z" fill="#f8ca83"/>
+  </g>
+  <g id="rose-kite" class="shadow-soft" u="a-sway ms-3500 d-400 n-loop motion-origin-[526,202]">
+    <path d="m554 83 55 68-83 53-41-53Z" fill="#bd728b"/>
+    <path d="m554 83-69 68 61 8 63-8Z" fill="#e09aab"/>
+    <path d="m554 83-8 76-20 45 83-53Z" fill="#cc8097"/>
+    <path d="m554 83-8 76-20 45m-41-53 61 8 63-8" fill="none" stroke="#ab7187" stroke-width="1.4"/>
+  </g>
+  <g id="blue-kite" class="shadow-soft" u="a-sway ms-3500 d-700 n-loop motion-origin-[174,274]">
+    <path d="m184 160 60 59-70 56-55-53Z" fill="#548d99"/>
+    <path d="m184 160-65 62 65 6 60-9Z" fill="#93bcb7"/>
+    <path d="m184 160v68l-10 47 70-56Z" fill="#6ba6aa"/>
+    <path d="M184 160v68l-10 47m-55-53 65 6 60-9" fill="none" stroke="#588f92" stroke-width="1.4"/>
+  </g>
+  <g id="tail-ribbons" class="shadow-soft">
+    <use href="#bow" transform="translate(353 270) rotate(35) scale(.69)" fill="#bd7e8f"/>
+    <use href="#bow" transform="translate(319 315) rotate(-23) scale(.64)" fill="#f7cf8e"/>
+    <use href="#bow" transform="translate(293 353) rotate(21) scale(.55)" fill="#e2ac85"/>
+    <use href="#bow" transform="translate(543 245) rotate(-18) scale(.52)" fill="#efb68e"/>
+    <use href="#bow" transform="translate(509 286) rotate(29) scale(.53)" fill="#c994a6"/>
+    <use href="#bow" transform="translate(161 327) rotate(-24) scale(.49)" fill="#e2b77f"/>
+  </g>
+  <rect x="24" y="23" width="672" height="434" rx="25" fill="url(#fiber)" opacity=".4"/>
+</svg>

@@ -1,0 +1,98 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Arcade Cutaway</title>
+  <desc>A miniature isometric arcade with neon cabinets and a checkerboard floor.</desc>
+  <defs>
+    <pattern id="floor-checkers" width="38" height="38" patternUnits="userSpaceOnUse"><rect width="38" height="38" fill="#4b426f"/><path d="M0 0h19v19H0zm19 19h19v19H19Z" fill="#66547f"/></pattern>
+  </defs>
+  <rect u="box-0,0,720,480 f-[#eadff4]"/>
+  <path d="M112 323 362 206l255 127-208 115Z" fill="#8b7299" opacity=".24"/>
+  <g id="room-plinth">
+      <polygon points="125,282.5 360,400 360,421 125,303.5" fill="#5a4c73"/>
+      <polygon points="595,282.5 360,400 360,421 595,303.5" fill="#423858"/>
+      <polygon points="360,165 595,282.5 360,400 125,282.5" fill="#62577c"/>
+    </g>
+  <rect width="235" height="235" fill="url(#floor-checkers)" transform="matrix(1 .5 -1 .5 360 165)"/>
+  <g id="room-walls">
+    <polygon points="360,53 595,170.5 595,282.5 360,165" fill="#79628e"/>
+    <polygon points="360,53 125,170.5 125,282.5 360,165" fill="#51446b"/>
+    <path d="M125 179.5 360 62l235 117.5v-9L360 53 125 170.5Z" fill="#af86a7"/>
+    <path d="M125 256 360 138.5 595 256" fill="none" stroke="#e084bd" stroke-width="3.5"/>
+    <path d="M125 266 360 148.5 595 266" fill="none" stroke="#ab72a8" stroke-width="1.7"/>
+    <g transform="matrix(1 .5 0 1 458 115)">
+      <rect width="93" height="30" rx="3" fill="#473752" stroke="#e4a5d9" stroke-width="2.5"/>
+      <text x="46.5" y="20" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="2.3" fill="#f4bdde">ARCADE</text>
+    </g>
+    <g transform="matrix(-1 .5 0 1 306 105)">
+      <rect width="43" height="39" fill="#312e52" stroke="#987092" stroke-width="2.8"/>
+      <path d="M7 32 20 21l8 3 8-8v16Z" fill="#d593c3"/>
+      <circle cx="25" cy="13" r="6" fill="#edb989"/>
+    </g>
+  </g>
+  <g id="lune-station">
+      <g id="lune">
+      <polygon points="321,144.5 357,162.5 357,239.5 321,221.5" fill="#3d3157"/>
+      <polygon points="395,143.5 357,162.5 357,239.5 395,220.5" fill="#2a2446"/>
+      <polygon points="359,125.5 395,143.5 357,162.5 321,144.5" fill="#db8cbc"/>
+    </g>
+      <g transform="matrix(1 .5 0 1 321 144.5)">
+        <path d="M2 3h32v9H2Z" fill="#db8cbc"/>
+        <path d="M3 16h30v26H3Z" fill="#171c34"/>
+        <path d="M6 19h24v20H6Z" fill="#548fa2"/>
+        <path d="M11 31h4v-3h4v3h4v4H11Z" fill="#f3edc9" u="mv-6,-3 ms-1700 n-loop"/>
+        <path d="M5 46h26v12H5Z" fill="#db8cbc"/>
+        <circle cx="13" cy="50" r="2.1" fill="#f2e7ce"/><circle cx="23" cy="52" r="1.7" fill="#2c2342"/>
+        <path d="M7 64h21v9H7Z" fill="#252641"/>
+      </g>
+    </g>
+  <g id="dash-station">
+      <g id="dash">
+      <polygon points="378,173 414,191 414,268 378,250" fill="#3d3157"/>
+      <polygon points="452,172 414,191 414,268 452,249" fill="#2a2446"/>
+      <polygon points="416,154 452,172 414,191 378,173" fill="#efb381"/>
+    </g>
+      <g transform="matrix(1 .5 0 1 378 173)">
+        <path d="M2 3h32v9H2Z" fill="#efb381"/>
+        <path d="M3 16h30v26H3Z" fill="#171c34"/>
+        <path d="M6 19h24v20H6Z" fill="#a56da8"/>
+        <path d="M11 31h4v-3h4v3h4v4H11Z" fill="#f3edc9" u="mv-6,-3 ms-1700 d-200 n-loop"/>
+        <path d="M5 46h26v12H5Z" fill="#efb381"/>
+        <circle cx="13" cy="50" r="2.1" fill="#f2e7ce"/><circle cx="23" cy="52" r="1.7" fill="#2c2342"/>
+        <path d="M7 64h21v9H7Z" fill="#252641"/>
+      </g>
+    </g>
+  <g id="drift-station">
+      <g id="drift">
+      <polygon points="435,201.5 471,219.5 471,296.5 435,278.5" fill="#3d3157"/>
+      <polygon points="509,200.5 471,219.5 471,296.5 509,277.5" fill="#2a2446"/>
+      <polygon points="473,182.5 509,200.5 471,219.5 435,201.5" fill="#8cbfb6"/>
+    </g>
+      <g transform="matrix(1 .5 0 1 435 201.5)">
+        <path d="M2 3h32v9H2Z" fill="#8cbfb6"/>
+        <path d="M3 16h30v26H3Z" fill="#171c34"/>
+        <path d="M6 19h24v20H6Z" fill="#426c97"/>
+        <path d="M11 31h4v-3h4v3h4v4H11Z" fill="#f3edc9" u="mv-6,-3 ms-1700 d-400 n-loop"/>
+        <path d="M5 46h26v12H5Z" fill="#8cbfb6"/>
+        <circle cx="13" cy="50" r="2.1" fill="#f2e7ce"/><circle cx="23" cy="52" r="1.7" fill="#2c2342"/>
+        <path d="M7 64h21v9H7Z" fill="#252641"/>
+      </g>
+    </g>
+  <g id="ticket-counter">
+      <polygon points="233,247.5 290,276 290,310 233,281.5" fill="#9c6098"/>
+      <polygon points="328,257 290,276 290,310 328,291" fill="#704a7a"/>
+      <polygon points="271,228.5 328,257 290,276 233,247.5" fill="#bf82ae"/>
+    </g>
+  <path d="m278 241 29 15 14-7-29-15Z" fill="#f0beac"/>
+  <path d="m223 256 14 7 10-5-13-7Z" fill="#ffce96"/>
+  <g id="player-stool">
+      <polygon points="369,303.5 391,314.5 391,334.5 369,323.5" fill="#a76c7b"/>
+      <polygon points="413,303.5 391,314.5 391,334.5 413,323.5" fill="#8c5c7d"/>
+      <polygon points="391,292.5 413,303.5 391,314.5 369,303.5" fill="#e0ad81"/>
+    </g>
+  <g id="second-stool">
+      <polygon points="369,336.5 388,346 388,364 369,354.5" fill="#a5668f"/>
+      <polygon points="407,336.5 388,346 388,364 407,354.5" fill="#834d80"/>
+      <polygon points="388,327 407,336.5 388,346 369,336.5" fill="#e194b1"/>
+    </g>
+  <path d="m291 324 25 13 13-7-25-13m88 45 13-7m43-33 10-6" fill="none" stroke="#d298bf" stroke-width="2.1"/>
+
+</svg>

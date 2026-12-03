@@ -11,8 +11,8 @@
   </defs>
   <rect id="studio" class="w-720 h-480 gradient-[#231b43,#1b152d,#090814] light-top"/>
   <ellipse cx="366" cy="191" rx="211" ry="156" class="fill-[#70458c] opacity-38 blur-64"/>
-  <path id="light-beam" d="M0 316L559 0h80L49 359 0 356Z" class="gradient-[#a94f86,#b06a9e,#3d2c65] opacity-41 blur-13"/>
-  <g id="prism-rays" fill="none" stroke-width="1" opacity=".35">
+  <path id="light-beam" d="M0 316L559 0h80L49 359 0 356Z" class="gradient-[#a94f86,#b06a9e,#3d2c65] opacity-41 blur-13" u="mv-24,-11 ms-5200 n-loop"/>
+  <g id="prism-rays" fill="none" stroke-width="1" opacity=".35" u="mv-24,-11 ms-5200 n-loop">
     <path d="M43 366 650 34M61 383 675 49M128 383 696 76" stroke="#d990d5"/>
     <path d="M0 318 576 0M18 331 606 0" stroke="#8979df"/>
   </g>
@@ -41,7 +41,7 @@
     <path d="M286 323l18 25h113l21-24 16 32c-7 8-14 9-27 9H291c-13 0-19-4-24-9Z"
       class="gradient-[#30224c,#7b528c,#e8b3cb,#443268] light-left opacity-86"/>
     <path id="rim-lights" d="M276 172l49-17M257 192v118m6 22c1 10 3 15 9 20m19 11h135m20-5c8-4 14-13 15-24m6-29V197m-9-17-55-21"
-      fill="none" stroke="#f7dbff" stroke-width="1.7" stroke-linecap="round" opacity=".77"/>
+      fill="none" stroke="#f7dbff" stroke-width="1.7" stroke-linecap="round" opacity=".77" u="a-draw ms-2000 d-300"/>
     <path d="M302 188c4-5 9-10 17-13m82-1c11 5 17 9 20 15" fill="none" stroke="#fbecf9" opacity=".55"/>
     <rect id="label" u="box-305,230,110,76,3 g-[#f5dfc7,#c39691] lt occlusion-contact bevel-soft"/>
     <rect class="x-311 y-236 w-98 h-64 rounded-2 fill-none stroke-[#70495e] opacity-58"/>

@@ -1,0 +1,34 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Paper Whale</title>
+  <desc>A curled whale cut from teal paper glides between layered blue currents.</desc>
+  <defs>
+    <pattern id="fiber" width="21" height="19" patternUnits="userSpaceOnUse"><path d="m2 3 2-.4m12 0 2-.3m-8 9 2-.4m5 5 2-.6M3 16l2-.5" stroke="#525046" stroke-width=".58"/></pattern>
+    <path id="fish" d="M-19 0Q-8-12 8-2l12-8-1 19-12-7q-14 8-26-2Z"/>
+    <path id="whale" d="M115 247q21-29 66-26c56 4 95 56 177 63 77 5 111-24 154-72 35-41 61-62 104-62-8 20-26 48-69 76 41-13 70-12 96 2-23 27-60 39-100 33-27 56-94 104-188 107-87 5-166-19-212-65-17-17-30-35-28-56Z"/>
+    <clipPath id="whale-window"><use href="#whale"/></clipPath>
+  </defs>
+  <rect u="box-0,0,720,480 f-[#ece7d7]"/>
+  <rect x="23" y="23" width="674" height="434" rx="26" fill="#b5cec8"/>
+  <path d="M24 144q114-32 232-11t198-5q115-31 242-3v331H24Z" fill="#92b9b8" class="shadow-soft"/>
+  <path d="M24 209q109-46 221-18 83 21 180-9t271-21v295H24Z" fill="#75a3aa" class="shadow-soft"/>
+  <path d="M24 277q119 34 217-7 112-48 233-50 112-1 222 26v210H24Z" fill="#5b8f9a" class="shadow-soft"/>
+  <path d="M24 365q105-48 249-28 143 20 273-32 74-31 150-30v181H24Z" fill="#487583" class="shadow-soft"/>
+  <g id="whale-cutout" class="shadow-soft" u="mv-9,-12 ms-4400 n-loop">
+    <use href="#whale" fill="#c6d6c3"/>
+    <path d="M95 261q112-7 197 44c85 52 205 18 257-61 16-21 51-38 103-45l7 199H97Z" clip-path="url(#whale-window)" fill="#e1ddc2"/>
+    <path d="M115 251q31-31 73-25C270 238 285 288 359 288S474 267 530 228c-40 67-103 91-172 93-78 3-114-31-164-52-30-14-54-20-79-18Z" fill="#92bcad"/>
+    <path d="M302 308c-3 43 20 65 67 72-1-30-21-60-67-72Z" fill="#7fa99e" class="shadow-soft"/>
+    <path d="M158 287q23 22 70 30m-64-17q20 23 66 29m-52-15q20 19 52 25" stroke="#7ea091" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="163" cy="266" r="5" fill="#355761"/>
+  </g>
+  <g id="fish-school" fill="#dbe0b9" class="shadow-soft" u="mv-16,3 ms-3900 d-300 n-loop">
+    <use href="#fish" transform="translate(480 148) scale(.8)"/>
+    <use href="#fish" transform="translate(517 126) scale(.56)"/>
+    <use href="#fish" transform="translate(456 124) scale(.46)"/>
+    <use href="#fish" transform="translate(86 370) scale(.75)"/>
+    <use href="#fish" transform="translate(132 391) scale(.53)"/>
+  </g>
+  <path d="M25 440q89-51 167-27 68 20 187-10 153-39 317-22v75H25Z" fill="#3c6874" class="shadow-soft"/>
+  <path d="M544 456q-25-47-57-57 9 39 38 57m65 0q1-54 39-92 0 50-26 92m14 0q23-34 51-43-12 27-29 43Z" fill="#6c9b9b"/>
+  <rect x="24" y="23" width="672" height="434" rx="26" fill="url(#fiber)" opacity=".4"/>
+</svg>

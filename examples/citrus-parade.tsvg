@@ -1,0 +1,45 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Citrus Parade</title>
+  <desc>A stack of sliced citrus on a bubblegum and turquoise pop-art print.</desc>
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="#171019"/></pattern>
+    <pattern id="stripes" width="21" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path d="M0 0v21" stroke="#171019" stroke-width="3"/></pattern>
+    <path id="segment" d="M0-12-34-89Q-4-102 34-89Z"/>
+    <path id="spark" d="M0-22 6-6 22 0 6 6 0 22-6 6-22 0-6-6Z"/>
+  </defs>
+  <rect u="box-0,0,720,480 f-[#fff8e6]"/>
+  <g stroke="#171019" stroke-width="5" stroke-linejoin="round">
+    <rect x="36" y="37" width="648" height="406" rx="28" fill="#171019"/>
+    <rect x="29" y="29" width="648" height="406" rx="28" fill="#ff75a1"/>
+    <rect x="43" y="43" width="315" height="378" rx="15" fill="url(#dots)" stroke="none"/>
+    <path d="M374 33h276q23 0 23 23v350q0 26-25 26H416q-76-71-71-186 2-103 29-213Z" fill="#17e5ce"/>
+    <path d="M379 35h269q24 0 24 24v345q0 26-25 26H416q-74-72-70-184 2-104 33-211Z" fill="url(#stripes)" opacity=".34" stroke="none"/>
+    <path d="M433 97q2-63 95-55-4 60-95 55Zm4 7q75-44 152 6-55 49-152-6Z" fill="#87f52c"/>
+  </g>
+  <g id="orange-slice" transform="translate(226 218) rotate(-8)" stroke="#171019" stroke-width="4" stroke-linejoin="round" u="a-spin ms-6000 n-loop motion-origin-[0,0]">
+    <circle cx="8" cy="9" r="125" fill="#171019"/>
+    <circle r="125" fill="#ff8b21"/><circle r="109" fill="#fff197"/>
+    <g fill="#ff7820">
+      <use href="#segment"/><use href="#segment" transform="rotate(45)"/><use href="#segment" transform="rotate(90)"/><use href="#segment" transform="rotate(135)"/>
+      <use href="#segment" transform="rotate(180)"/><use href="#segment" transform="rotate(225)"/><use href="#segment" transform="rotate(270)"/><use href="#segment" transform="rotate(315)"/>
+    </g>
+    <circle r="11" fill="#fff8e6"/>
+    <path d="M-23-74l10 32m27-30-10 30m58-10-25 17m43 2L52-21" stroke="#ffe0a2" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="lime-slice" transform="translate(491 220) rotate(13) scale(.8)" stroke="#171019" stroke-width="5" stroke-linejoin="round">
+    <circle cx="8" cy="10" r="123" fill="#171019"/>
+    <circle r="123" fill="#72ef29"/><circle r="108" fill="#f3ffb2"/>
+    <g fill="#aaf03e">
+      <use href="#segment"/><use href="#segment" transform="rotate(45)"/><use href="#segment" transform="rotate(90)"/><use href="#segment" transform="rotate(135)"/>
+      <use href="#segment" transform="rotate(180)"/><use href="#segment" transform="rotate(225)"/><use href="#segment" transform="rotate(270)"/><use href="#segment" transform="rotate(315)"/>
+    </g>
+    <circle r="12" fill="#fbffe8"/>
+  </g>
+  <g id="grapefruit-wedge" transform="translate(350 300) rotate(10)" stroke="#171019" stroke-width="4" stroke-linejoin="round">
+    <path d="M-125 9H130C119 146-112 151-125 9Z" fill="#171019"/>
+    <path d="M-131 1H124C112 140-119 142-131 1Z" fill="#ff526e"/>
+    <path d="M-113 9h218C86 117-88 118-113 9Z" fill="#fff1a7"/>
+    <path d="M-101 18-21 25l-47 46q-24-20-33-53ZM-57 80-9 31l-2 69q-26-6-46-20ZM4 99 6 30l49 49Q32 95 4 99ZM66 70 27 24l72-6Q89 49 66 70Z" fill="#ff6c91"/>
+  </g>
+  <g stroke="#171019" stroke-width="3"><use href="#spark" transform="translate(82 347)" fill="#ffd52a"/><use href="#spark" transform="translate(635 155) scale(.8)" fill="#fff8e6"/><use href="#spark" transform="translate(597 355)" fill="#ffd52a"/></g>
+</svg>

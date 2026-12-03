@@ -29,13 +29,18 @@ try {
   writeFileSync(join(scratch, 'coin.tsvg'), sample);
   writeFileSync(join(scratch, 'tailwind-svg.config.mjs'), 'export default { idPrefix: "integration" };\n');
   writeFileSync(join(scratch, 'consumer.ts'), `
-    import { compile, compileDetailed, type CompileOptions } from 'tailwind-svg';
+    import { compile, compileDetailed, pack, unpack, type CompileOptions } from 'tailwind-svg';
     import { utilityManifest } from 'tailwind-svg/manifest';
     const options: CompileOptions = { motion: 'static', strict: true, idPrefix: 'integration' };
     const source = ${JSON.stringify(sample)};
     const result = compileDetailed(source, options);
     if (!result.ok || result.svg !== compile(source, options) || utilityManifest.schemaVersion !== 1) {
       throw new Error('Unexpected API result');
+    }
+    const packet = pack(source);
+    if (!packet.startsWith(utilityManifest.packed.marker + ' ') ||
+        compile(packet, options) !== result.svg || compile(unpack(packet), options) !== result.svg) {
+      throw new Error('Unexpected packed API result');
     }
     console.log(compile(source, options));
   `);
@@ -52,6 +57,12 @@ try {
   assert.equal(readFileSync(join(scratch, 'coin.svg'), 'utf8').trim(), expected);
   assert.match(expected, /url\(#integration-/u);
   assert.doesNotMatch(expected, /@keyframes/u);
+  const packed = run(['coin.tsvg', '--pack', '-o', 'coin.packed.tsvg']);
+  assert.equal(packed.status, 0, packed.error?.message ?? packed.stderr);
+  assert.match(readFileSync(join(scratch, 'coin.packed.tsvg'), 'utf8'), /^TSVG1 /u);
+  const recompiled = run(['coin.packed.tsvg', '--config', 'tailwind-svg.config.mjs', '--static', '--strict']);
+  assert.equal(recompiled.status, 0, recompiled.error?.message ?? recompiled.stderr);
+  assert.equal(recompiled.stdout.trim(), expected);
   writeFileSync(join(scratch, 'bad.tsvg'), '<svg><rect id="bad" u="invalid-utility"/></svg>');
   const failure = run(['bad.tsvg', '--diagnostics=json', '-o', 'coin.svg']);
   assert.equal(failure.status, 1, failure.error?.message ?? failure.stderr);

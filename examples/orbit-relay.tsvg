@@ -1,0 +1,50 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Orbit Relay</title>
+  <desc>A Swiss modernist poster with an offset vermilion disc, measured orbit lines, and black geometric typography.</desc>
+  <defs>
+    <clipPath id="disc-window"><circle cx="517" cy="232" r="144"/></clipPath>
+    <path id="flight-path" d="M72 353 650 114"/>
+  </defs>
+
+  <rect id="paper" class="w-720 h-480 fill-[#eee9db]"/>
+  <g id="registration-grid" fill="none" stroke="#9c998b" stroke-width=".7">
+    <path d="M43 32v414m634-414v414M33 64h654M33 398h654M43 447h634"/>
+    <path d="M261 64v334m215-334v334M43 120h634M43 175h634M43 231h634M43 286h634M43 342h634" opacity=".31"/>
+  </g>
+
+  <g id="orbital-diagram">
+    <path d="M375 232h284M517 90v284" stroke="#191916" stroke-width="1.1"/>
+    <circle id="vermilion-disc" u="dot-517,232,144 f-[#f2442f]"/>
+    <g clip-path="url(#disc-window)" stroke="#f8edda" fill="none">
+      <g transform="rotate(-34 517 232)" stroke-width="1.2" u="a-spin ms-7600 n-loop motion-origin-[517,232]">
+        <ellipse cx="517" cy="232" rx="166" ry="45"/>
+        <ellipse cx="517" cy="232" rx="166" ry="74"/>
+        <ellipse cx="517" cy="232" rx="166" ry="104"/>
+        <ellipse cx="517" cy="232" rx="166" ry="132"/>
+      </g>
+      <use href="#flight-path" stroke-width="2"/>
+      <path d="M517 88v288m-144-144h288" stroke-dasharray="3 4"/>
+    </g>
+    <use href="#flight-path" stroke="#191916" stroke-width=".9" opacity=".68"/>
+    <circle u="dot-650,114,9 f-[#191916]"/>
+    <circle u="dot-657,348,8 f-[#191916]"/>
+    <path d="M642 348h31m-16-16v33" stroke="#191916" stroke-width=".8"/>
+    <circle u="dot-526,165,10 f-[#fff8e9]"/>
+    <path d="M524 151v29m-13-15h28" stroke="#191916" stroke-width=".9"/>
+  </g>
+
+  <g id="headline" fill="#191916" font-family="Helvetica, Arial, sans-serif" font-size="87" font-weight="800">
+    <text x="52" y="205" textLength="287" lengthAdjust="spacingAndGlyphs">ORBIT</text>
+    <text x="52" y="285" textLength="307" lengthAdjust="spacingAndGlyphs">RELAY</text>
+  </g>
+
+  <g id="edition-details" fill="#191916" font-family="Courier New, monospace" font-size="11" letter-spacing="1.6">
+    <text x="52" y="53">SIGNAL / FORM / MOTION</text>
+    <text x="667" y="53" text-anchor="end">EXHIBITION POSTER</text>
+    <text x="54" y="382">A STUDY IN ORBITAL PATHS</text>
+    <text x="54" y="424" font-size="17" font-weight="bold">23—28 SEPTEMBER</text>
+    <text x="668" y="424" text-anchor="end">51° 29′ N</text>
+    <text x="668" y="440" text-anchor="end">00° 07′ W</text>
+  </g>
+  <circle u="dot-47,306,4 f-[#f2442f]"/>
+</svg>

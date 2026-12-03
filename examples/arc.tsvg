@@ -17,7 +17,7 @@
           u="rubber l-top roughness-86 bevel-soft"/>
     <path d="M209 240c-1-44 9-74 23-98 24-40 70-61 130-61 53 0 103 20 128 59 16 25 22 59 23 97"
           fill="none" stroke="#ccedef" stroke-opacity=".64" stroke-width="2.1" stroke-linecap="round"/>
-    <g id="left-ear" transform="rotate(-12 224 305)">
+    <g id="left-ear" transform="rotate(-12 224 305)" u="a-sway ms-3600 n-loop motion-origin-[224,224]">
       <rect id="left-pivot" u="box-201,208,42,63,12 chrome l-top bevel-hard"/>
       <rect id="left-shell" u="box-168,239,106,135,34 anodized-metal tl roughness-18 bevel-soft occlusion-contact"/>
       <rect id="left-pad" u="box-191,250,86,114,31 rubber l-top-left bevel-soft"/>
@@ -26,7 +26,7 @@
       <rect u="box-178,321,7,18,3 f-[#253742]" />
       <rect u="box-180,344,4,8,2 f-[#b9f4d0] glow-[#90dbc8]"/>
     </g>
-    <g id="right-ear" transform="rotate(12 497 305)">
+    <g id="right-ear" transform="rotate(12 497 305)" u="a-sway ms-3600 d-400 n-loop motion-origin-[497,224]">
       <rect id="right-pivot" u="box-478,208,42,63,12 chrome l-top bevel-hard"/>
       <rect id="right-pad" u="box-442,239,93,135,34 rubber tl bevel-soft occlusion-contact"/>
       <rect id="right-shell" u="box-461,247,87,119,30 anodized-metal l-bottom-left roughness-23 bevel-hard"/>

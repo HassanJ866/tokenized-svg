@@ -1,7 +1,7 @@
 {
   "name": "tailwind-svg",
   "version": "1.0.0-rc.1",
-  "description": "Utility-first compiler for editable, standalone SVG graphics",
+  "description": "Utility-first compiler with editable TSVG, lossless packing, and standalone SVG export",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22.14" },
@@ -31,6 +31,7 @@
   },
   "publishConfig": { "access": "public" },
   "dependencies": {
+    "fflate": "0.8.3",
     "saxes": "6.0.0",
     "svgo": "4.1.0"
   }

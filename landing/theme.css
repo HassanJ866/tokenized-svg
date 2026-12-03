@@ -1,0 +1,68 @@
+@font-face {
+  font-family: Fredoka;
+  src: url('./fonts/fredoka-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url('./fonts/nunito-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --color-red: #ff1744;
+  --color-yellow: #ffd600;
+  --color-blue: #00e5ff;
+  --color-pink: #ff4081;
+  --color-green: #76ff03;
+  --color-orange: #ff9100;
+  --color-purple: #d500f9;
+  --color-teal: #1de9b6;
+  --lavender: #c5a6fa;
+  --cream: #fff9ee;
+  --ink: #151116;
+  --font-rounded: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-code: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --border-radius: 25px;
+  --border-thick: 4px solid #000;
+  --shadow-soft: 6px 6px 0 rgb(0 0 0 / 20%);
+  --shadow-ink: 6px 6px 0 var(--ink);
+  --ease: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --page: var(--cream);
+  --surface: #fffdf7;
+  --foreground: var(--ink);
+  --muted: #4c424b;
+  --line: var(--ink);
+  --quiet-line: #d6cbd0;
+  --highlight: #ffdcec;
+  --focus: #6a1896;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #1c1820;
+  --surface: #28222c;
+  --foreground: #fff8f1;
+  --muted: #d8cddb;
+  --line: #e8dbed;
+  --quiet-line: #665967;
+  --highlight: #442c44;
+  --focus: var(--color-blue);
+}
+
+.theme-toggle { display: none; }
+.theme-ready .theme-toggle { display: inline-grid; }
+.theme-toggle .icon-sun, [data-theme='dark'] .theme-toggle .icon-moon { display: none; }
+[data-theme='dark'] .theme-toggle .icon-sun { display: block; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}

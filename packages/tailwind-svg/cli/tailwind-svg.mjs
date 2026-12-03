@@ -5,17 +5,20 @@ import { open, rename, unlink } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { CompileError, compile } from '../dist/index.js';
+import { CompileError, compile, pack, unpack } from '../dist/index.js';
 import { limits } from '../dist/limits.js';
 
-const help = `Usage: tailwind-svg [input.svg|-] [-o output.svg] [options]
+const help = `Usage: tailwind-svg [input|-] [-o output] [options]
 
-Reads stdin when no input file is supplied. Writes SVG to stdout by default.
+Accepts SVG, editable TSVG, and TSVG1. Reads stdin when no input file is supplied.
+Writes standalone SVG to stdout by default.
 
-  -o, --output PATH    Output SVG file
+  -o, --output PATH    Output file
   -c, --config PATH    JavaScript module exporting compile options as default
       --strict         Reject unknown utility classes
       --static         Compile the base pose without motion
+      --pack           Output token-efficient packed TSVG
+      --unpack         Output editable TSVG from packed input
       --diagnostics=json  Write machine-readable errors to stderr
       --no-optimize    Skip SVGO passes
   -h, --help           Show this message`;
@@ -56,6 +59,8 @@ try {
       config: { type: 'string', short: 'c' },
       strict: { type: 'boolean' },
       static: { type: 'boolean' },
+      pack: { type: 'boolean' },
+      unpack: { type: 'boolean' },
       diagnostics: { type: 'string' },
       'no-optimize': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
@@ -67,13 +72,14 @@ try {
     if (values.diagnostics !== undefined && values.diagnostics !== 'json') {
       throw new Error('Use --diagnostics=json for structured errors.');
     }
+    if (values.pack && values.unpack) throw new Error('Choose either --pack or --unpack.');
     const config = values.config ? (await import(pathToFileURL(resolve(values.config)).href)).default : {};
     if (!config || typeof config !== 'object' || Array.isArray(config)) {
       throw new Error('Config must export an options object as default.');
     }
     const input = positionals[0];
     const source = await sourceFrom(input && input !== '-' ? createReadStream(input) : process.stdin);
-    const output = compile(source, {
+    const output = values.pack ? pack(source) : values.unpack ? unpack(source) : compile(source, {
       ...config,
       strict: values.strict ?? config.strict,
       optimize: values['no-optimize'] ? false : config.optimize,

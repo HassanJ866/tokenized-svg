@@ -3,7 +3,7 @@
   <rect class="w-720 h-480 gradient-[#282942,#111421] light-top"/>
   <g id="gold">
     <rect class="x-56 y-63 w-174 h-143 rounded-16 gradient-[#3e3542,#1c1c2a]"/>
-    <circle u="dot-143,132,49 opal highlight-rim lift"/>
+    <circle u="dot-143,132,49 opal highlight-rim lift a-float ms-3000 n-loop"/>
   </g>
   <g id="glass">
     <rect class="x-273 y-63 w-174 h-143 rounded-16 gradient-[#334968,#181934]"/>
@@ -13,7 +13,7 @@
   </g>
   <g id="steel">
     <rect class="x-490 y-63 w-174 h-143 rounded-16 gradient-[#344057,#1b1e2d]"/>
-    <rect u="box-520,91,114,80,10 anodized-metal lt highlight-strip roughness-22 lift"/>
+    <rect u="box-520,91,114,80,10 anodized-metal lt highlight-strip roughness-22 lift mv-0,-9 ms-3000 d-450 n-loop"/>
   </g>
   <g id="wood">
     <rect class="x-56 y-260 w-174 h-143 rounded-16 gradient-[#3b2a34,#231e2b]"/>
@@ -26,7 +26,7 @@
   </g>
   <g id="fabric">
     <rect class="x-490 y-260 w-174 h-143 rounded-16 gradient-[#343653,#1b2032]"/>
-    <rect u="box-517,288,120,80,10 satin lt roughness-48 lift"/>
+    <rect u="box-517,288,120,80,10 satin lt roughness-48 lift mv-0,-9 ms-3000 d-850 n-loop"/>
   </g>
   <g fill="#e1dceb" font-size="12" font-family="sans-serif" letter-spacing="3" text-anchor="middle">
     <text x="143" y="229">OPAL</text>

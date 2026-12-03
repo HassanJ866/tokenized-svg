@@ -328,6 +328,12 @@ Animate a transform or draw a stroked path.
 
 `motion-float` · `motion-spin` · `motion-sway` · `motion-pulse` · `motion-bounce` · `motion-draw` · `motion-none`
 
+**motion-drift** · `motion-drift-[<x>,<y>]`
+
+Glide by a local offset and return to the starting position.
+
+`motion-drift-[18,-6]`
+
 **motion-duration** · `motion-duration-<100..30000>`
 
 Set the animation duration in milliseconds.
@@ -398,9 +404,14 @@ Exact aliases and prefix aliases are available inside the `u` attribute.
 - `o-` expands to `opacity-`.
 - `sw-` expands to `stroke-width-`.
 - `a-` expands to `motion-`.
+- `mv-` expands to `motion-drift-`.
 - `ms-` expands to `motion-duration-`.
 - `d-` expands to `motion-delay-`.
 - `n-` expands to `motion-repeat-`.
 - `e-` expands to `motion-ease-`.
 
 The [JSON manifest](utilities.json) also contains the complete list of exact aliases.
+
+## Packed TSVG
+
+The version 1 packet starts with `TSVG1`. Use `pack()` to encode editable TSVG, `unpack()` to edit it again, and `compile()` to generate standalone SVG. [Packed source API](reference.md#packed-tsvg)

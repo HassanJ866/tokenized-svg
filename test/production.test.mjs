@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { compile, compileDetailed, CompileError } from 'tailwind-svg';
+import { compile, compileDetailed, CompileError, isPacked, pack, unpack } from 'tailwind-svg';
 import { utilityManifest } from 'tailwind-svg/manifest';
-import { fixtures } from '../scripts/benchmark.mjs';
+import { fixtures, galleryFixtures, measureGallery } from '../scripts/benchmark.mjs';
 
 const cli = fileURLToPath(new URL('../packages/tailwind-svg/cli/tailwind-svg.mjs', import.meta.url));
 
@@ -39,8 +39,44 @@ test('benchmark scenes compile deterministically into standalone SVG', async () 
   }
 });
 
+test('packed TSVG preserves gallery motion and still SVGs and halves the token count on both encodings', async () => {
+  const options = { strict: true, motion: 'static' };
+  for (const { id, source } of await galleryFixtures()) {
+    const expected = readFileSync(new URL(`../examples/${id}.svg`, import.meta.url), 'utf8').trimEnd();
+    const packet = pack(source);
+    assert.equal(compile(packet, options), expected, id);
+    const animated = compile(source, { strict: true });
+    assert.match(animated, /@keyframes /u, id);
+    assert.equal(compile(packet, { strict: true }), animated, id);
+  }
+  for (const tokenizer of ['cl100k_base', 'o200k_base']) {
+    const { counts } = await measureGallery(tokenizer);
+    for (const [id, { packedTokens, nativeTokens }] of Object.entries(counts)) {
+      assert.ok(packedTokens * 2 <= nativeTokens, `${id} on ${tokenizer} uses ${packedTokens} / ${nativeTokens} tokens`);
+    }
+  }
+});
+
+test('pack and unpack preserve mixed text, namespaces and utilities with bounded diagnostics', () => {
+  const source = `<svg xmlns:xlink="http://www.w3.org/1999/xlink" class="canvas-80">\n` +
+    '<g id="coin"><circle u="dot-30,30,10 gold a-float"/></g><use xlink:href="#coin"/>' +
+    '<text xml:space="preserve"> café <tspan> 🎨 </tspan> lane </text></svg>';
+  const packed = pack(source);
+  assert.ok(isPacked(packed));
+  assert.equal(pack(packed), packed);
+  assert.equal(compile(packed, { optimize: false }), compile(source, { optimize: false }));
+  assert.equal(compile(unpack(packed)), compile(source));
+  assert.match(unpack(packed), /café <tspan> 🎨 <\/tspan> lane/u);
+  failure('TSVG1 no payload', 'invalid_packed');
+  failure(packed.replace(/\s[^\s]+$/u, ''), 'invalid_packed');
+  failure(`TSVG1 ${'A '.repeat(524_288)}`, 'resource_limit');
+  assert.throws(() => pack('<svg><script/></svg>'), /Unsupported SVG element/u);
+});
+
 test('manifest describes validated fields, geometry tuples, and new visual treatments', () => {
   assert.equal(utilityManifest.schemaVersion, 1);
+  assert.deepEqual(utilityManifest.packed, { version: 1, marker: 'TSVG1' });
+  assert.ok(isPacked(`${utilityManifest.packed.marker} sample`));
   const names = utilityManifest.families.map(item => item.name);
   assert.equal(new Set(names).size, names.length);
   assert.ok(Object.isFrozen(utilityManifest.compact.aliases));
@@ -78,6 +114,10 @@ test('native motion deduplicates rules, composes slots, and supports a static ba
   assert.doesNotMatch(compile('<svg class="canvas-10"><circle class="center r-1 motion-bounce motion-none"/></svg>'), /<style/u);
   assert.throws(() => compile('<svg><path class="motion-draw" stroke="red" stroke-dasharray="3"/></svg>'), /dash pattern/u);
   assert.throws(() => compile('<svg><circle class="motion-spin motion-duration-30"/></svg>'), /100 to 30000/u);
+  assert.throws(() => compile('<svg><g u="mv-10"/></svg>'), /expects x,y/u);
+  const drift = compile('<svg><g class="motion-spin" u="mv--12,4.5"/></svg>');
+  assert.match(drift, /50%\{transform:translate\(-12px,4\.5px\)\}/u);
+  assert.doesNotMatch(drift, /rotate\(/u);
   assert.throws(() => compile('<svg><circle data-tsvg-motion="fake"/></svg>'), /reserved/u);
   const composed = compile('<svg class="canvas-200"><g class="motion-float" transform="translate(+1.5e1, -3) rotate(25 5 7) scale(.8)"/></svg>');
   assert.match(composed, /transform:translate\(15px,-3px\) translate\(5px,7px\) rotate\(25deg\) translate\(-5px,-7px\) scale\(0\.8\);animation:/u);

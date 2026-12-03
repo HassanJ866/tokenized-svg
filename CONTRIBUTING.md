@@ -9,7 +9,7 @@ npm run build
 npm run dev
 ```
 
-The publishable package lives in `packages/tailwind-svg`. The root contains the Vite entry point, playground, examples, validation, and documentation. Add or change utilities in the compiler registry and regenerate artifacts.
+The publishable package lives in `packages/tailwind-svg`. The website opens at `/` and the editor at `/playground/` on the local Vite server. Add or change utilities in the compiler registry and regenerate artifacts.
 
 ```sh
 npm run reference
@@ -23,7 +23,9 @@ npm run test:browser
 npm run test:renderers
 ```
 
-Keep source fixtures small and name the SVG objects your example needs to edit. Add focused regressions for new utility slots, argument parsing, or visible filter behavior. Update the published token table when benchmark scenes change.
+Keep source fixtures small and name the SVG objects your example needs to edit. Add new examples to `examples/catalog.mjs` and run `npm run examples` to refresh standalone SVGs, per-image counts, and the published totals. Use `npm run reference` to regenerate the catalog and manifest after utility or format changes. Add focused regressions for new utility slots, argument parsing, or visible filter behavior.
+
+After updating a Light & materials example, run `node scripts/gallery-thumbnails.mjs` with Playwright Chromium installed to refresh the gallery thumbnails from the standalone SVGs.
 
 ## Maintainer release steps
 

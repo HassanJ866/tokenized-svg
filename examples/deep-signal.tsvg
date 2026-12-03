@@ -3,7 +3,7 @@
   <rect id="water" class="w-720 h-480 radial-[#193452,#14213f,#080d21,#050917] light-top-left"/>
   <ellipse id="bloom" cx="334" cy="176" rx="151" ry="113" class="fill-[#546cff] opacity-22 blur-46"/>
   <ellipse cx="451" cy="326" rx="107" ry="82" class="fill-[#6534a5] opacity-16 blur-40"/>
-  <g id="plankton" class="fill-[#a9eaff] opacity-45">
+  <g id="plankton" class="fill-[#a9eaff] opacity-45" u="mv-9,-12 ms-5500 n-loop">
     <circle class="x-109 y-124 r-1.6"/><circle class="x-155 y-94 r-.9"/>
     <circle class="x-190 y-65 r-1.4"/><circle class="x-124 y-272 r-1.2"/>
     <circle class="x-199 y-313 r-1.8"/><circle class="x-243 y-388 r-1"/>

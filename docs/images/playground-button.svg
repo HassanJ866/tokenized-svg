@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="46" viewBox="0 0 188 46" role="img" aria-labelledby="title">
+  <title id="title">Open playground</title>
+  <rect x="5" y="5" width="181" height="39" rx="13" fill="#151116"/>
+  <rect x="2" y="2" width="181" height="39" rx="13" fill="#ffd600" stroke="#151116" stroke-width="2.5"/>
+  <path d="m21 16-6 6 6 6m14-12 6 6-6 6m-5-14-4 16" fill="none" stroke="#151116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="51" y="27" fill="#151116" font-family="Nunito, system-ui, sans-serif" font-size="15" font-weight="800">Open playground</text>
+</svg>

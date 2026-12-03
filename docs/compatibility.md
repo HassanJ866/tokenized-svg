@@ -1,19 +1,18 @@
 # Compatibility and release evidence
 
-The compiler and CLI require Node.js 22.14 or newer. The test matrix covers the maintained Node 22, 24, and 26 lines. The browser playground serves a static build and compiles locally in a worker. Exported SVG is rendered by the viewer.
+The compiler and CLI require Node.js 22.14 or newer. Package checks cover Node 22, 24, and 26. The browser playground compiles editable TSVG and `TSVG1` packets locally in a worker. Exported SVG renders in the viewer.
 
-## 1.0.0-rc.1 verification
+## Current release candidate verification
 
 | Surface | Evidence |
 |---|---|
-| Windows packed install | Passed on Node 22.23.5, 24.23.0, and 26.14.0. Verified TypeScript, the package exports, manifest, executable shim, configuration, file output, and JSON errors. |
-| Linux packed install | Passed on Ubuntu 24.04 under WSL with Node 24.23.0, using the same tarball. The compiler tests and artifact checks passed in a clean checkout copy. |
-| macOS packed install | Runs in its own GitHub-hosted workflow. Check its result before publishing the npm package. |
+| Windows npm tarball | Passed on Node.js 22.23.5, 24.23.0, and 26.14.0. Checks cover `pack()` and `unpack()`, TypeScript imports, the manifest, CLI packing, file output, and JSON diagnostics. |
+| Linux and macOS npm tarballs | Package installation checks run in GitHub Actions. [Linux package checks](../.github/workflows/checks.yml) · [macOS package checks](../.github/workflows/package-macos.yml) |
 | Chromium 159.0.8154.6 | Passed the playground workflow and raster-equivalence tests. |
-| Firefox 159.0 and WebKit 27.2 | Passed the six-example output and rendering checks in Playwright. |
-| Motion and Pages subpath | All three engines loaded the site under `/tailwind-svg/`, rendered all six showcase assets, preserved authored transforms in motion, and passed the reduced-motion and static export checks. |
+| Firefox 159.0 and WebKit 27.2 | Passed byte-for-byte export and pixel checks for all packed gallery examples in Playwright. |
+| Motion and Pages subpath | Chromium, Firefox, and WebKit loaded the site under `/tailwind-svg/`, compiled all packed gallery examples, and rendered two distinct frames from each standalone animated SVG. The checks also cover additive transforms and reduced motion. |
 
-The 17 compiler and CLI tests cover utility precedence, extension rules, native SVG compatibility, diagnostics, motion, reference and output limits, and atomic CLI writes. The runtime dependency audit reported zero advisories at verification. Review advisory results again before publishing.
+The compiler and CLI tests cover packing, byte-identical SVG output, utility precedence, diagnostics, motion, resource limits, and atomic file writes. The gallery gate requires at least 50% packed token savings per image with both benchmark tokenizers. [Token benchmark](benchmark.md)
 
 Playwright WebKit supplies an engine-level test for Safari-oriented behavior. Browser engines can differ in filter rasterization and font availability. The checks compare matching exports within each engine. For a renderer without motion support, use a [static SVG](motion.md).
 

@@ -1,5 +1,6 @@
 export type DiagnosticCode =
   | 'invalid_xml'
+  | 'invalid_packed'
   | 'unsupported_svg'
   | 'resource_limit'
   | 'invalid_option'

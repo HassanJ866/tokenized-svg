@@ -16,6 +16,20 @@ Put short utilities in the source-only `u` attribute. The compiler resolves `cla
 | `g-[#da8,#351e36] t-grain o-80` | Gradient, texture, and opacity |
 | `a-float ms-1800 n-loop` | [Floating motion](motion.md) with a 1,800 ms duration and continuous playback |
 
+### Packed TSVG
+
+`pack(source)` takes SVG or utility SVG XML and returns a versioned `TSVG1` packet as text. Pass the packet directly to `compile()` or `compileDetailed()`. Use `unpack(packet)` to recover editable utility SVG and `isPacked(source)` to recognize the packet marker. Tools can read the marker and version from `utilityManifest.packed`.
+
+```js
+import { compile, pack, unpack } from 'tailwind-svg';
+
+const packet = pack('<svg class="canvas-128"><circle id="badge" u="dot-64,64,40 gold soft"/></svg>');
+const svg = compile(packet);
+const editable = unpack(packet);
+```
+
+Packing normalizes XML formatting. It preserves semantic IDs, utility expressions, text spacing, and compiled SVG bytes. Run `tailwind-svg input.tsvg --pack` to pack through the CLI and `tailwind-svg input.packed.tsvg --unpack` to recover source. Packets use the same SVG validation path and report invalid transport data through the `invalid_packed` diagnostic.
+
 ## Geometry, paint, and transforms
 
 | Utility | Parameters and behavior |
@@ -57,7 +71,7 @@ A texture can supply its own base swatch or shade existing fill. A pattern can s
 - Utilities write native attributes. Existing inline CSS still follows the SVG cascade. Native `filter` is replaced when a utility produces a filter. Effects on groups act on the composite group. Filter, clip, and mask utilities based on object bounds need nonzero width and height.
 - Unrecognized classes carry through by default. Names under built-in prefixes are reserved. With `strict: true`, unknown utilities raise errors. Recognized utilities with invalid arguments always raise errors.
 - Author IDs and nested groups are retained. For multiple SVGs inserted inline, use a unique `idPrefix` per compile and keep user-authored IDs unique across the host document. Standalone images scope IDs to the file.
-- Accepted input is well-formed SVG XML in the static subset documented in the [implementation notes](design.md). Use a browser with native SVG filter support for the complete appearance.
+- Accepted input is well-formed SVG XML in the static subset or a `TSVG1` packet containing that XML. Use a browser with native SVG filter support for the complete appearance. [Implementation notes](design.md)
 
 ## Plugins and presets
 

@@ -1,0 +1,39 @@
+<svg class="canvas-720x480" role="img" aria-labelledby="title">
+  <title id="title">Snow at the Shrine</title>
+  <desc>A vermilion shrine gate stands in quiet snow among indigo pines.</desc>
+  <defs>
+    <pattern id="paper-grain" width="31" height="23" patternUnits="userSpaceOnUse"><path d="m2 5 4-1m13 2 3-.8m4 10 2-.4M9 17l3-.7m-11 5 2-.5m14-10 1.8-.5" fill="none" stroke="#483923" stroke-width=".58"/></pattern>
+    <g id="pine-cut">
+      <path d="M-4 1 0-168l6 169Z" fill="#414c50"/>
+      <path d="M0-180q-16 38-42 58l30-7q-20 32-53 53l49-13q-19 27-59 46l54-12q-23 27-62 47l72-11 13-7 14 7 70 11q-41-22-66-49l54 13q-43-23-61-47l51 13q-38-25-57-52l32 8Q18-144 0-180Z" fill="#3f5a62"/>
+      <path d="M0-174q-15 24-37 47l21-4q-18 24-45 45 38-5 60-27 18 20 57 25-26-18-42-43l18 5Q15-153 0-174Zm-63 95q34-4 62-25 26 21 63 26l-20 2-22-6-20-9-13 10-27 7Zm-5 37q38-8 66-28 37 24 72 26l-20 5-24-6-26-9-29 13-22 2Z" fill="#efe9d7"/>
+      <path d="M-44-28q34-15 44-27m7 4q26 16 41 22m-74-62 14-9" fill="none" stroke="#253f49" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect u="box-0,0,720,480 f-[#e3dcc7]"/>
+  <rect x="34" y="29" width="652" height="421" fill="#dce0db" stroke="#746f61" stroke-width="1"/>
+  <circle u="dot-491,129,57 f-[#b67b6e]" opacity=".65"/>
+  <path d="M35 264Q131 202 225 230l78-42 96 53 89-24q114-32 197 29v203H35Z" fill="#a8b7b7"/>
+  <path d="M35 311Q196 250 314 279t371-23v193H35Z" fill="#c6ceca"/>
+  <path d="M35 361q80-37 202-38 117-4 226-29 84-17 223 20v135H35Z" fill="#f1ecdb"/>
+  <path d="M265 449q-24-65 15-94 38-30 118-44l40 6q-101 23-110 54-11 31 28 78Z" fill="#d2c2ad"/>
+  <path d="M298 445q-27-38-10-72 19-30 89-50m-72 112q-14-37 9-67 13-16 46-25m45-18 47-12" fill="none" stroke="#a49487" stroke-width="1.4"/>
+  <g id="pines">
+    <use href="#pine-cut" transform="translate(143 375) scale(1.28)"/>
+    <use href="#pine-cut" transform="translate(60 390) scale(.67)"/>
+    <use href="#pine-cut" transform="translate(604 366) scale(1.46)"/>
+    <use href="#pine-cut" transform="translate(668 394) scale(.58)"/>
+    <use href="#pine-cut" transform="translate(533 325) scale(.53)"/>
+  </g>
+  <g id="shrine-gate" stroke="#4c5051" stroke-width="2" stroke-linejoin="round">
+    <path d="m281 211 19-2-10 142-18 2Zm143-3 19 2 9 138-18-3Z" fill="#ac4f44"/>
+    <path d="M270 338h23v13h-23zm161-2h23v12h-23Z" fill="#3b4e56"/>
+    <path d="M254 219q107 10 211-4v16q-103 10-211 1Z" fill="#c36951"/>
+    <path d="M246 193q106 12 226-7l-4 15q-111 13-221 5Z" fill="#be5d4c"/>
+    <path d="M232 180q110 19 249-5l-10 12q-127 19-232 4Z" fill="#3b4e55"/>
+    <path d="M230 176q114 19 251-5l-4 7q-131 22-247 5Z" fill="#f3ebd8" stroke="none"/>
+    <path d="M351 203h15v35h-15Z" fill="#785950"/>
+  </g>
+  <g fill="#f7f0db" u="mv-5,24 ms-5200 n-loop"><circle cx="92" cy="106" r="2"/><circle cx="168" cy="153" r="2"/><circle cx="226" cy="96" r="2"/><circle cx="319" cy="147" r="2"/><circle cx="411" cy="112" r="2"/><circle cx="528" cy="181" r="2"/><circle cx="607" cy="97" r="2"/><circle cx="668" cy="177" r="2"/></g>
+  <rect x="35" y="30" width="650" height="419" fill="url(#paper-grain)" opacity=".47"/>
+</svg>

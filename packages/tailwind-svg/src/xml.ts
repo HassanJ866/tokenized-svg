@@ -188,6 +188,13 @@ export function walk(element: Element, visit: (element: Element) => void) {
   }
 }
 
+export function bindSvgNamespaces(root: Element) {
+  root.attrs.xmlns = SVG_NS;
+  walk(root, element => {
+    if (element.attrs['xlink:href']) root.attrs['xmlns:xlink'] = XLINK_NS;
+  });
+}
+
 export const escapeText = (value: string) => value.replace(/&/gu, '&amp;').replace(/</gu, '&lt;')
   .replace(/>/gu, '&gt;').replace(/\r/gu, '&#13;');
 export const escapeAttribute = (value: string) => escapeText(value).replace(/"/gu, '&quot;')
