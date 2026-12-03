@@ -39,21 +39,33 @@ async function checkRenderer(browserType) {
       }, previousUrl);
       previousUrl = await previewImage.getAttribute('src');
       const expected = (await readFile(new URL(`../examples/${id}.svg`, import.meta.url), 'utf8')).trimEnd();
-      const pixels = await previewImage.evaluate(async (image, svg) => {
+      const { svg: actual, width } = await previewImage.evaluate(async image => {
         await image.decode();
-        const reference = new Image();
-        reference.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-        await reference.decode();
-        const canvas = document.createElement('canvas');
-        canvas.width = 720;
-        canvas.height = 480;
-        const context = canvas.getContext('2d');
-        context.drawImage(reference, 0, 0);
-        const first = context.getImageData(0, 0, 720, 480).data;
-        context.clearRect(0, 0, 720, 480);
-        context.drawImage(image, 0, 0);
-        const second = context.getImageData(0, 0, 720, 480).data;
-        URL.revokeObjectURL(reference.src);
+        const svg = await (await fetch(image.src)).text();
+        return { svg, width: image.naturalWidth };
+      });
+      assert.equal(width, 720, id);
+      assert.ok(actual === expected, `${id} must produce the tracked standalone SVG byte for byte.`);
+      // WebKit can cache a visible SVG at its CSS box size. Render fresh image
+      // resources at the same intrinsic size before comparing pixel buffers.
+      const pixels = await page.evaluate(async sources => {
+        async function render(svg) {
+          const image = new Image(720, 480);
+          const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+          try {
+            image.src = url;
+            await image.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = 720;
+            canvas.height = 480;
+            const context = canvas.getContext('2d');
+            context.drawImage(image, 0, 0, 720, 480);
+            return context.getImageData(0, 0, 720, 480).data;
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        }
+        const [first, second] = await Promise.all(sources.map(render));
         let changed = 0;
         const colors = new Set();
         for (let i = 0; i < first.length; i += 4) {
@@ -61,9 +73,8 @@ async function checkRenderer(browserType) {
               first[i + 2] !== second[i + 2] || first[i + 3] !== second[i + 3]) changed++;
           if (second[i + 3]) colors.add(second[i] << 16 | second[i + 1] << 8 | second[i + 2]);
         }
-        return { changed, colors: colors.size, width: image.naturalWidth };
-      }, expected);
-      assert.equal(pixels.width, 720, id);
+        return { changed, colors: colors.size };
+      }, [expected, actual]);
       assert.equal(pixels.changed, 0, id);
       assert.ok(pixels.colors > 50, id);
     }
