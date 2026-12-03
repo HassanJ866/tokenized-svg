@@ -66,6 +66,10 @@ function alphabetWords() {
   });
 }
 
+function alphabetLookup() {
+  return wordIds ??= new Map(alphabetWords().map((word, index) => [word, index]));
+}
+
 function badPack(message: string): CompileError {
   return new CompileError('invalid_packed', message);
 }
@@ -90,13 +94,21 @@ function encodeWords(data: Uint8Array) {
 }
 
 function decodeWords(symbols: string[]) {
-  const lookup = wordIds ??= new Map(alphabetWords().map((word, index) => [word, index]));
-  const last = lookup.get(symbols.at(-1) ?? '');
+  const last = alphabetLookup().get(symbols.at(-1) ?? '');
   if (!last) throw badPack('Packed SVG is missing its end marker.');
   const padding = 31 - Math.clz32(last & -last);
   const bitLength = symbols.length * bitsPerWord - padding - 1;
-  if (bitLength % 8 !== 0 || bitLength / 8 <= headerBytes) throw badPack('Packed SVG has an invalid payload length.');
-  const byteLength = bitLength / 8;
+  const leftoverBits = bitLength % 8;
+  if (leftoverBits) {
+    const remaining = leftoverBits === 1 ? '1 bit remains' : `${leftoverBits} bits remain`;
+    throw badPack(`Packed SVG has an invalid payload length. ${remaining} after grouping into 8-bit bytes.`);
+  }
+  if (bitLength / 8 <= headerBytes) throw badPack('Packed SVG has an invalid payload length.');
+  return readWordBytes(symbols, bitLength / 8);
+}
+
+function readWordBytes(symbols: string[], byteLength: number) {
+  const lookup = alphabetLookup();
   const data = new Uint8Array(byteLength);
   let offset = 0;
   let buffer = 0;
@@ -159,11 +171,13 @@ function encodePacket(source: string, usesUtilities: boolean): string {
   return result;
 }
 
-export function decodePacked(source: string): { text: string; usesUtilities: boolean } {
+function packetWords(source: string) {
   if (!isPacked(source)) throw badPack(`Expected a ${packedFormat.marker} document.`);
   if (source.length > limits.inputCodeUnits) throw new CompileError('resource_limit', 'Packed SVG exceeds the input limit.');
-  const [, ...symbols] = source.trim().split(/\s+/u);
-  const packet = decodeWords(symbols);
+  return source.trim().split(/\s+/u).slice(1);
+}
+
+function inflatePacket(packet: Uint8Array, complete: boolean) {
   const header = new DataView(packet.buffer, packet.byteOffset, headerBytes);
   const sizeAndMode = header.getUint32(0);
   const mode = sizeAndMode >>> 30;
@@ -209,14 +223,31 @@ export function decodePacked(source: string): { text: string; usesUtilities: boo
     const chunkSize = 1024;
     for (let start = 0; start < data.length; start += chunkSize) {
       const end = Math.min(start + chunkSize, data.length);
-      inflater.push(data.subarray(start, end), end === data.length);
+      inflater.push(data.subarray(start, end), complete && end === data.length);
     }
-    if (offset !== outputLength || escapedByte) throw badPack('Packed SVG expands to an incorrect size.');
-    const text = decoder.decode(output);
-    if (packetChecksum(text, usesUtilities) !== checksum) throw badPack('Packed SVG checksum does not match.');
-    return { text, usesUtilities };
+    if (complete && (offset !== outputLength || escapedByte)) throw badPack('Packed SVG expands to an incorrect size.');
+    return { bytes: output.subarray(0, offset), usesUtilities, checksum };
   } catch (error) {
     if (error instanceof CompileError) throw error;
     throw badPack('Packed SVG contains invalid compressed data.');
   }
+}
+
+export function decodePacked(source: string): { text: string; usesUtilities: boolean } {
+  const { bytes, usesUtilities, checksum } = inflatePacket(decodeWords(packetWords(source)), true);
+  let text: string;
+  try { text = decoder.decode(bytes); }
+  catch { throw badPack('Packed SVG contains invalid compressed data.'); }
+  if (packetChecksum(text, usesUtilities) !== checksum) throw badPack('Packed SVG checksum does not match.');
+  return { text, usesUtilities };
+}
+
+// Playground only. Read whole bytes before the edit and keep any trailing UTF-8 fragment buffered.
+export function decodePackedPrefix(source: string, wordCount: number) {
+  const words = packetWords(source);
+  if (!Number.isInteger(wordCount) || wordCount < 1 || wordCount >= words.length) return;
+  const byteLength = Math.floor(wordCount * bitsPerWord / 8);
+  if (byteLength <= headerBytes) return;
+  const { bytes, usesUtilities } = inflatePacket(readWordBytes(words.slice(0, wordCount), byteLength), false);
+  return { text: new TextDecoder('utf-8', { fatal: true }).decode(bytes, { stream: true }), usesUtilities };
 }

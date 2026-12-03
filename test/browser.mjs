@@ -197,6 +197,7 @@ try {
   await page.getByRole('alert').waitFor();
   assert.match(await page.getByRole('alert').textContent(), /Expected a TOKENSVG1 document/u);
   assert.equal(await save.isEnabled(), false);
+  assert.equal(await page.getByRole('button', { name: 'Show SVG', exact: true }).isEnabled(), false);
   assert.equal(await page.locator('#status').textContent(), 'Last valid preview');
 
   const svg = '<svg width="64" height="64"><circle id="imported" class="r-14" cx="32" cy="32" r="15"/>' +
@@ -209,16 +210,109 @@ try {
   assert.equal(await source.inputValue(), pack(svg));
   await page.waitForFunction(() => document.querySelector('#image').naturalWidth === 64);
   assert.equal(await page.getByRole('alert').isVisible(), false);
+
+  const originalPacket = await source.inputValue();
+  const validPreview = await page.locator('#image').getAttribute('src');
+  const swapPositions = new Set();
+  for (let trial = 0; trial < 3; trial++) {
+    await page.getByRole('button', { name: 'Test swap' }).click();
+    await page.waitForFunction(() => /in a test copy\. .+/u.test(document.querySelector('#word-change').textContent));
+    const change = await page.locator('#word-change').textContent();
+    const positions = [...change.matchAll(/word (\d+) \(/gu)].map(match => Number(match[1]));
+    assert.equal(positions.length, 2);
+    for (const position of positions) {
+      assert.ok(!swapPositions.has(position), 'Swaps should use fresh word positions.');
+      swapPositions.add(position);
+    }
+  }
+  assert.equal(await source.inputValue(), originalPacket);
+  assert.equal(await page.locator('#image').getAttribute('src'), validPreview);
+  assert.equal(await page.locator('#image').isVisible(), false);
+  assert.equal(await page.getByRole('alert').isVisible(), false);
+  assert.equal(await page.getByRole('button', { name: 'Export original SVG' }).isEnabled(), true);
+
+  const removalPositions = new Set();
+  for (let trial = 0; trial < 3; trial++) {
+    await page.getByRole('button', { name: 'Test removal' }).click();
+    await page.waitForFunction(() => document.querySelector('#word-change').textContent.includes('1 bit remains'));
+    const change = await page.locator('#word-change').textContent();
+    const position = Number(change.match(/Removed word (\d+) \(/u)?.[1]);
+    assert.ok(Number.isInteger(position) && !removalPositions.has(position), 'Removals should use fresh word positions.');
+    removalPositions.add(position);
+  }
+  assert.equal(await source.inputValue(), originalPacket);
+  assert.equal(await page.locator('#image').getAttribute('src'), validPreview);
+  assert.equal(await page.locator('#image').isVisible(), false);
+  assert.equal(await page.getByRole('alert').isVisible(), false);
+  await page.getByRole('button', { name: 'Show original' }).click();
+  assert.equal(await page.locator('#image').isVisible(), true);
+  assert.equal(await save.isEnabled(), true);
+
+  const removed = originalPacket.split(' ');
+  removed.splice(6, 1);
+  await source.fill(removed.join(' '));
+  await page.getByRole('alert').waitFor();
+  assert.match(await page.getByRole('alert').textContent(), /1 bit remains/u);
+  assert.equal(await save.isEnabled(), false);
+  const restore = page.getByRole('button', { name: 'Restore packet' });
+  await restore.click();
+  await page.waitForFunction(() => !document.querySelector('#download').disabled);
+  assert.equal(await source.inputValue(), originalPacket);
+  assert.equal(await page.getByRole('alert').isVisible(), false);
+
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.getByRole('button', { name: 'Copy' }).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), pack(svg));
 
-  const saving = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Save packed' }).click();
-  const packedDownload = await saving;
-  assert.equal(packedDownload.suggestedFilename(), 'imported.tokensvg');
-  const bytes = await readFile(await packedDownload.path());
-  assert.equal(bytes.toString('utf8').trim(), pack(svg));
+  const previewBeforeToggle = await page.locator('#image').getAttribute('src');
+  await page.getByRole('button', { name: 'Show SVG', exact: true }).click();
+  const svgCode = page.getByRole('textbox', { name: 'SVG code' });
+  assert.equal(await svgCode.inputValue(), compile(originalPacket));
+  assert.equal(await svgCode.isEditable(), false);
+  assert.equal(await source.isVisible(), false);
+  assert.equal(await page.getByRole('button', { name: 'Test swap' }).isVisible(), false);
+  assert.equal(await page.locator('#filename').textContent(), 'imported.svg');
+  assert.equal(await page.locator('#image').getAttribute('src'), previewBeforeToggle);
+  await page.getByRole('button', { name: 'Copy' }).click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), compile(originalPacket));
+  await page.getByRole('button', { name: 'Show packed words' }).click();
+  assert.equal(await svgCode.isVisible(), false);
+  assert.equal(await source.inputValue(), originalPacket);
+  assert.equal(await page.getByRole('button', { name: 'Test swap' }).isVisible(), true);
+  assert.equal(await page.locator('#filename').textContent(), 'imported.tokensvg');
+
+  await page.getByRole('button', { name: 'Edit SVG', exact: true }).click();
+  const draft = page.getByRole('textbox', { name: 'SVG source' });
+  await draft.waitFor();
+  assert.equal(await draft.isEditable(), true);
+  assert.match(await draft.inputValue(), /\n  <circle/u);
+  const apply = page.getByRole('button', { name: 'Apply & repack' });
+  await draft.fill('<svg><circle></svg>');
+  await apply.click();
+  await page.getByRole('alert').waitFor();
+  assert.equal(await draft.inputValue(), '<svg><circle></svg>');
+  assert.equal(await save.isEnabled(), false);
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await page.waitForFunction(() => !document.querySelector('#download').disabled);
+  assert.equal(await source.inputValue(), originalPacket);
+
+  await page.getByRole('button', { name: 'Edit SVG', exact: true }).click();
+  const amended = (await draft.inputValue()).replace('r="15"', 'r="21"');
+  await draft.fill(amended);
+  await apply.click();
+  await page.waitForFunction(() => !document.querySelector('#download').disabled);
+  const editedPacket = await source.inputValue();
+  assert.equal(editedPacket, pack(amended));
+  assert.notEqual(editedPacket, originalPacket);
+  const editedSvg = await page.locator('#image').evaluate(async image => {
+    await image.decode();
+    return (await fetch(image.src)).text();
+  });
+  assert.equal(editedSvg, compile(editedPacket));
+  assert.match(editedSvg, /r="21"/u);
+  assert.match(editedSvg, /<tspan>One<\/tspan><tspan> two<\/tspan>/u);
+
+  const bytes = Buffer.from(editedPacket);
   await page.reload();
   await page.locator('#file').setInputFiles({ name: 'restored.tokensvg', mimeType: 'text/plain', buffer: bytes });
   await page.waitForFunction(() => document.querySelector('#filename').textContent === 'restored.tokensvg' &&
@@ -227,9 +321,51 @@ try {
   await save.click();
   const download = await downloading;
   assert.equal(download.suggestedFilename(), 'restored.svg');
-  assert.equal(await readFile(await download.path(), 'utf8'), compile(pack(svg)));
+  assert.equal(await readFile(await download.path(), 'utf8'), editedSvg);
   await page.getByLabel('Preview backdrop').selectOption('light');
   assert.equal(await page.locator('#preview-stage').getAttribute('data-backdrop'), 'light');
+
+  const bars = '<svg viewBox="0 0 160 60">' + Array.from({ length: 16 }, (_, i) =>
+    `<rect x="${i * 10}" width="10" height="60" fill="${i % 2 ? '#ff4081' : '#00e5ff'}"/>`).join('') + '</svg>';
+  await page.locator('#file').setInputFiles({ name: 'bars.svg', mimeType: 'image/svg+xml', buffer: Buffer.from(bars) });
+  await page.waitForFunction(() => document.querySelector('#filename').textContent === 'bars.tokensvg' &&
+    !document.querySelector('#download').disabled);
+  const barsPreview = await page.locator('#image').getAttribute('src');
+  for (const id of ['swap-words', 'remove-word']) {
+    await page.locator('#' + id).evaluate(button => {
+      const random = Math.random;
+      try {
+        Math.random = () => .8;
+        button.click();
+      } finally { Math.random = random; }
+    });
+    const trialImage = page.locator('#trial-image');
+    await trialImage.waitFor();
+    assert.equal(await page.locator('#status').textContent(), 'Partial SVG recovered');
+    assert.equal(await page.locator('#image').isVisible(), false);
+    const partial = await trialImage.evaluate(async image => {
+      await image.decode();
+      return (await fetch(image.src)).text();
+    });
+    const recovered = partial.match(/<rect/g)?.length ?? 0;
+    assert.ok(recovered > 0 && recovered < 16, 'The recovered image should contain only the bars before the edit.');
+    assert.equal(await source.inputValue(), pack(bars));
+    await page.getByRole('button', { name: 'Show original' }).click();
+    assert.equal(await page.locator('#image').getAttribute('src'), barsPreview);
+    assert.equal(await page.locator('#image').isVisible(), true);
+    assert.equal(await trialImage.isVisible(), false);
+  }
+  await page.getByRole('button', { name: 'Test removal' }).evaluate(button => {
+    const random = Math.random;
+    try {
+      Math.random = () => 0;
+      button.click();
+    } finally { Math.random = random; }
+  });
+  await page.getByText('No image decoded', { exact: true }).first().waitFor();
+  assert.equal(await page.locator('#image').isVisible(), false);
+  assert.equal(await page.locator('#trial-image').isVisible(), false);
+  await page.getByRole('button', { name: 'Show original' }).click();
 
   const comparisons = [];
   for (const { title, packet } of await galleryFixtures()) {

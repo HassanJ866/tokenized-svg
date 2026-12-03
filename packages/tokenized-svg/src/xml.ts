@@ -108,7 +108,7 @@ export function referencesFrom(element: Element) {
   });
 }
 
-function parse(source: string): Element {
+function parse(source: string, complete = true): Element {
   if (typeof source !== 'string') throw new CompileError('invalid_xml', 'Expected SVG source as a string.');
   if (source.length > limits.inputCodeUnits) {
     throw new CompileError('resource_limit', 'SVG source exceeds 1 MiB of UTF-16 code units.');
@@ -157,17 +157,25 @@ function parse(source: string): Element {
   const addText = (value: string) => { stack.at(-1)?.children.push(value); };
   parser.on('text', addText);
   parser.on('cdata', addText);
-  parser.write(source).close();
+  parser.write(source);
+  if (complete) parser.close();
   if (!root) throw new CompileError('invalid_xml', 'Expected an SVG document.');
   return root;
 }
 
-export function parseSvg(source: string): Element {
-  const root = parse(source);
+function requireSvgRoot(root: Element): Element {
   if (root.tag !== 'svg') {
     throw new CompileError('unsupported_svg', 'Expected an <svg> root.', { location: root.location, element: root.tag });
   }
   return root;
+}
+
+export function parseSvg(source: string): Element {
+  return requireSvgRoot(parse(source));
+}
+
+export function parseSvgPrefix(source: string): Element {
+  return requireSvgRoot(parse(source, false));
 }
 
 export function parseNativeSvg(source: string): Element {

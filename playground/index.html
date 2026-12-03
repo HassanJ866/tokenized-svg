@@ -38,7 +38,7 @@
       <section class="intro" aria-labelledby="heading">
         <div>
           <h1 id="heading">SVG playground<span>.</span></h1>
-          <p>Import an SVG or open a tokenized file to preview it.</p>
+          <p>Edit the SVG to change the artwork, or test what happens when you change the packed words.</p>
         </div>
         <div class="topbar-actions file-actions">
           <button id="import" class="button button-quiet" type="button">Open file</button>
@@ -47,17 +47,17 @@
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M10 2.75v9m-3.25-3.25L10 11.75 13.25 8.5M4 13v3.25h12V13"/>
             </svg>
-            Export SVG
+            <span id="export-label">Export SVG</span>
           </button>
         </div>
       </section>
 
       <div class="workspace">
-        <section class="editor panel" aria-label="Packed SVG editor">
+        <section class="editor panel" aria-label="Code editor">
           <div class="panel-top">
-            <label for="source" class="preview-label">Packed words</label>
+            <label id="editor-label" for="source" class="preview-label">Packed words</label>
             <div class="editor-actions">
-              <button id="download-packed" class="button button-small" type="button" disabled>Save packed</button>
+              <button id="toggle-code" class="button button-small" type="button" aria-controls="source-panel" disabled>Show SVG</button>
               <button id="copy" class="button button-small" type="button">
                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                   <rect x="7" y="6" width="9" height="11" rx="1.5"/><path d="M5 13H4.5A1.5 1.5 0 0 1 3 11.5v-8A1.5 1.5 0 0 1 4.5 2h7A1.5 1.5 0 0 1 13 3.5V4"/>
@@ -66,9 +66,19 @@
               </button>
             </div>
           </div>
+          <div id="word-tools" class="word-tools" role="group" aria-label="Editing controls">
+            <button id="edit-svg" class="button button-small button-edit" type="button" disabled>Edit SVG</button>
+            <button id="restore-packet" class="button button-small" type="button" hidden>Restore packet</button>
+          </div>
+          <div id="svg-edit-tools" class="word-tools" role="group" aria-label="SVG editing controls" hidden>
+            <button id="apply-svg" class="button button-small button-edit" type="button">Apply &amp; repack</button>
+            <button id="cancel-svg" class="button button-small" type="button">Cancel</button>
+            <p class="word-change">Applying changes creates a new packet from the still SVG.</p>
+          </div>
           <div id="source-panel" class="editor-area">
             <div class="code-layer">
               <textarea id="source" aria-describedby="error" wrap="soft" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+              <textarea id="svg-code" aria-describedby="error" wrap="soft" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden></textarea>
             </div>
           </div>
           <p id="error" role="alert" hidden></p>
@@ -99,8 +109,16 @@
               </label>
             </div>
           </div>
+          <div id="preview-trials" class="word-tools" role="group" aria-label="Live packet tests">
+            <button id="swap-words" class="button button-small" type="button" disabled>Test swap</button>
+            <button id="remove-word" class="button button-small" type="button" disabled>Test removal</button>
+            <button id="show-original" class="button button-small button-edit" type="button" hidden>Show original</button>
+            <p id="word-change" class="word-change"></p>
+          </div>
           <div id="preview-stage" class="preview-stage" data-backdrop="grid">
             <img id="image" alt="Compiled SVG preview" draggable="false">
+            <img id="trial-image" alt="SVG preview from the edited packet" draggable="false" hidden>
+            <div id="trial-message" class="trial-message" hidden></div>
           </div>
           <div class="panel-bottom">
             <span id="preview-size"></span>

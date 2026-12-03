@@ -35,7 +35,7 @@ const packet = pack('<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20"/></
 const svg = compile(packet);
 ```
 
-The playground can open a standard SVG or a `.tokensvg` file, preview the image, and export either format. You can also paste packed words directly into the editor.
+The playground opens standard SVG and `.tokensvg` files. Use **Show SVG** to view the rendered markup or **Edit SVG** and **Apply & repack** to change the artwork and generate a fresh packet. **Test swap** and **Test removal** preview an edited copy, including partial artwork when the decoder can recover the bytes before the edit. **Show original** returns to the working SVG. You can copy either view, paste packed words into the editor, and export standalone SVG.
 
 ## How it works
 
