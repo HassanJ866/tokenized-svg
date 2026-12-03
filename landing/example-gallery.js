@@ -1,7 +1,7 @@
 import { exampleCatalog } from '../examples/catalog.mjs';
 import tokenUsage from '../examples/token-usage.json';
 
-const images = import.meta.glob('../examples/*.svg', { eager: true, import: 'default', query: '?url&no-inline' });
+const images = import.meta.glob('../dist/gallery/*.svg', { eager: true, import: 'default', query: '?url&no-inline' });
 const previews = import.meta.glob('./thumbnails/*-480.webp', { eager: true, import: 'default', query: '?url&no-inline' });
 
 const filters = [
@@ -15,17 +15,17 @@ const filters = [
   ['showcase', 'Light & materials'],
 ];
 
-export const examples = exampleCatalog.map(example => ({ ...example, image: images[`../examples/${example.id}.svg`] }));
+export const examples = exampleCatalog.map(example => ({ ...example, image: images[`../dist/gallery/${example.id}.svg`] }));
 
 function tokenStat(id) {
-  const { tsvgTokens, packedTokens, nativeTokens, packedSavingsPercent } = tokenUsage.counts[id];
+  const { packedTokens, nativeTokens, packedSavingsPercent } = tokenUsage.counts[id];
   const percent = Math.abs(packedSavingsPercent).toFixed(1);
   const stat = document.createElement('span');
   stat.className = 'gallery-token-stat';
   if (packedTokens > nativeTokens) stat.dataset.trend = 'increase';
   const direction = packedTokens < nativeTokens ? 'fewer' : 'more';
   stat.textContent = packedTokens === nativeTokens ? 'Same token count' : `${percent}% ${direction} tokens`;
-  stat.title = `${packedTokens.toLocaleString('en-US')} packed TSVG tokens · ${tsvgTokens.toLocaleString('en-US')} editable TSVG tokens · ${nativeTokens.toLocaleString('en-US')} minified SVG tokens`;
+  stat.title = `${packedTokens.toLocaleString('en-US')} tokens in this gallery packet · ${nativeTokens.toLocaleString('en-US')} minified SVG tokens`;
   return stat;
 }
 

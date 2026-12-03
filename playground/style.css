@@ -129,23 +129,8 @@ h1 span { color: var(--color-pink); -webkit-text-stroke: 1px var(--ink); }
   font: .73rem/1.3 var(--mono);
 }
 .filename { color: #ffd1e1; }
-.tabs { display: flex; align-items: center; gap: 5px; }
-.tabs button {
-  min-height: 34px;
-  padding: 0 .61rem;
-  border: 1.5px solid transparent;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--ink);
-  font-size: .88rem;
-  font-weight: 900;
-  transition: background-color var(--ease), color var(--ease);
-}
-.tabs button:hover { background: #e4d1ff; }
-.tabs button[aria-selected="true"] { color: var(--cream); background: var(--ink); }
 .editor-area {
   --code-font: .8rem/1.7 var(--mono);
-  --line-number-space: 44px;
   --scrollbar-thumb: #a48ac0;
   --scrollbar-track: #2b2232;
   position: relative;
@@ -155,14 +140,14 @@ h1 span { color: var(--color-pink); -webkit-text-stroke: 1px var(--ink); }
   background: var(--code-bg);
 }
 .code-layer { flex: 1 1 auto; min-width: 0; position: relative; }
-.editor-area textarea, .editor-area pre {
+.editor-area textarea {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
   border-radius: 0;
-  padding: 15px 13px 15px var(--line-number-space);
+  padding: 15px;
   margin: 0;
   resize: none;
   font: var(--code-font);
@@ -176,26 +161,12 @@ h1 span { color: var(--color-pink); -webkit-text-stroke: 1px var(--ink); }
 .editor-area textarea {
   outline: none;
   caret-color: var(--code-text);
-  color: transparent;
   overflow: hidden auto;
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
+.editor-area textarea::selection { background: #de99ec61; }
 .editor-area:focus-within { box-shadow: inset 0 0 0 2px var(--lavender); }
-.editor-area pre { width: auto; overflow: hidden; pointer-events: none; counter-reset: editor-line; }
-.editor-area textarea::selection { color: transparent; background: #de99ec61; }
-.editor-area textarea[data-plain], .editor-area textarea[data-plain]::selection { color: var(--code-text); }
-.code-line { position: relative; display: block; min-height: 1lh; counter-increment: editor-line; }
-.code-line::before {
-  content: counter(editor-line);
-  position: absolute;
-  inset: 0 calc(100% + 11px) auto auto;
-  width: calc(var(--line-number-space) - 11px);
-  color: #c1a8c1;
-  text-align: right;
-  white-space: nowrap;
-}
-
 @supports selector(::-webkit-scrollbar) {
   .editor-area textarea { scrollbar-color: auto; scrollbar-width: auto; }
   .editor-area textarea::-webkit-scrollbar { width: 12px; }
@@ -207,10 +178,6 @@ h1 span { color: var(--color-pink); -webkit-text-stroke: 1px var(--ink); }
   }
   .editor-area textarea::-webkit-scrollbar-thumb:hover { background: var(--lavender); }
 }
-.syntax-tag { color: #ff9fca; }
-.syntax-attr { color: #9af4ff; }
-.syntax-value { color: #ffe7a4; }
-.syntax-comment { color: #cdb3d2; }
 #error {
   color: #ffdce9;
   background: #54233e;
@@ -321,42 +288,6 @@ h1 span { color: var(--color-pink); -webkit-text-stroke: 1px var(--ink); }
 }
 .example:is(:hover, :focus-visible) .example-action { background: var(--color-yellow); }
 
-dialog {
-  width: min(92vw, 660px);
-  max-height: 82vh;
-  padding: 0;
-  border: var(--border-thick);
-  box-shadow: var(--shadow-ink);
-  border-radius: var(--border-radius);
-  background: var(--surface);
-  color: var(--foreground);
-}
-dialog::backdrop { background: #1c1425b8; }
-.reference-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  background: var(--lavender);
-  color: var(--ink);
-  padding: 12px 16px;
-  border-bottom: 2px solid var(--ink);
-}
-.reference-top h2 { font: 620 1.45rem/1.1 var(--font-rounded); }
-.reference-body { padding: 20px; display: grid; gap: 19px; }
-.reference-body h3 { font: 620 1.16rem/1.1 var(--font-rounded); }
-.reference-body ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.reference-body code {
-  display: inline-block;
-  color: var(--foreground);
-  background: var(--highlight);
-  border: 1px solid var(--quiet-line);
-  border-radius: 7px;
-  padding: 4px 7px;
-  font: .73rem/1.25 var(--mono);
-}
-
 @media (max-width: 1100px) {
   .topbar-inner, main { width: calc(100% - 72px); }
 }
@@ -381,8 +312,6 @@ dialog::backdrop { background: #1c1425b8; }
 }
 @media (max-width: 420px) {
   .topbar-inner, main { width: calc(100% - 30px); }
-  #open-reference svg { display: none; }
-  #open-reference { font-size: .79rem; padding-inline: .5rem; }
   .theme-ready .topbar .theme-toggle { width: 36px; }
 }
 @media (max-width: 350px) {

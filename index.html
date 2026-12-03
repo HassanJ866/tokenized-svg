@@ -3,28 +3,28 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tailwind-SVG — Small code. Big SVG.</title>
-    <meta name="description" content="A utility-first SVG compiler for editable vector graphics, lossless TSVG packing, and standalone SVG export.">
+    <title>Tokenized SVG — Small code. Big SVG.</title>
+    <meta name="description" content="Pack standard SVG into fewer language-model tokens and export standalone SVG.">
     <meta name="theme-color" content="#fff9ee">
     <script>
       document.documentElement.classList.add('theme-ready', 'nav-ready');
       try {
-        if (localStorage.getItem('tailwind-svg-theme') === 'dark') {
+        if (localStorage.getItem('tokenized-svg-theme') === 'dark') {
           document.documentElement.dataset.theme = 'dark';
           document.querySelector('meta[name="theme-color"]').content = '#1c1820';
         }
       } catch {}
     </script>
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Tailwind-SVG — Small code. Big SVG.">
+    <meta property="og:title" content="Tokenized SVG — Small code. Big SVG.">
     <meta property="og:description" content="Create rich vector graphics, pack the source for sharing, and export standard SVG.">
-    <meta property="og:url" content="https://hassanj866.github.io/tailwind-svg/">
-    <meta property="og:image" content="https://hassanj866.github.io/tailwind-svg/art/social.png">
+    <meta property="og:url" content="https://hassanj866.github.io/tokenized-svg/">
+    <meta property="og:image" content="https://hassanj866.github.io/tokenized-svg/art/social.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tailwind-SVG alongside a tropical print with a golden sun and pink flower.">
+    <meta property="og:image:alt" content="Tokenized SVG alongside a tropical print with a golden sun and pink flower.">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="https://hassanj866.github.io/tailwind-svg/">
+    <link rel="canonical" href="https://hassanj866.github.io/tokenized-svg/">
     <link rel="icon" type="image/svg+xml" href="./landing/mark.svg">
     <link rel="stylesheet" href="./landing/site.css">
     <style>
@@ -54,14 +54,14 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-layout">
-        <a class="site-brand" href="./" aria-label="Tailwind-SVG home">
+        <a class="site-brand" href="./" aria-label="Tokenized SVG home">
           <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span>
-          <span>Tailwind<span class="brand-hyphen">-</span>SVG</span>
+          <span>Tokenized SVG</span>
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Main navigation">
           <a href="#features">Features</a>
           <a href="#examples">Examples</a>
-          <a href="https://github.com/HassanJ866/tailwind-svg/blob/main/docs/reference.md">Docs</a>
+          <a href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/reference.md">Docs</a>
           <a class="action action-yellow nav-mobile-action" href="./playground/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Playground</a>
         </nav>
         <div class="header-actions">
@@ -81,12 +81,12 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> The utility-first SVG framework</p>
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> SVG in fewer tokens</p>
           <h1 id="hero-title">Small code.<span>Big SVG.</span></h1>
-          <p class="hero-description">Create editable SVG with materials, light, texture, and motion. Pack the source to share it with fewer tokens.</p>
+          <p class="hero-description">Turn an SVG into packed words you can save or share. Preview the image and export standalone SVG when you need it.</p>
           <div class="hero-actions">
             <a class="action action-yellow" href="./playground/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Open playground</a>
-            <a class="action action-paper" href="https://github.com/HassanJ866/tailwind-svg"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a>
+            <a class="action action-paper" href="https://github.com/HassanJ866/tokenized-svg"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a>
           </div>
         </div>
 
@@ -129,17 +129,17 @@
 
       <div class="proof">
         <div class="shell proof-grid">
-          <a class="proof-item" href="https://github.com/HassanJ866/tailwind-svg/blob/main/docs/benchmark.md">
+          <a class="proof-item" href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/benchmark.md">
             <!-- gallery-metrics:start -->
-            <span class="proof-number">68.5%</span>
-            <span><strong>Fewer tokens</strong><small>Packed TSVG · 35 scenes</small></span>
+            <span class="proof-number">64.2%</span>
+            <span><strong>Fewer tokens</strong><small>Direct SVG packing · 35 scenes</small></span>
             <!-- gallery-metrics:end -->
           </a>
           <div class="proof-item">
             <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
             <span><strong>Native SVG</strong><small>Standalone and editable</small></span>
           </div>
-          <a class="proof-item" href="https://github.com/HassanJ866/tailwind-svg/blob/main/LICENSE">
+          <a class="proof-item" href="https://github.com/HassanJ866/tokenized-svg/blob/main/LICENSE">
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
             <span><strong>Open source</strong><small>MIT licensed</small></span>
           </a>
@@ -148,27 +148,27 @@
 
       <section class="section shell" id="features" aria-labelledby="features-title">
         <div class="section-heading">
-          <h2 id="features-title">A toolkit for richer SVG.</h2>
-          <a class="text-link" href="https://github.com/HassanJ866/tailwind-svg/blob/main/docs/utility-catalog.md">Utility catalog</a>
+          <h2 id="features-title">From SVG to packed words.</h2>
+          <a class="text-link" href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/reference.md">API and CLI</a>
         </div>
         <div class="feature-grid">
           <article class="feature feature-pink">
             <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></div>
-            <h3>Materials &amp; light</h3>
-            <p>Layer glass, metal, or marble with highlights, grain, and shadows.</p>
-            <code>material-opal</code>
+            <h3>Pack SVG directly</h3>
+            <p>Import an SVG file and save it as a compact text packet.</p>
+            <code>.tokensvg</code>
           </article>
           <article class="feature feature-cyan">
             <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
-            <h3>Editable layers</h3>
-            <p>Keep the IDs and groups you authored, with shared definitions in the export.</p>
+            <h3>Keep your SVG structure</h3>
+            <p>Export with the IDs and groups from your source artwork.</p>
             <code>id="subject"</code>
           </article>
           <article class="feature feature-purple">
             <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></div>
-            <h3>Motion presets</h3>
-            <p>Float, sway, or draw a path, with control over timing and still exports.</p>
-            <code>motion-float</code>
+            <h3>Preview before exporting</h3>
+            <p>Check the artwork in your browser and choose an animated or still export for gallery scenes.</p>
+            <code>.svg</code>
           </article>
         </div>
       </section>
@@ -176,16 +176,16 @@
       <section class="gallery-section" id="examples" aria-labelledby="examples-title">
         <div class="section shell">
           <div class="section-heading">
-            <h2 id="examples-title">Rendered with Tailwind-SVG.</h2>
+            <h2 id="examples-title">Rendered with Tokenized SVG.</h2>
             <a class="text-link" href="./playground/#example-heading">Browse in the playground</a>
           </div>
-          <p class="gallery-method">Token savings compare lossless packed TSVG with equivalent minified SVG using <code data-gallery-tokenizer>o200k_base</code>.</p>
+          <p class="gallery-method">Each example compares its saved packet with equivalent minified SVG using <code data-gallery-tokenizer>o200k_base</code>.</p>
           <div class="gallery-tools">
             <div class="gallery-filters" data-gallery-filters role="group" aria-label="Example styles"></div>
             <p class="gallery-count" data-gallery-status role="status"></p>
           </div>
           <div id="landing-example-list" class="gallery" data-gallery-items></div>
-          <noscript><p><a href="https://github.com/HassanJ866/tailwind-svg/tree/main/examples">Browse the SVG examples on GitHub</a>.</p></noscript>
+          <noscript><p><a href="https://github.com/HassanJ866/tokenized-svg/tree/main/examples">Browse the packed examples on GitHub</a>.</p></noscript>
         </div>
       </section>
 
@@ -196,7 +196,7 @@
             <p>Start with a scene in the browser or install the release candidate from GitHub.</p>
             <div class="hero-actions">
               <a class="action action-yellow" href="./playground/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Open playground</a>
-              <a class="action action-white" href="https://github.com/HassanJ866/tailwind-svg#install"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Installation guide</a>
+              <a class="action action-white" href="https://github.com/HassanJ866/tokenized-svg#install"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Installation guide</a>
             </div>
           </div>
           <div class="ticket-art paper-dots" aria-hidden="true">
@@ -211,14 +211,14 @@
       <div class="shell">
         <div class="footer-layout">
           <div>
-            <a class="site-brand" href="./"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span><span>Tailwind-SVG</span></a>
-            <a class="icon-button social-link" href="https://github.com/HassanJ866/tailwind-svg" aria-label="Tailwind-SVG on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+            <a class="site-brand" href="./"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span><span>Tokenized SVG</span></a>
+            <a class="icon-button social-link" href="https://github.com/HassanJ866/tokenized-svg" aria-label="Tokenized SVG on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
           </div>
-          <nav aria-label="Use Tailwind-SVG"><h2>Explore</h2><a href="./playground/">Playground</a><a href="#features">Features</a><a href="#examples">Examples</a></nav>
-          <nav aria-label="Tailwind-SVG documentation"><h2>Docs</h2><a href="https://github.com/HassanJ866/tailwind-svg/blob/main/docs/utility-catalog.md">Utility catalog</a><a href="https://github.com/HassanJ866/tailwind-svg/blob/main/docs/motion.md">Motion guide</a><a href="https://github.com/HassanJ866/tailwind-svg/blob/main/docs/benchmark.md">Benchmarks</a></nav>
-          <nav aria-label="Project links"><h2>Project</h2><a href="https://github.com/HassanJ866/tailwind-svg/issues">Contact</a><a href="https://github.com/HassanJ866/tailwind-svg/blob/main/LICENSE">MIT license</a><a href="https://github.com/HassanJ866/tailwind-svg/blob/main/SECURITY.md">Security</a></nav>
+          <nav aria-label="Use Tokenized SVG"><h2>Explore</h2><a href="./playground/">Playground</a><a href="#features">Features</a><a href="#examples">Examples</a></nav>
+          <nav aria-label="Tokenized SVG documentation"><h2>Docs</h2><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/reference.md">API and CLI</a><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/motion.md">Motion guide</a><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/benchmark.md">Benchmarks</a></nav>
+          <nav aria-label="Project links"><h2>Project</h2><a href="https://github.com/HassanJ866/tokenized-svg/issues">Contact</a><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/LICENSE">MIT license</a><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/SECURITY.md">Security</a></nav>
         </div>
-        <p class="copyright">© 2026 Tailwind-SVG.</p>
+        <p class="copyright">© 2026 Tokenized SVG.</p>
       </div>
     </footer>
   </body>

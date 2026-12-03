@@ -1,3 +1,4 @@
+import { compile } from 'tokenized-svg';
 import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -45,7 +46,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 820 }, reducedMotion: 'reduce' });
   for (const { file, scenes, accents } of boards) {
     const artwork = await Promise.all(scenes.map(async ({ id, title, label, accent }, index) => {
-      const svg = await readFile(new URL(`examples/${id}.svg`, root));
+      const packet = await readFile(new URL(`examples/${id}.tokensvg`, root), 'utf8');
+      const svg = Buffer.from(compile(packet, { strict: true, motion: 'static' }));
       return { title, label, accent: accent ?? accents[index % accents.length], source: `data:image/svg+xml;base64,${svg.toString('base64')}` };
     }));
     await page.setContent(`<!doctype html><meta charset="UTF-8"><style>

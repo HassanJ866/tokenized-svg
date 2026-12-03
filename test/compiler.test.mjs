@@ -5,9 +5,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { compile, visualUtilities } from 'tailwind-svg';
+import { compile as renderPacket } from 'tokenized-svg';
+import { compileXml as compile } from '../packages/tokenized-svg/dist/compiler.js';
+import { visualUtilities } from '../packages/tokenized-svg/dist/manifest.js';
+import { packUtilityScene } from '../packages/tokenized-svg/dist/packed.js';
 
-const cli = fileURLToPath(new URL('../packages/tailwind-svg/cli/tailwind-svg.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../packages/tokenized-svg/cli/tokenized-svg.mjs', import.meta.url));
 const run = (args, input = '') => spawnSync(process.execPath, [cli, ...args], {
   input, encoding: 'utf8', windowsHide: true,
 });
@@ -158,19 +161,20 @@ test('checks active elements, external references, CSS and XML declarations befo
 
 test('CLI compiles stdin, output files, config and error exit status', () => {
   const source = '<svg class="canvas-32"><circle class="center r-8 material-gold"/></svg>';
-  assert.equal(run(['--strict'], source).stdout.trim(), compile(source));
-  const invalid = run(['--strict'], '<svg class="nope"/>');
+  const packet = packUtilityScene(source);
+  assert.equal(run(['--strict'], packet).stdout.trim(), renderPacket(packet));
+  const invalid = run(['--strict'], packUtilityScene('<svg class="nope"/>'));
   assert.equal(invalid.status, 1);
   assert.match(invalid.stderr, /Unknown utility "nope"/u);
   assert.equal(invalid.stdout, '');
-  const folder = mkdtempSync(join(tmpdir(), 'tailwind-svg-'));
+  const folder = mkdtempSync(join(tmpdir(), 'tokenized-svg-'));
   try {
     const config = join(folder, 'my config.mjs');
     const output = join(folder, 'result.svg');
     writeFileSync(config, 'export default { idPrefix: "brand" };');
-    assert.equal(run(['-', '-c', config, '-o', output, '--no-optimize'], source).status, 0);
+    assert.equal(run(['-', '-c', config, '-o', output, '--no-optimize'], packet).status, 0);
     assert.equal(readFileSync(output, 'utf8').trim(), compile(source, { idPrefix: 'brand', optimize: false }));
-    assert.equal(run(['-', '-c', config, '-o', output, '--strict'], '<svg class="invalid"/>').status, 1);
+    assert.equal(run(['-', '-c', config, '-o', output, '--strict'], packUtilityScene('<svg class="invalid"/>')).status, 1);
     assert.match(readFileSync(output, 'utf8'), /url\(#brand-/u);
   } finally {
     rmSync(folder, { recursive: true, force: true });

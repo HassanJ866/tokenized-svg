@@ -1,5 +1,5 @@
 {
-  "name": "tailwind-svg-project",
+  "name": "tokenized-svg-project",
   "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
   "workspaces": ["packages/*"],
   "scripts": {
     "build": "npm run build:package && npm run build:playground",
-    "build:package": "npm run build --workspace tailwind-svg",
+    "build:package": "npm run build --workspace tokenized-svg",
     "build:playground": "vite build --base=./ --outDir dist/site",
     "dev": "npm run build:package && vite --host 127.0.0.1",
     "preview": "vite preview --outDir dist/site --host 127.0.0.1",
@@ -17,9 +17,8 @@
     "test:package": "node test/package.mjs",
     "examples": "npm run build:package && node scripts/examples.mjs",
     "benchmark": "npm run build:package && node scripts/benchmark.mjs",
-    "reference": "npm run build:package && node scripts/reference.mjs",
     "showcase": "node scripts/showcase.mjs",
-    "check:generated": "node scripts/examples.mjs --check && node scripts/reference.mjs --check"
+    "check:generated": "node scripts/examples.mjs --check"
   },
   "devDependencies": {
     "js-tiktoken": "1.0.21",

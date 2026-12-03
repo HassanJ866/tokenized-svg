@@ -1,6 +1,6 @@
 const root = document.documentElement;
 const toggle = document.querySelector('[data-theme-toggle]');
-const storageKey = 'tailwind-svg-theme';
+const storageKey = 'tokenized-svg-theme';
 
 function showTheme(isDark) {
   root.dataset.theme = isDark ? 'dark' : 'light';

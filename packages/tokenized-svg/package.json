@@ -1,0 +1,34 @@
+{
+  "name": "tokenized-svg",
+  "version": "1.0.0-rc.1",
+  "description": "Pack SVG into fewer language-model tokens and render standalone SVG",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.14" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HassanJ866/tokenized-svg.git",
+    "directory": "packages/tokenized-svg"
+  },
+  "keywords": ["svg", "compression", "tokenization", "vector-graphics", "llm"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": { "tokenized-svg": "./cli/tokenized-svg.mjs" },
+  "files": ["dist/", "cli/"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "publishConfig": { "access": "public" },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "saxes": "6.0.0",
+    "svgo": "4.1.0"
+  }
+}

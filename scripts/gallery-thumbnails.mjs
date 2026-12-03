@@ -1,3 +1,4 @@
+import { compile } from 'tokenized-svg';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { exampleCatalog } from '../examples/catalog.mjs';
@@ -8,7 +9,8 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   for (const { id } of exampleCatalog.filter(example => example.style === 'showcase')) {
-    const svg = await readFile(new URL(`../examples/${id}.svg`, import.meta.url));
+    const packet = await readFile(new URL(`../examples/${id}.tokensvg`, import.meta.url), 'utf8');
+    const svg = Buffer.from(compile(packet, { strict: true, motion: 'static' }));
     const source = `data:image/svg+xml;base64,${svg.toString('base64')}`;
     const dataUrl = await page.evaluate(async url => {
       const image = new Image();

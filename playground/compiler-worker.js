@@ -1,22 +1,13 @@
-import { compileResult, compileXml } from '../packages/tailwind-svg/src/compiler.ts';
-import { CompileError } from '../packages/tailwind-svg/src/diagnostics.ts';
-import { isPacked } from '../packages/tailwind-svg/src/packed-format.ts';
+import { compileDetailed, pack } from '../packages/tokenized-svg/src/index.ts';
+import { CompileError } from '../packages/tokenized-svg/src/diagnostics.ts';
 
-let latestRevision;
-self.addEventListener('message', async ({ data: { revision, source, motion, operation } }) => {
-  latestRevision = revision;
+self.addEventListener('message', ({ data: { revision, packet: input, native, name, motion } }) => {
   try {
-    const codec = operation || isPacked(source) ? await import('../packages/tailwind-svg/src/packed.ts') : undefined;
-    if (revision !== latestRevision) return;
-    if (operation) {
-      const result = operation === 'pack' ? codec.pack(source) : codec.unpack(source);
-      self.postMessage({ revision, operation, ok: true, source: result });
-      return;
-    }
-    const result = compileResult(() => compileXml(codec ? codec.decodePacked(source) : source, { motion }));
-    self.postMessage({ revision, ...result });
+    const packet = native ? pack(input) : input;
+    const result = compileDetailed(packet, { motion });
+    self.postMessage({ revision, name, motion, packet: name ? packet : undefined, ...result });
   } catch (error) {
     const diagnostic = error instanceof CompileError ? error.diagnostic : { message: String(error) };
-    self.postMessage({ revision, operation, ok: false, diagnostics: [diagnostic] });
+    self.postMessage({ revision, ok: false, diagnostics: [diagnostic] });
   }
 });

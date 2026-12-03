@@ -1,8 +1,9 @@
+import { packUtilityScene } from '../packages/tokenized-svg/dist/packed.js';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium, firefox, webkit } from 'playwright';
-import { compile, pack } from 'tailwind-svg';
+import { compile } from 'tokenized-svg';
 import { preview } from 'vite';
 import { exampleCatalog } from '../examples/catalog.mjs';
 import { trackFailedRequests } from './browser-requests.mjs';
@@ -15,24 +16,24 @@ function pauseAt(svg, progress) {
 }
 
 const scenes = await Promise.all(exampleCatalog.map(async ({ id, style }) => {
-  const editable = await readFile(new URL(`../examples/${id}.tsvg`, import.meta.url), 'utf8');
-  const still = (await readFile(new URL(`../examples/${id}.svg`, import.meta.url), 'utf8')).trimEnd();
-  const animated = compile(editable, { strict: true });
-  return { id, style, packet: pack(editable), still, frames: [pauseAt(animated, 0), pauseAt(animated, .37)] };
+  const packet = await readFile(new URL('../examples/' + id + '.tokensvg', import.meta.url), 'utf8');
+  const still = await readFile(new URL('../dist/gallery/' + id + '.svg', import.meta.url), 'utf8');
+  const animated = compile(packet, { strict: true });
+  return { id, style, packet, still, frames: [pauseAt(animated, 0), pauseAt(animated, .37)] };
 }));
 
 const server = await preview({
   root: fileURLToPath(new URL('../', import.meta.url)),
   configFile: false,
-  base: '/tailwind-svg/',
+  base: '/tokenized-svg/',
   build: { outDir: 'dist/site' },
   preview: { host: '127.0.0.1', port: 0 },
 });
-const url = `http://127.0.0.1:${server.httpServer.address().port}/tailwind-svg/playground/`;
+const url = `http://127.0.0.1:${server.httpServer.address().port}/tokenized-svg/playground/`;
 const source = '<svg class="canvas-160x80"><rect id="moving" x="30" y="30" width="22" height="22" fill="blue" ' +
   'transform="translate(22 3)" class="motion-drift-[12,-14] motion-ease-linear"/></svg>';
-const animated = compile(source);
-const still = compile(source, { motion: 'static' });
+const animated = compile(packUtilityScene(source));
+const still = compile(packUtilityScene(source), { motion: 'static' });
 const midframe = pauseAt(animated, .5);
 
 function compareRasters(page, scenes) {
@@ -78,7 +79,7 @@ async function checkRenderer(browserType) {
     const previewImage = page.locator('#image');
     let previousUrl;
     for (const { id, style, packet, still: expected } of scenes) {
-      await page.getByRole('textbox', { name: 'SVG utility source' }).fill(packet);
+      await page.getByRole('textbox', { name: 'Packed words' }).fill(packet);
       await page.waitForFunction(previous => {
         const image = document.querySelector('#image');
         return image.getAttribute('src') && image.src !== previous && !document.querySelector('#download').disabled;
@@ -90,7 +91,7 @@ async function checkRenderer(browserType) {
         return { svg, width: image.naturalWidth };
       });
       assert.equal(width, 720, id);
-      assert.ok(actual === expected, `${id} must produce the tracked standalone SVG byte for byte.`);
+      assert.ok(actual === expected, `${id} must produce the generated standalone SVG byte for byte.`);
       const pixels = await compareRasters(page, [expected, actual]);
       assert.equal(pixels.changed, 0, id);
       // Pixel art uses limited palettes and crisp edges.

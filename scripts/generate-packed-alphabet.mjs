@@ -28,4 +28,4 @@ const source = [
   "].join(' ');",
   '',
 ].join('\n');
-await writeFile(new URL('../packages/tailwind-svg/src/packed-alphabet.ts', import.meta.url), source);
+await writeFile(new URL('../packages/tokenized-svg/src/packed-alphabet.ts', import.meta.url), source);

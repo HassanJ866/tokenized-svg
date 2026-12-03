@@ -3,14 +3,15 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { compile } from 'tailwind-svg';
+import { compile, pack } from 'tokenized-svg';
+import { compileXml } from '../packages/tokenized-svg/dist/compiler.js';
 import { exampleCatalog } from '../examples/catalog.mjs';
-import { compactSource, fixtures, galleryFixtures, rawBaseline } from '../scripts/benchmark.mjs';
+import { galleryFixtures, rawBaseline } from '../scripts/benchmark.mjs';
 import { trackFailedRequests } from './browser-requests.mjs';
 
 const server = await preview({
   root: fileURLToPath(new URL('../', import.meta.url)),
-  base: '/tailwind-svg/',
+  base: '/tokenized-svg/',
   build: { outDir: 'dist/site' },
   configFile: false,
   preview: { host: '127.0.0.1', port: 0 },
@@ -20,15 +21,15 @@ let browser;
 async function checkPageStylesBeforeAppScripts(browser, origin) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
-    await page.addInitScript(() => localStorage.setItem('tailwind-svg-theme', 'dark'));
+    await page.addInitScript(() => localStorage.setItem('tokenized-svg-theme', 'dark'));
     await page.route(/\/assets\/[^/]+\.js$/u, route => route.abort());
-    await page.goto(`${origin}/tailwind-svg/`);
+    await page.goto(`${origin}/tokenized-svg/`);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     assert.equal(await page.getByRole('navigation', { name: 'Main navigation' }).isVisible(), false);
     await page.getByRole('link', { name: 'Open playground', exact: true }).first().click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     assert.equal(await page.locator('.workspace').evaluate(element => getComputedStyle(element).display), 'grid');
-    assert.equal(await page.locator('#output-panel').isVisible(), false);
+    assert.equal(await page.getByLabel('Packed words').isVisible(), true);
     await page.locator('.brand').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     assert.equal(await page.locator('.hero').evaluate(element => getComputedStyle(element).display), 'grid');
@@ -61,27 +62,11 @@ async function checkStyleFilters(page, gallery) {
 }
 
 async function checkWrapping(field) {
-  const layout = await field.evaluate(node => {
-    const mirror = node.closest('.editor-area').querySelector('pre');
-    const lineHeight = Number.parseFloat(getComputedStyle(mirror).lineHeight);
-    const rows = [...mirror.querySelectorAll('.code-line')];
-    node.scrollLeft = 1_000;
-    return {
-      wraps: rows.some(row => row.getBoundingClientRect().height > lineHeight + 1),
-      logicalLines: node.value.split('\n').length,
-      numberedLines: rows.length,
-      horizontalOverflow: node.scrollWidth - node.clientWidth,
-      horizontalScroll: node.scrollLeft,
-      mirrorOverflow: mirror.scrollWidth - mirror.clientWidth,
-      heightDifference: mirror.scrollHeight - node.scrollHeight,
-    };
-  });
-  assert.equal(layout.wraps, true);
-  assert.equal(layout.numberedLines, layout.logicalLines);
-  assert.equal(layout.horizontalOverflow, 0);
-  assert.equal(layout.horizontalScroll, 0);
-  assert.equal(layout.mirrorOverflow, 0);
-  assert.equal(layout.heightDifference, 0);
+  assert.ok(await field.evaluate(node => {
+    node.scrollLeft = 1000;
+    return node.scrollLeft === 0 && node.scrollWidth === node.clientWidth;
+  }), 'Packed words must wrap inside the editor.');
+
 }
 
 async function checkPreviewInView(page) {
@@ -103,7 +88,7 @@ try {
   page.on('pageerror', error => failures.push(error.message));
   page.on('console', message => { if (message.type() === 'error') failures.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`); });
-  await page.goto(`${origin}/tailwind-svg/`);
+  await page.goto(`${origin}/tokenized-svg/`);
   await page.getByRole('heading', { name: /Small code\.\s*Big SVG\./u }).waitFor();
   const landingGallery = page.locator('#landing-example-list');
   await landingGallery.getByRole('link', { name: /Tropic Press/u }).waitFor();
@@ -114,7 +99,7 @@ try {
   const tokenUsage = JSON.parse(await readFile(new URL('../examples/token-usage.json', import.meta.url), 'utf8'));
   const summary = tokenUsage.summary[tokenUsage.tokenizer];
   assert.equal(summary.sceneCount, exampleCatalog.length);
-  assert.equal(await page.locator('.proof-number').textContent(), `${summary.packedSavingsPercent.toFixed(1)}%`);
+  assert.equal(await page.locator('.proof-number').textContent(), `${summary.directSavingsPercent.toFixed(1)}%`);
   const tropic = tokenUsage.counts['tropic-press'];
   const tropicDecrease = (100 * (tropic.nativeTokens - tropic.packedTokens) / tropic.nativeTokens).toFixed(1);
   assert.equal(await landingGallery.locator('[data-example="tropic-press"] .gallery-token-stat').textContent(), `${tropicDecrease}% fewer tokens`);
@@ -122,36 +107,12 @@ try {
   await page.getByRole('button', { name: 'Happy Art Tropical', exact: true }).click();
   await landingGallery.getByRole('link', { name: /Tropic Press/u }).click();
   assert.equal(new URL(page.url()).searchParams.get('example'), 'tropic-press');
-  await page.waitForFunction(() => document.querySelector('#source').value.includes('Tropic Press') &&
+  await page.waitForFunction(() => document.querySelector('#source').value.startsWith('TOKENSVG1 ') &&
     !document.querySelector('#download').disabled);
   const exampleGallery = page.locator('#example-list');
   assert.equal(await exampleGallery.getByRole('button', { name: /Tropic Press/u }).getAttribute('aria-pressed'), 'true');
-  const editable = page.getByRole('textbox', { name: 'SVG utility source' });
-  const sourceTab = page.getByRole('tab', { name: 'TSVG', exact: true });
-  const svgTab = page.getByRole('tab', { name: 'SVG', exact: true });
-  assert.equal(await page.locator('#output-panel pre').textContent(), '');
-  assert.equal(await page.locator('#output').inputValue(), '');
-  await svgTab.click();
-  const beforePacking = await page.locator('#output').inputValue();
-  assert.match(beforePacking, /Tropic Press/u);
-  await sourceTab.click();
-  await page.getByRole('button', { name: 'Pack', exact: true }).click();
-  await page.waitForFunction(() => document.getElementById('source').value.startsWith('TSVG1 ') &&
-    !document.getElementById('download').disabled);
-  assert.equal(await page.locator('#filename').textContent(), 'tropic-press.packed.tsvg');
-  await svgTab.click();
-  assert.equal(await page.locator('#output').inputValue(), beforePacking);
-  await sourceTab.click();
-  await page.getByRole('button', { name: 'Unpack', exact: true }).click();
-  await page.waitForFunction(() => document.getElementById('source').value.startsWith('<svg') &&
-    !document.getElementById('download').disabled);
-  assert.equal(await page.locator('#filename').textContent(), 'tropic-press.tsvg');
-  assert.match(await editable.inputValue(), /id="print"/u);
-  await svgTab.click();
-  assert.equal(await page.locator('#output').inputValue(), beforePacking);
   await page.getByLabel('SVG motion').selectOption('enabled');
-  await page.waitForFunction(() => !document.querySelector('#download').disabled &&
-    document.querySelector('#output').value.includes('@keyframes'));
+  await waitForMotion(true);
   const animating = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export SVG' }).click();
   const animation = await animating;
@@ -161,16 +122,16 @@ try {
   assert.deepEqual(await exampleGallery.locator('.gallery-token-stat').allTextContents(), tokenLabels);
   assert.equal(await exampleGallery.getByText('Show', { exact: true }).count(), exampleCatalog.length);
   await page.locator('#image').evaluate(image => image.decode());
-  await page.goto(`${origin}/tailwind-svg/`);
+  await page.goto(`${origin}/tokenized-svg/`);
   await page.getByRole('link', { name: 'Open playground', exact: true }).first().click();
-  assert.equal(new URL(page.url()).pathname, '/tailwind-svg/playground/');
-  const source = page.getByRole('textbox', { name: 'SVG utility source' });
+  assert.equal(new URL(page.url()).pathname, '/tokenized-svg/playground/');
+  const source = page.getByRole('textbox', { name: 'Packed words' });
   const save = page.getByRole('button', { name: 'Export SVG' });
   await page.waitForFunction(() => document.querySelector('#image').naturalWidth === 720);
   assert.equal(await save.isEnabled(), true);
   assert.equal(await page.getByLabel('SVG motion').inputValue(), 'static');
-  assert.match(await page.locator('#status').textContent(), /shared definitions/u);
-  assert.equal(await page.locator('#filename').textContent(), 'deep-signal.tsvg');
+  assert.match(await page.locator('#status').textContent(), /Ready/u);
+  assert.equal(await page.locator('#filename').textContent(), 'deep-signal.tokensvg');
   await checkWrapping(source);
   const artifacts = new URL('../test-results/', import.meta.url);
   await mkdir(artifacts, { recursive: true });
@@ -187,7 +148,7 @@ try {
       return image.naturalWidth === 480 && image.clientWidth >= card.width - 4 && image.clientHeight > card.height * .65;
     }));
     await example.getByText('Show', { exact: true }).click();
-    await page.waitForFunction(id => document.querySelector('#filename').textContent === `${id}.tsvg` &&
+    await page.waitForFunction(id => document.querySelector('#filename').textContent === `${id}.tokensvg` &&
       !document.querySelector('#download').disabled, id);
     await page.locator('#image').evaluate(image => image.decode());
     assert.equal(await example.getAttribute('aria-pressed'), 'true');
@@ -196,100 +157,81 @@ try {
     await save.click();
     const exported = await exporting;
     assert.equal(exported.suggestedFilename(), `${id}.svg`);
-    const standalone = await readFile(new URL(`../examples/${id}.svg`, import.meta.url), 'utf8');
+    const standalone = await readFile(new URL(`../dist/gallery/${id}.svg`, import.meta.url), 'utf8');
     assert.equal(await readFile(await exported.path(), 'utf8'), standalone.trimEnd());
+  }
+
+  async function waitForMotion(enabled) {
+    await page.waitForFunction(async enabled => {
+      const image = document.querySelector('#image');
+      if (!image.src || document.querySelector('#download').disabled) return false;
+      const svg = await (await fetch(image.src)).text();
+      return svg.includes('@keyframes') === enabled;
+    }, enabled);
   }
 
   await page.getByRole('button', { name: /Deep signal/u }).click();
   await page.getByLabel('SVG motion').selectOption('enabled');
-  await svgTab.click();
-  await page.waitForFunction(() => document.querySelector('#output').value.includes('@keyframes'));
-  assert.match(await page.getByRole('textbox', { name: 'Compiled SVG output' }).inputValue(), /animation-composition:add/u);
+  await waitForMotion(true);
+  assert.match(await page.locator('#image').evaluate(async image => (await fetch(image.src)).text()), /animation-composition:add/u);
   await page.getByLabel('SVG motion').selectOption('static');
-  await page.waitForFunction(() => !document.querySelector('#download').disabled &&
-    !document.querySelector('#output').value.includes('@keyframes'));
+  await waitForMotion(false);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.waitForFunction(() => document.querySelector('#motion').value === 'enabled' &&
-    document.querySelector('#output').value.includes('@keyframes'));
+  await waitForMotion(true);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.waitForFunction(() => document.querySelector('#motion').value === 'static' &&
-    !document.querySelector('#output').value.includes('@keyframes'));
+  await waitForMotion(false);
 
   const material = page.getByRole('button', { name: /Material studies/u });
   await material.click();
-  await page.waitForFunction(() => document.querySelector('#filename').textContent === 'materials.tsvg' &&
+  await page.waitForFunction(() => document.querySelector('#filename').textContent === 'materials.tokensvg' &&
     !document.querySelector('#download').disabled);
-  await page.waitForFunction(() => document.querySelector('#image').complete);
+  await page.locator('#image').evaluate(image => image.decode());
   assert.equal(await material.getAttribute('aria-pressed'), 'true');
   await page.screenshot({ path: fileURLToPath(new URL('playground-materials.png', artifacts)) });
-  await svgTab.click();
-  const output = page.getByRole('textbox', { name: 'Compiled SVG output' });
-  const formatted = await output.inputValue();
-  assert.match(formatted, /\n {2}<defs>\n {4}</u);
-  const stillMaterials = await readFile(new URL('../examples/materials.svg', import.meta.url), 'utf8');
-  assert.equal(compile(formatted), stillMaterials.trimEnd());
-  const outputPanel = page.getByRole('tabpanel', { name: 'SVG', exact: true });
-  await checkWrapping(output);
-  assert.ok(await outputPanel.locator('pre .syntax-tag').count() > 0);
-  await output.evaluate(field => { field.scrollTop = 140; });
-  await page.waitForFunction(() => {
-    const panel = document.querySelector('#output-panel');
-    const field = panel.querySelector('textarea');
-    return field.scrollTop > 0 && panel.querySelector('pre').scrollTop === field.scrollTop;
-  });
-  await output.evaluate(field => { field.scrollTop = 0; });
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.getByRole('button', { name: 'Copy' }).click();
-  const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-  assert.equal(clipboard.replace(/\r\n/gu, '\n'), formatted);
-  await page.screenshot({ path: fileURLToPath(new URL('playground-compiled.png', artifacts)) });
-  await svgTab.press('ArrowLeft');
-  assert.equal(await sourceTab.getAttribute('aria-selected'), 'true');
 
-  const large = '<svg class="canvas-64">\n' + '<circle class="center r-16"/>\n'.repeat(600) + '</svg>';
-  await source.fill(large);
-  await page.locator('textarea#source[data-plain]').waitFor();
-  await page.waitForFunction(() => !document.querySelector('#download').disabled);
-  await svgTab.click();
-  assert.match(await output.inputValue(), /<circle cx="32" cy="32" r="16"\/>/u);
-  assert.equal(await output.getAttribute('data-plain'), '');
-  await sourceTab.click();
-
-  await source.fill('<svg class="canvas-64"><rect></svg>');
+  await source.fill('TSVG1 old packet');
   await page.getByRole('alert').waitFor();
-  assert.match(await page.getByRole('alert').textContent(), /unexpected close tag/iu);
+  assert.match(await page.getByRole('alert').textContent(), /Expected a TOKENSVG1 document/u);
   assert.equal(await save.isEnabled(), false);
   assert.equal(await page.locator('#status').textContent(), 'Last valid preview');
 
-  const edited = '<svg class="canvas-64"><circle id="edited" class="center r-16 material-gold shadow-soft"/>' +
+  const svg = '<svg width="64" height="64"><circle id="imported" class="r-14" cx="32" cy="32" r="15"/>' +
     '<text><tspan>One</tspan><tspan> two</tspan></text></svg>';
-  await source.fill(edited);
-  await page.waitForFunction(() => !document.querySelector('#download').disabled);
-  assert.equal(await source.getAttribute('data-plain'), null);
-  assert.equal(await page.getByRole('alert').isVisible(), false);
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Open file' }).click();
+  await (await chooser).setFiles({ name: 'imported.svg', mimeType: 'image/svg+xml', buffer: Buffer.from(svg) });
+  await page.waitForFunction(() => document.querySelector('#filename').textContent === 'imported.tokensvg' &&
+    !document.querySelector('#download').disabled);
+  assert.equal(await source.inputValue(), pack(svg));
   await page.waitForFunction(() => document.querySelector('#image').naturalWidth === 64);
-  await svgTab.click();
-  assert.match(await output.inputValue(), /<text><tspan>One<\/tspan><tspan> two<\/tspan><\/text>/u);
+  assert.equal(await page.getByRole('alert').isVisible(), false);
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByRole('button', { name: 'Copy' }).click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), pack(svg));
+
+  const saving = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save packed' }).click();
+  const packedDownload = await saving;
+  assert.equal(packedDownload.suggestedFilename(), 'imported.tokensvg');
+  const bytes = await readFile(await packedDownload.path());
+  assert.equal(bytes.toString('utf8').trim(), pack(svg));
+  await page.reload();
+  await page.locator('#file').setInputFiles({ name: 'restored.tokensvg', mimeType: 'text/plain', buffer: bytes });
+  await page.waitForFunction(() => document.querySelector('#filename').textContent === 'restored.tokensvg' &&
+    !document.querySelector('#download').disabled);
   const downloading = page.waitForEvent('download');
   await save.click();
   const download = await downloading;
-  assert.equal(download.suggestedFilename(), 'materials.svg');
-  assert.equal(await readFile(await download.path(), 'utf8'), compile(edited));
+  assert.equal(download.suggestedFilename(), 'restored.svg');
+  assert.equal(await readFile(await download.path(), 'utf8'), compile(pack(svg)));
   await page.getByLabel('Preview backdrop').selectOption('light');
   assert.equal(await page.locator('#preview-stage').getAttribute('data-backdrop'), 'light');
 
-  await page.getByRole('button', { name: 'Utility reference' }).click();
-  await page.getByRole('dialog').waitFor();
-  assert.equal(await page.getByRole('dialog').getByText('material-gold', { exact: true }).count(), 1);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.getByRole('dialog').isVisible(), false);
-
   const comparisons = [];
-  const controls = (await fixtures()).filter(({ id }) => !id);
-  for (const { title, source } of [...await galleryFixtures(), ...controls]) {
-    comparisons.push([title, compile(source, { strict: true, motion: 'static' }), rawBaseline(compactSource(source))]);
+  for (const { title, packet } of await galleryFixtures()) {
+    comparisons.push([title, compile(packet, { strict: true, motion: 'static' }), compile(pack(rawBaseline(packet)))]);
   }
-  const simple = (classes, x = 20) => compile(`<svg class="canvas-360x160">
+  const simple = (classes, x = 20) => compileXml(`<svg class="canvas-360x160">
     <rect class="x-${x} y-45 w-88 h-65 ${classes}"/></svg>`);
   const probes = [
     ['Seeded grain', simple('fill-slate texture-grain seed-13'), simple('fill-slate texture-grain seed-5')],
@@ -335,15 +277,13 @@ try {
 
   await page.setViewportSize({ width: 390, height: 844 });
   await exampleGallery.getByRole('button', { name: 'Show Spectral valley in live preview' }).press('Enter');
-  await page.waitForFunction(() => document.querySelector('#filename').textContent === 'spectral.tsvg' &&
+  await page.waitForFunction(() => document.querySelector('#filename').textContent === 'spectral.tokensvg' &&
     !document.querySelector('#download').disabled);
   await page.locator('#image').evaluate(image => image.decode());
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   await checkPreviewInView(page);
   await checkWrapping(source);
   await page.screenshot({ path: fileURLToPath(new URL('playground-mobile.png', artifacts)), fullPage: true });
-  await svgTab.click();
-  await checkWrapping(output);
   assert.deepEqual([...failures, ...failedRequests()], []);
   console.log(`Playground and pixel checks passed in Chromium ${browser.version()}.`);
 } finally {

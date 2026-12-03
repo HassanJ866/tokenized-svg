@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { compile, compileDetailed, CompileError, isPacked, pack, unpack } from 'tailwind-svg';
-import { utilityManifest } from 'tailwind-svg/manifest';
-import { fixtures, galleryFixtures, measureGallery } from '../scripts/benchmark.mjs';
+import { compile as renderPacket, compileDetailed as renderDetailed, CompileError, isPacked, pack } from 'tokenized-svg';
+import { compileXml as compile, compileResult } from '../packages/tokenized-svg/dist/compiler.js';
+import { packUtilityScene } from '../packages/tokenized-svg/dist/packed.js';
+import { utilityManifest } from '../packages/tokenized-svg/dist/manifest.js';
+import { galleryFixtures, rawBaseline } from '../scripts/benchmark.mjs';
 
-const cli = fileURLToPath(new URL('../packages/tailwind-svg/cli/tailwind-svg.mjs', import.meta.url));
+const compileDetailed = (source, options) => compileResult(() => compile(source, options));
+const cli = fileURLToPath(new URL('../packages/tokenized-svg/cli/tokenized-svg.mjs', import.meta.url));
 
 function failure(source, code) {
   const result = compileDetailed(source, { strict: true });
@@ -29,53 +33,58 @@ test('compact geometry and aliases resolve through the same slots as class utili
   assert.throws(() => compile('<svg><rect u="dot-1,2,3"/></svg>'), /unsupported/u);
 });
 
-test('benchmark scenes compile deterministically into standalone SVG', async () => {
-  for (const { title, source } of await fixtures()) {
-    const options = { strict: true, motion: 'static' };
-    const svg = compile(source, options);
-    assert.match(svg, /<svg xmlns="http:\/\/www.w3.org\/2000\/svg"/u, title);
-    assert.doesNotMatch(svg, /\bu="|@keyframes/u, title);
-    assert.equal(compile(source, options), svg, title);
-  }
-});
-
-test('packed TSVG preserves gallery motion and still SVGs and halves the token count on both encodings', async () => {
-  const options = { strict: true, motion: 'static' };
-  for (const { id, source } of await galleryFixtures()) {
-    const expected = readFileSync(new URL(`../examples/${id}.svg`, import.meta.url), 'utf8').trimEnd();
-    const packet = pack(source);
-    assert.equal(compile(packet, options), expected, id);
-    const animated = compile(source, { strict: true });
-    assert.match(animated, /@keyframes /u, id);
-    assert.equal(compile(packet, { strict: true }), animated, id);
-  }
-  for (const tokenizer of ['cl100k_base', 'o200k_base']) {
-    const { counts } = await measureGallery(tokenizer);
-    for (const [id, { packedTokens, nativeTokens }] of Object.entries(counts)) {
-      assert.ok(packedTokens * 2 <= nativeTokens, `${id} on ${tokenizer} uses ${packedTokens} / ${nativeTokens} tokens`);
+test('migrated scenes keep their standalone SVG bytes with and without motion', () => {
+  const fixtures = JSON.parse(readFileSync(new URL('./gallery-render-hashes.json', import.meta.url), 'utf8'));
+  for (const [id, hashes] of Object.entries(fixtures)) {
+    const packet = readFileSync(new URL('../examples/' + id + '.tokensvg', import.meta.url), 'utf8');
+    assert.ok(isPacked(packet), id);
+    for (const [motion, expected] of Object.entries(hashes)) {
+      const svg = renderPacket(packet, { strict: true, motion });
+      assert.equal(createHash('sha256').update(svg).digest('hex'), expected, id + ' ' + motion);
     }
   }
 });
 
-test('pack and unpack preserve mixed text, namespaces and utilities with bounded diagnostics', () => {
-  const source = `<svg xmlns:xlink="http://www.w3.org/1999/xlink" class="canvas-80">\n` +
-    '<g id="coin"><circle u="dot-30,30,10 gold a-float"/></g><use xlink:href="#coin"/>' +
+test('direct SVG imports preserve standard SVG classes and validate the graph', async () => {
+  for (const { id, packet } of await galleryFixtures()) {
+    const native = rawBaseline(packet);
+    const exported = renderPacket(pack(native));
+    assert.match(exported, /<svg xmlns="http:\/\/www.w3.org\/2000\/svg"/u, id);
+    assert.doesNotMatch(exported, /\bu="|@keyframes/u, id);
+  }
+  const source = '<svg xmlns:xlink="http://www.w3.org/1999/xlink" class="canvas-80" viewBox="0 0 80 80">' +
+    '<g id="coin"><circle class="r-14" cx="30" cy="30" r="10"/></g><use xlink:href="#coin"/>' +
     '<text xml:space="preserve"> café <tspan> 🎨 </tspan> lane </text></svg>';
-  const packed = pack(source);
-  assert.ok(isPacked(packed));
-  assert.equal(pack(packed), packed);
-  assert.equal(compile(packed, { optimize: false }), compile(source, { optimize: false }));
-  assert.equal(compile(unpack(packed)), compile(source));
-  assert.match(unpack(packed), /café <tspan> 🎨 <\/tspan> lane/u);
-  failure('TSVG1 no payload', 'invalid_packed');
-  failure(packed.replace(/\s[^\s]+$/u, ''), 'invalid_packed');
-  failure(`TSVG1 ${'A '.repeat(524_288)}`, 'resource_limit');
+  const packet = pack(source);
+  const svg = renderPacket(packet, { strict: true, optimize: false });
+  assert.match(svg, /class="canvas-80"/u);
+  assert.match(svg, /class="r-14" cx="30" cy="30" r="10"/u);
+  assert.match(svg, /xmlns:xlink="http:\/\/www.w3.org\/1999\/xlink"/u);
+  assert.match(svg, /café <tspan> 🎨 <\/tspan> lane/u);
+  assert.match(svg, /<use xlink:href="#coin"\/>/u);
   assert.throws(() => pack('<svg><script/></svg>'), /Unsupported SVG element/u);
+  assert.throws(() => pack('<svg><circle u="dot-1,2,3"/></svg>'), /retired utility/u);
+  assert.throws(() => pack('<svg><g id="cycle"><use href="#cycle"/></g></svg>'), /Cyclic local/u);
+  assert.throws(() => pack('<svg><g id="a"/><g id="a"/></svg>'), /Duplicate SVG ID/u);
+});
+
+test('packet rendering rejects old headers, XML, and malformed or oversized packets', () => {
+  const packet = pack('<svg/>');
+  assert.ok(isPacked(packet));
+  assert.equal(isPacked('TSVG1 old packet'), false);
+  for (const text of ['TSVG1 old packet', '<svg/>', 'TOKENSVG1 no payload', packet.replace(/\s[^\s]+$/u, '')]) {
+    const result = renderDetailed(text);
+    assert.equal(result.ok, false);
+    assert.equal(result.diagnostics[0].code, 'invalid_packed');
+  }
+  const oversized = renderDetailed('TOKENSVG1 ' + 'A '.repeat(524_288));
+  assert.equal(oversized.ok, false);
+  assert.equal(oversized.diagnostics[0].code, 'resource_limit');
 });
 
 test('manifest describes validated fields, geometry tuples, and new visual treatments', () => {
   assert.equal(utilityManifest.schemaVersion, 1);
-  assert.deepEqual(utilityManifest.packed, { version: 1, marker: 'TSVG1' });
+  assert.deepEqual(utilityManifest.packed, { version: 1, marker: 'TOKENSVG1' });
   assert.ok(isPacked(`${utilityManifest.packed.marker} sample`));
   const names = utilityManifest.families.map(item => item.name);
   assert.equal(new Set(names).size, names.length);
@@ -157,18 +166,18 @@ test('rejects local reference cycles and bounds expansion and filter work', () =
 });
 
 test('CLI reports structured failures and atomically replaces valid output', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'tailwind-svg-atomic-'));
+  const directory = mkdtempSync(join(tmpdir(), 'tokenized-svg-atomic-'));
   const target = join(directory, 'result.svg');
   const run = (input, ...args) => spawnSync(process.execPath, [cli, '-', '-o', target, ...args],
     { input, encoding: 'utf8', windowsHide: true });
   try {
     writeFileSync(target, 'previous output');
-    const invalid = run('<svg><circle id="bad" u="unknown"/></svg>', '--diagnostics=json');
+    const invalid = run('<svg><circle id="bad" u="unknown"/></svg>', '--pack', '--diagnostics=json');
     assert.equal(invalid.status, 1);
     assert.equal(invalid.stdout, '');
     assert.equal(JSON.parse(invalid.stderr)[0].objectId, 'bad');
     assert.equal(readFileSync(target, 'utf8'), 'previous output');
-    const valid = run('<svg class="canvas-100"><circle u="dot-50,50,10 a-float"/></svg>', '--static');
+    const valid = run(packUtilityScene('<svg class="canvas-100"><circle u="dot-50,50,10 a-float"/></svg>'), '--static');
     assert.equal(valid.status, 0, valid.stderr);
     assert.doesNotMatch(readFileSync(target, 'utf8'), /@keyframes/u);
     assert.deepEqual(readdirSync(directory), ['result.svg']);
