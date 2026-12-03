@@ -171,9 +171,13 @@ try {
   }
 
   await page.getByRole('button', { name: /Deep signal/u }).click();
+  await page.waitForFunction(() => document.querySelector('#filename').textContent === 'deep-signal.tokensvg' &&
+    !document.querySelector('#download').disabled);
   await page.getByLabel('SVG motion').selectOption('enabled');
   await waitForMotion(true);
-  assert.match(await page.locator('#image').evaluate(async image => (await fetch(image.src)).text()), /animation-composition:add/u);
+  const additive = await page.locator('#image').evaluate(async image =>
+    (await (await fetch(image.src)).text()).includes('animation-composition:add'));
+  assert.ok(additive, 'Deep Signal should render additive motion.');
   await page.getByLabel('SVG motion').selectOption('static');
   await waitForMotion(false);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
