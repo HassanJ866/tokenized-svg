@@ -6,6 +6,7 @@ import { preview } from 'vite';
 import { compile } from 'tailwind-svg';
 import { exampleCatalog } from '../examples/catalog.mjs';
 import { compactSource, fixtures, galleryFixtures, rawBaseline } from '../scripts/benchmark.mjs';
+import { trackFailedRequests } from './browser-requests.mjs';
 
 const server = await preview({
   root: fileURLToPath(new URL('../', import.meta.url)),
@@ -98,9 +99,9 @@ try {
   await checkPageStylesBeforeAppScripts(browser, origin);
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const failures = [];
+  const failedRequests = await trackFailedRequests(page);
   page.on('pageerror', error => failures.push(error.message));
   page.on('console', message => { if (message.type() === 'error') failures.push(message.text()); });
-  page.on('requestfailed', request => failures.push(`${request.url()} ${request.failure().errorText}`));
   page.on('response', response => { if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`); });
   await page.goto(`${origin}/tailwind-svg/`);
   await page.getByRole('heading', { name: /Small code\.\s*Big SVG\./u }).waitFor();
@@ -159,6 +160,7 @@ try {
   await checkStyleFilters(page, exampleGallery);
   assert.deepEqual(await exampleGallery.locator('.gallery-token-stat').allTextContents(), tokenLabels);
   assert.equal(await exampleGallery.getByText('Show', { exact: true }).count(), exampleCatalog.length);
+  await page.locator('#image').evaluate(image => image.decode());
   await page.goto(`${origin}/tailwind-svg/`);
   await page.getByRole('link', { name: 'Open playground', exact: true }).first().click();
   assert.equal(new URL(page.url()).pathname, '/tailwind-svg/playground/');
@@ -335,13 +337,14 @@ try {
   await exampleGallery.getByRole('button', { name: 'Show Spectral valley in live preview' }).press('Enter');
   await page.waitForFunction(() => document.querySelector('#filename').textContent === 'spectral.tsvg' &&
     !document.querySelector('#download').disabled);
+  await page.locator('#image').evaluate(image => image.decode());
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   await checkPreviewInView(page);
   await checkWrapping(source);
   await page.screenshot({ path: fileURLToPath(new URL('playground-mobile.png', artifacts)), fullPage: true });
   await svgTab.click();
   await checkWrapping(output);
-  assert.deepEqual(failures, []);
+  assert.deepEqual([...failures, ...failedRequests()], []);
   console.log(`Playground and pixel checks passed in Chromium ${browser.version()}.`);
 } finally {
   await browser?.close();

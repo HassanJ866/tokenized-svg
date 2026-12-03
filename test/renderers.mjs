@@ -5,6 +5,7 @@ import { chromium, firefox, webkit } from 'playwright';
 import { compile, pack } from 'tailwind-svg';
 import { preview } from 'vite';
 import { exampleCatalog } from '../examples/catalog.mjs';
+import { trackFailedRequests } from './browser-requests.mjs';
 
 function pauseAt(svg, progress) {
   return svg.replace(/<style>(.*?)<\/style>/su, (_style, css) => `<style>${css.replace(
@@ -70,8 +71,8 @@ async function checkRenderer(browserType) {
   try {
     const page = await browser.newPage({ viewport: { width: 1100, height: 880 }, reducedMotion: 'reduce' });
     const failures = [];
+    const failedRequests = await trackFailedRequests(page);
     page.on('pageerror', error => failures.push(error.message));
-    page.on('requestfailed', request => failures.push(request.url()));
     const response = await page.goto(url);
     assert.equal(response.status(), 200);
     const previewImage = page.locator('#image');
@@ -96,7 +97,7 @@ async function checkRenderer(browserType) {
       const minimumColors = style === 'pixel' ? 16 : 51;
       assert.ok(pixels.colors >= minimumColors, `${id} drew ${pixels.colors} colors, expected at least ${minimumColors}`);
     }
-    assert.deepEqual(failures, []);
+    assert.deepEqual([...failures, ...failedRequests()], []);
     await page.close();
 
     const motionPage = await browser.newPage({ reducedMotion: 'no-preference' });
