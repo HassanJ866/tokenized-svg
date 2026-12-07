@@ -1,0 +1,29 @@
+{
+  "name": "tokenized-svg-project",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.14" },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "npm run build:package && npm run build:playground",
+    "build:package": "npm run build --workspace tokenized-svg",
+    "build:playground": "vite build --base=./ --outDir dist/site",
+    "dev": "npm run build:package && vite --host 127.0.0.1",
+    "preview": "vite preview --outDir dist/site --host 127.0.0.1",
+    "test": "npm run build:package && node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs",
+    "test:renderers": "node test/renderers.mjs",
+    "test:package": "node test/package.mjs",
+    "examples": "npm run build:package && node scripts/examples.mjs",
+    "benchmark": "npm run build:package && node scripts/benchmark.mjs",
+    "showcase": "node scripts/showcase.mjs",
+    "check:generated": "node scripts/examples.mjs --check"
+  },
+  "devDependencies": {
+    "js-tiktoken": "1.0.21",
+    "playwright": "1.65.2",
+    "typescript": "~5.9.3",
+    "vite": "^6.4.0"
+  }
+}

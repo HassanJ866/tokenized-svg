@@ -1,0 +1,154 @@
+{
+  "arc": {
+    "static": "df9df8eebc820d384893234ebedeff65550bfff358fc9659cc2500908ce9da19",
+    "enabled": "5128c8ebc94c4228571e74c7e6c01bd1cc62ac93009af18b10af5d01ac943bc9"
+  },
+  "arcade-cutaway": {
+    "static": "bd0acd7f74620789223190300499e98b185827fc364935e3a83820d6b270d8c8",
+    "enabled": "5bed7032bdf6ad03f3b24273fef74b3fc3adeaf2f9a54842b9104f91d64aff28"
+  },
+  "astrolabe": {
+    "static": "c865d5549a73cbe4107247147fe3aef162bad7625a2892dc1bb3146c9e9e005d",
+    "enabled": "c865d5549a73cbe4107247147fe3aef162bad7625a2892dc1bb3146c9e9e005d"
+  },
+  "autumn-tram": {
+    "static": "8533f769ef605462bf3637c24d3f933cb8156cc1e48d6bb1eb3520e78ce73852",
+    "enabled": "79db4bb3485597905170b1238a61708cc733863a491725aa54595ea02e38838a"
+  },
+  "citrus-parade": {
+    "static": "256aa6a4edf7c390fb00eaaa52dd9b00d13150843e29879d71e2afff1d4086ae",
+    "enabled": "f7a5522d590f8b17d1533956fcd17e2549d5db37551669b57507a9ad820d76ab"
+  },
+  "corner-bookshop": {
+    "static": "7698b9bc27b72c4a0dfc37f30fc755b50e625a7b689478260688cc98b3a0ecc5",
+    "enabled": "62887e492ae93836e86cb46b5f5f5c2191c3f97bfc08465759f824f605861a5f"
+  },
+  "deep-signal": {
+    "static": "121e70107140eb4e4fe8044805665c89aad2e3346624c58efa9fef7ead490385",
+    "enabled": "9ce112bb521d6c6783beabd57f392021b1a3781eb4d92c03092943d5b847a075"
+  },
+  "form-motion": {
+    "static": "d2f0ff8e971bba200b4a8a5c7e1cdbe44cd97ab476e0661812e815118f3ee37d",
+    "enabled": "e21ffaae8fd9bdf10de512f88f8c4e0682b8d30dee34a1abf8c0430665003e8b"
+  },
+  "glasshouse": {
+    "static": "f4ba2cd34311c5cb6560faaf1fcf501b19992365eef878cc1d4926c0f3ab8bbc",
+    "enabled": "d7d4addee3a95eebc51ec6ef5c08a4a17226308f531c4bd2cd5c1a642bbdf23c"
+  },
+  "harbor-lighthouse": {
+    "static": "04cae33eb0e6ae78f2a6db6e10da5431cd3f5824bd0e57a8df53d47944e705f4",
+    "enabled": "2b864b5dc27f0860d8f8c469aa00d9ba388f6045ed5e50a96634f3ad89c83542"
+  },
+  "harbor-wind": {
+    "static": "95d5e42a068063aeb695a7a8646f3a99d0bc04ec03852c5ba9f5669c168bad01",
+    "enabled": "ebe43bf9506d04f055f14543fafcb6a20de0b4e86ff2cc22003412e47b0b6d52"
+  },
+  "kite-festival": {
+    "static": "69112ddc6a917d3d3ddad16c0b92b552073cdd31728f723b11f7501be09afe42",
+    "enabled": "d633dd4559484b61afe35d2371e2a3e6b1222e746cb6af634b83c1f75a9ae6a7"
+  },
+  "koi": {
+    "static": "ec701a0bf80688c6e65cf476fd41e7f1ce5347be69561d4bd3f4cd0e1f867766",
+    "enabled": "bc49e2c02f08273f195fa9d4590b31e221620203ec430d1768ca723a7cff9116"
+  },
+  "market-toucan": {
+    "static": "1df15966c9ee7070b4cca956daa692547938b5c110a9d30cbbe2101b327203f9",
+    "enabled": "f115ee980b3bddf48b45cccb73e43ca25192eeeddcd81482dd8b7b30b93f5d22"
+  },
+  "marsh-heron": {
+    "static": "06b21e00ef9c56b17ecc7119a93cc10d322cff57f95d1798e20e22cbeb2d64c7",
+    "enabled": "3275fb49214618d3268ed30123da05b4aa183492268569ee59d8cb957703439e"
+  },
+  "materials": {
+    "static": "4be487cc6b8760c565d52c0c4336b031ef04d690eccc4a799ebdc500ad48057c",
+    "enabled": "52ea155e7eff237c4e95a2fe5318096c0a6495160e85804db6e98da613edd3d7"
+  },
+  "medallion": {
+    "static": "d3184986d3632b4d3d275718ed5f3a5d91876e6edcd5d0069f98b585b607d6ae",
+    "enabled": "d3184986d3632b4d3d275718ed5f3a5d91876e6edcd5d0069f98b585b607d6ae"
+  },
+  "moon-moth": {
+    "static": "5251b272c57f9c734ef8fbbff03172486217bc92efd2e13b0c7d6f576214c314",
+    "enabled": "aa3dbd67a68576019f7c6c744d9542ff13fcc848aa6ef0298bbc32717714cd07"
+  },
+  "moon-port": {
+    "static": "c2f53ce3a53dca2e6fff499463752140cbdfef7ac34dcb8113de0f3627aa48e6",
+    "enabled": "5ee5c1239706a0f6168dea27d809b15b84c02a525f93e162c456507d8301326c"
+  },
+  "moss-gate": {
+    "static": "b3da6c17107d70e74747492762b2e7dfc99e5766597cbbf5158a6364d24587e9",
+    "enabled": "31d2d14f99328a79ae1f8173317885e7ef72271ea04e82346c63a8027c57c9c2"
+  },
+  "night-line": {
+    "static": "afbcddb73da5fe85081d031a27e4f48dff54b9fb4fbdcecc76e8c5978e40fba2",
+    "enabled": "7ccc0ff6500f7aee8ed6d72edebf41f0bff910d4b93a00a4000c2d22d4dd2c4c"
+  },
+  "night-service": {
+    "static": "84528d01a64fc51633d984adafbd46267b895baebcbac6aed2fb6b1d2506971c",
+    "enabled": "d1582520894d1f6f26f2c674e49e390d01b1b1a8de9f5d771e68883172d6afb7"
+  },
+  "orbit-relay": {
+    "static": "cb514baa8930b3d6116b2a6c16567b3d31029ce9cdd5d9aee3ec8cdfe2902f54",
+    "enabled": "04e34025e5b924f9c6239f4101eb9f1f61b65df43ec3bc8eb2d024c4c452e1af"
+  },
+  "paper-fox": {
+    "static": "05829d6ae641d27f1dc5c8115aef4b5382333e903f79059071fec968ffb2e526",
+    "enabled": "d550a4123a96bd28e62340547a76732e81bb99e14f6db66abf61e2a69ff68f4a"
+  },
+  "paper-poppies": {
+    "static": "e23e118e534de29a2be6b5b39c28d46de6bec89a5e7a75c4e16e4c7a02d099e9",
+    "enabled": "ecef1d5a0cd1b8bb89258297aec48e7330e95b5f0d84165824c01e2527d7c921"
+  },
+  "paper-whale": {
+    "static": "395d1bb6c5bf696d29e8b95963c39898b0e528e861c912d0569e9e8d9291290b",
+    "enabled": "c70c13ae0d8c2dfeacf2f5a28b0dcc065e85b9fe9359f1ff0f05fa8eb6315777"
+  },
+  "persimmon-season": {
+    "static": "64d1613f5427a43e56b3f20fdb58a46798e1f991cec32e60f889722cb22fb711",
+    "enabled": "140d69413b8b807466e6335ce939d0e39cac6427af57a3dbc538100cea4ae443"
+  },
+  "pocket-farm": {
+    "static": "73422ece655d786d56b17659b99b0a5689b0279bab8261601dc0ef9960773923",
+    "enabled": "34a6f2578a218bb90620eaab54264da86accd1e678bd92c8905f6617ebbaa73d"
+  },
+  "pool-club": {
+    "static": "fb0b1173a3334165a19d2ae004be60d8b2226b27c4effd48494c6f39ad319891",
+    "enabled": "49e26a9b3aafac3abca43003728ce1b58d60fcd78a282025ac35ca2aa71b749b"
+  },
+  "prism": {
+    "static": "0715a0355a662b619cde7cb428c7d813e8075fbe48862b8851ebc4ffa88a16a0",
+    "enabled": "16529961f11c5ff4a108356589431904fcef9974aa3006e02aa51de03fdecd39"
+  },
+  "signal-index": {
+    "static": "af4dc75d793cecd27e8207528ec5c03480500ead14d349f8765a8fa7a1cbfc4b",
+    "enabled": "82c70a187bb7edb4f2d1b3cb219ce0fda565adcdd3cf2ff5963a5b087db535a7"
+  },
+  "snow-at-shrine": {
+    "static": "d238bceb28f62ed0d10d5a70cf48cf3cab1ee79b824cfa116c0a205c17ba2a6b",
+    "enabled": "f7bde8d345f2b635e67911ab7a6c71aafdb8160d79ece444ba100c6c63041326"
+  },
+  "solar-field": {
+    "static": "4f3879fe93985c93e8cf9efce0a64a38344233bf8b2e41c72cdbb1d6cdbc423c",
+    "enabled": "471744c8aa0cea9a11257c6425c726d8b55f49d2e1925c3d7f075d784a2d2d74"
+  },
+  "spectral": {
+    "static": "c45ec088dbbc057a97d742a96db51cf2da981a4f40e67a6306f2e7df1b33886b",
+    "enabled": "6e37a5939bc3824f5081115f238c8a6998aa02d88a6ad705ed4394b298f9b68d"
+  },
+  "sunbeat-radio": {
+    "static": "178469de06d7b08f6ccf82f70424031853288e79d126aebe502a347466b34b3d",
+    "enabled": "03865d30119910b82c8dd01cdc25a38a69f7c8993225915256caf963a614ea9e"
+  },
+  "sunset-speedway": {
+    "static": "23882e35628881cfb8759d257cda8a0b52f56215b00df85b317f73d7c2d93a38",
+    "enabled": "cc439580a4197762dff893516b05af6e51ccb4aa8e67f242836e52bfede27774"
+  },
+  "tropic-press": {
+    "static": "d843adbfd1dfdd626fc294fa81ee4953d9f0228841d2b77ce822b66fb76b0b24",
+    "enabled": "83a8bf58ce3648a208709e5f5688284d7dff68d209cf3f66d8534145de974530"
+  },
+  "type-room": {
+    "static": "261f689f777ff7681ed0b625ae0556193beb91abddba7102457b71ccf07d2ea3",
+    "enabled": "8a4638a1082eff63a96607535f4d1b87addbf7364304d0a0ad8dd70daa98d581"
+  }
+}

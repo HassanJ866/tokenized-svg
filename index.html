@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tokenized SVG</title>
+    <meta name="description" content="Pack standard SVG into fewer language-model tokens and export standalone SVG.">
+    <meta name="theme-color" content="#fff9ee">
+    <script>
+      document.documentElement.classList.add('theme-ready', 'nav-ready');
+      try {
+        if (localStorage.getItem('tokenized-svg-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#1c1820';
+        }
+      } catch {}
+    </script>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tokenized SVG">
+    <meta property="og:description" content="Pack SVG for language-model context and render it back as SVG.">
+    <meta property="og:url" content="https://hassanj866.github.io/tokenized-svg/">
+    <meta property="og:image" content="https://hassanj866.github.io/tokenized-svg/art/social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tokenized SVG alongside a tropical print with a golden sun and pink flower.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hassanj866.github.io/tokenized-svg/">
+    <link rel="icon" type="image/svg+xml" href="./landing/mark.svg">
+    <link rel="stylesheet" href="./landing/site.css">
+    <style>
+      .hero-spark { animation: sparkle-in 540ms cubic-bezier(.2, .75, .3, 1) both; }
+      @keyframes sparkle-in { from { opacity: 0; scale: .7; rotate: -10deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+      @media (prefers-reduced-motion: reduce) { .hero-spark { animation: none; } }
+    </style>
+    <script type="module" src="./landing/theme.js"></script>
+    <script type="module" src="./landing/home.js"></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3 9c3.1-4.1 6.1-4.1 9 0 2.9 4.1 5.9 4.1 9 0M3 15c3.1-4.1 6.1-4.1 9 0 2.9 4.1 5.9 4.1 9 0"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c1.2 6.1 3.9 8.8 10 10-6.1 1.2-8.8 3.9-10 10-1.2-6.1-3.9-8.8-10-10 6.1-1.2 8.8-3.9 10-10Z"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.35A9 9 0 1 1 10.65 3.1 7 7 0 0 0 20.9 13.35Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.5 1.3a13.4 13.4 0 0 0-6.6 0C5.7 3 4.7 3.3 4.7 3.3a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6a2.8 2.8 0 0 0-.8 2.2V21"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-layout">
+        <a class="site-brand" href="./" aria-label="Tokenized SVG home">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span>
+          <span>Tokenized SVG</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="#examples">Examples</a>
+          <a href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/reference.md">Docs</a>
+          <a class="action action-yellow nav-mobile-action" href="./playground/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Playground</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-button theme-toggle" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
+          <a class="action action-yellow nav-desktop-action" href="./playground/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Playground</a>
+          <button type="button" class="icon-button menu-button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+            <svg class="icon menu-open" aria-hidden="true"><use href="#i-menu"/></svg>
+            <svg class="icon menu-close" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Pack SVG <span>for LLMs</span></h1>
+          <p class="hero-description">Convert SVG markup to a compact .tokensvg file. Pack, preview, and export SVG in your browser.</p>
+          <div class="hero-actions">
+            <a class="action action-yellow" href="./playground/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Open playground</a>
+            <a class="action action-paper" href="https://github.com/HassanJ866/tokenized-svg"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a>
+          </div>
+        </div>
+
+        <figure class="hero-art" role="img" aria-label="A tropical pop-art print with a golden sunset, checkerboard, eye, striped arcs, and a pink flower.">
+          <div class="print-frame">
+            <div class="print-grid">
+              <div class="tile sunset">
+                <div class="sun-horizon"></div>
+                <div class="sun-orb"></div>
+                <div class="hill hill-back"></div>
+                <div class="hill hill-front"></div>
+                <span class="art-spark sky-spark-a"></span>
+                <span class="art-spark sky-spark-b"></span>
+              </div>
+              <div class="tile checker">
+                <div class="checker-orb"></div>
+                <span class="art-spark checker-spark"></span>
+              </div>
+              <div class="tile record">
+                <div class="record-arch"></div>
+                <div class="record-dot"></div>
+              </div>
+              <div class="tile eye">
+                <div class="eye-shape"><div class="eye-iris"></div></div>
+                <span class="art-spark eye-spark"></span>
+              </div>
+              <div class="tile bloom">
+                <div class="flower">
+                  <i style="--petal:0"></i><i style="--petal:1"></i><i style="--petal:2"></i><i style="--petal:3"></i><i style="--petal:4"></i><i style="--petal:5"></i>
+                  <span class="flower-center"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="print-sticker" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></div>
+          <span class="art-spark hero-spark hero-spark-top" aria-hidden="true"></span>
+          <span class="art-spark hero-spark hero-spark-bottom" aria-hidden="true"></span>
+        </figure>
+      </section>
+
+      <div class="proof">
+        <div class="shell">
+          <a class="proof-item" href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/benchmark.md">
+            <!-- gallery-metrics:start -->
+            <span class="proof-number">64.2%</span>
+            <span><strong>Fewer o200k_base tokens</strong><small>Compared with minified SVG across 35 scenes</small></span>
+            <!-- gallery-metrics:end -->
+          </a>
+        </div>
+      </div>
+
+      <section class="gallery-section" id="examples" aria-labelledby="examples-title">
+        <div class="section shell">
+          <div class="section-heading">
+            <h2 id="examples-title">Examples</h2>
+            <a class="text-link" href="./playground/#example-heading">Browse in the playground</a>
+          </div>
+          <p class="gallery-method">Each example compares its saved packet with equivalent minified SVG using <code data-gallery-tokenizer>o200k_base</code>.</p>
+          <div class="gallery-tools">
+            <div class="gallery-filters" data-gallery-filters role="group" aria-label="Example styles"></div>
+            <p class="gallery-count" data-gallery-status role="status"></p>
+          </div>
+          <div id="landing-example-list" class="gallery" data-gallery-items></div>
+          <noscript><p><a href="https://github.com/HassanJ866/tokenized-svg/tree/main/examples">Browse the packed examples on GitHub</a>.</p></noscript>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-layout">
+          <div>
+            <a class="site-brand" href="./"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span><span>Tokenized SVG</span></a>
+            <a class="icon-button social-link" href="https://github.com/HassanJ866/tokenized-svg" aria-label="Tokenized SVG on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+          </div>
+          <nav aria-label="Use Tokenized SVG"><h2>Explore</h2><a href="./playground/">Playground</a><a href="https://github.com/HassanJ866/tokenized-svg#install">Install</a><a href="#examples">Examples</a></nav>
+          <nav aria-label="Tokenized SVG documentation"><h2>Docs</h2><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/reference.md">API and CLI</a><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/motion.md">Motion guide</a><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/docs/benchmark.md">Benchmarks</a></nav>
+          <nav aria-label="Project links"><h2>Project</h2><a href="https://github.com/HassanJ866/tokenized-svg/issues">Issues</a><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/LICENSE">MIT license</a><a href="https://github.com/HassanJ866/tokenized-svg/blob/main/SECURITY.md">Security</a></nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

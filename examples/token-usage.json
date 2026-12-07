@@ -1,0 +1,194 @@
+{
+  "tokenizer": "o200k_base",
+  "counts": {
+    "tropic-press": {
+      "nativeTokens": 2054,
+      "packedTokens": 704,
+      "packedSavingsPercent": 65.7
+    },
+    "citrus-parade": {
+      "nativeTokens": 1314,
+      "packedTokens": 501,
+      "packedSavingsPercent": 61.9
+    },
+    "sunbeat-radio": {
+      "nativeTokens": 1268,
+      "packedTokens": 450,
+      "packedSavingsPercent": 64.5
+    },
+    "market-toucan": {
+      "nativeTokens": 1286,
+      "packedTokens": 533,
+      "packedSavingsPercent": 58.6
+    },
+    "pool-club": {
+      "nativeTokens": 1199,
+      "packedTokens": 448,
+      "packedSavingsPercent": 62.6
+    },
+    "orbit-relay": {
+      "nativeTokens": 883,
+      "packedTokens": 413,
+      "packedSavingsPercent": 53.2
+    },
+    "night-service": {
+      "nativeTokens": 2581,
+      "packedTokens": 847,
+      "packedSavingsPercent": 67.2
+    },
+    "marsh-heron": {
+      "nativeTokens": 2452,
+      "packedTokens": 1007,
+      "packedSavingsPercent": 58.9
+    },
+    "glasshouse": {
+      "nativeTokens": 2296,
+      "packedTokens": 903,
+      "packedSavingsPercent": 60.7
+    },
+    "paper-fox": {
+      "nativeTokens": 2227,
+      "packedTokens": 932,
+      "packedSavingsPercent": 58.1
+    },
+    "spectral": {
+      "nativeTokens": 1885,
+      "packedTokens": 324,
+      "packedSavingsPercent": 82.8
+    },
+    "arc": {
+      "nativeTokens": 6920,
+      "packedTokens": 672,
+      "packedSavingsPercent": 90.3
+    },
+    "deep-signal": {
+      "nativeTokens": 2895,
+      "packedTokens": 909,
+      "packedSavingsPercent": 68.6
+    },
+    "prism": {
+      "nativeTokens": 4461,
+      "packedTokens": 828,
+      "packedSavingsPercent": 81.4
+    },
+    "materials": {
+      "nativeTokens": 3854,
+      "packedTokens": 342,
+      "packedSavingsPercent": 91.1
+    },
+    "night-line": {
+      "nativeTokens": 722,
+      "packedTokens": 326,
+      "packedSavingsPercent": 54.8
+    },
+    "form-motion": {
+      "nativeTokens": 652,
+      "packedTokens": 315,
+      "packedSavingsPercent": 51.7
+    },
+    "type-room": {
+      "nativeTokens": 792,
+      "packedTokens": 387,
+      "packedSavingsPercent": 51.1
+    },
+    "signal-index": {
+      "nativeTokens": 818,
+      "packedTokens": 346,
+      "packedSavingsPercent": 57.7
+    },
+    "pocket-farm": {
+      "nativeTokens": 1701,
+      "packedTokens": 571,
+      "packedSavingsPercent": 66.4
+    },
+    "moon-port": {
+      "nativeTokens": 1385,
+      "packedTokens": 496,
+      "packedSavingsPercent": 64.2
+    },
+    "moss-gate": {
+      "nativeTokens": 1255,
+      "packedTokens": 467,
+      "packedSavingsPercent": 62.8
+    },
+    "sunset-speedway": {
+      "nativeTokens": 1119,
+      "packedTokens": 415,
+      "packedSavingsPercent": 62.9
+    },
+    "persimmon-season": {
+      "nativeTokens": 1267,
+      "packedTokens": 565,
+      "packedSavingsPercent": 55.4
+    },
+    "harbor-wind": {
+      "nativeTokens": 1278,
+      "packedTokens": 575,
+      "packedSavingsPercent": 55
+    },
+    "snow-at-shrine": {
+      "nativeTokens": 1444,
+      "packedTokens": 605,
+      "packedSavingsPercent": 58.1
+    },
+    "moon-moth": {
+      "nativeTokens": 1329,
+      "packedTokens": 555,
+      "packedSavingsPercent": 58.2
+    },
+    "corner-bookshop": {
+      "nativeTokens": 1850,
+      "packedTokens": 741,
+      "packedSavingsPercent": 59.9
+    },
+    "harbor-lighthouse": {
+      "nativeTokens": 1219,
+      "packedTokens": 505,
+      "packedSavingsPercent": 58.6
+    },
+    "solar-field": {
+      "nativeTokens": 2136,
+      "packedTokens": 737,
+      "packedSavingsPercent": 65.5
+    },
+    "arcade-cutaway": {
+      "nativeTokens": 2122,
+      "packedTokens": 694,
+      "packedSavingsPercent": 67.3
+    },
+    "paper-whale": {
+      "nativeTokens": 1259,
+      "packedTokens": 534,
+      "packedSavingsPercent": 57.6
+    },
+    "autumn-tram": {
+      "nativeTokens": 1446,
+      "packedTokens": 528,
+      "packedSavingsPercent": 63.5
+    },
+    "kite-festival": {
+      "nativeTokens": 1441,
+      "packedTokens": 557,
+      "packedSavingsPercent": 61.3
+    },
+    "paper-poppies": {
+      "nativeTokens": 1401,
+      "packedTokens": 556,
+      "packedSavingsPercent": 60.3
+    }
+  },
+  "summary": {
+    "o200k_base": {
+      "sceneCount": 35,
+      "nativeTokens": 64211,
+      "directTokens": 22960,
+      "directSavingsPercent": 64.2
+    },
+    "cl100k_base": {
+      "sceneCount": 35,
+      "nativeTokens": 63033,
+      "directTokens": 22925,
+      "directSavingsPercent": 63.6
+    }
+  }
+}

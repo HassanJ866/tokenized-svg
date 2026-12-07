@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="928" aria-labelledby="title description" role="img" viewBox="0 0 1040 928">
+  <title id="title">How SVG becomes words</title>
+  <desc id="description">
+    A gold circle normalizes to 78 bytes of SVG XML. DEFLATE compresses it to 37 bytes, and an 8-byte header records the encoding, original size, and checksum. The encoder reads the packet 15 bits at a time and uses each number as an index into a fixed list of 32,768 words. For this packet, 010000000000000 is 8192, which selects Operand. The next 15 bits select ACM. All 25 words follow the TOKENSVG1 marker. Each word with its preceding space costs one model token in o200k_base and cl100k_base. The decoder reverses the lookup, removes the stop bit and its zero padding, decompresses the data, and verifies the size and checksum. The normalized SVG renders the same gold circle.
+  </desc>
+  <defs>
+    <marker id="arrow" markerHeight="12" markerUnits="userSpaceOnUse" markerWidth="12" orient="auto" refX="11" refY="6" viewBox="0 0 12 12">
+      <path fill="#151116" d="M0 0 12 6 0 12Z"/>
+    </marker>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#c5a6fa"/>
+    </pattern>
+    <clipPath id="source-frame">
+      <rect width="438" height="208" x="48" y="143" rx="20"/>
+    </clipPath>
+    <clipPath id="packet-frame">
+      <rect width="450" height="208" x="542" y="143" rx="20"/>
+    </clipPath>
+    <clipPath id="lookup-frame">
+      <rect width="944" height="213" x="48" y="390" rx="20"/>
+    </clipPath>
+  </defs>
+  <rect width="1004" height="900" x="18" y="18" fill="#151116" rx="29"/>
+  <rect width="1004" height="900" x="12" y="12" fill="#fff9ee" stroke="#151116" stroke-width="3" rx="29"/>
+  <g id="heading" fill="#151116" font-family="Nunito, system-ui, sans-serif">
+    <text x="48" y="78" font-size="46" font-weight="850">How SVG becomes words</text>
+    <text x="50" y="111" font-size="20" font-weight="600">Follow one gold circle from SVG markup to a reversible word packet.</text>
+    <rect width="158" height="76" x="831" y="39" fill="url(#dots)" rx="15"/>
+    <path fill="#ff4081" stroke="#151116" stroke-linejoin="round" stroke-width="2.5" d="M939 45l8 17 18 7-18 7-8 17-7-17-18-7 18-7Z"/>
+  </g>
+  <g id="steps" fill="none" stroke="#151116" stroke-linecap="round" stroke-width="3.2" marker-end="url(#arrow)">
+    <path d="M495 240H532"/>
+    <path d="M766 360v21"/>
+    <path d="M520 612v18"/>
+  </g>
+  <g id="source" font-family="Nunito, system-ui, sans-serif">
+    <rect width="438" height="208" x="54" y="149" fill="#151116" rx="20"/>
+    <rect width="438" height="208" x="48" y="143" fill="#221a27" rx="20"/>
+    <rect width="438" height="47" x="48" y="143" fill="#ffd600" clip-path="url(#source-frame)"/>
+    <rect width="438" height="208" x="48" y="143" fill="none" stroke="#151116" stroke-width="3" rx="20"/>
+    <text x="70" y="175" fill="#151116" font-size="23" font-weight="850">SVG source</text>
+    <g fill="#f7eef8" font-family="Consolas, Menlo, monospace" font-size="17">
+      <text x="71" y="217">&lt;svg viewBox=&quot;0 0 64 64&quot;&gt;</text>
+      <text x="89" y="242">&lt;circle cx=&quot;32&quot; cy=&quot;32&quot; r=&quot;20&quot;</text>
+      <text x="110" y="267">fill=&quot;<tspan fill="#ffd600">#ffd600</tspan>&quot;/&gt;</text>
+      <text x="71" y="292">&lt;/svg&gt;</text>
+    </g>
+    <rect width="59" height="59" x="401" y="267" fill="#fff9ee" stroke="#151116" stroke-width="2" rx="13"/>
+    <circle cx="430.5" cy="296.5" r="18" fill="#ffd600"/>
+  </g>
+  <g id="compression" fill="#151116" font-family="Nunito, system-ui, sans-serif">
+    <rect width="450" height="208" x="548" y="149" fill="#151116" rx="20"/>
+    <rect width="450" height="208" x="542" y="143" fill="#fff" rx="20"/>
+    <rect width="450" height="47" x="542" y="143" fill="#00e5ff" clip-path="url(#packet-frame)"/>
+    <rect width="450" height="208" x="542" y="143" fill="none" stroke="#151116" stroke-width="3" rx="20"/>
+    <text x="565" y="175" font-size="23" font-weight="850">Build a 45-byte packet</text>
+    <text x="566" y="215" font-size="16" font-weight="600">Trim formatting to get 78 bytes of XML.</text>
+    <text x="566" y="237" font-size="16" font-weight="600">Replace common SVG phrases with short codes.</text>
+    <rect width="401" height="32" x="566" y="252" fill="#c5a6fa" stroke="#151116" stroke-width="2.5" rx="8"/>
+    <path fill="#ff91b5" d="M574 253h63v30h-63a7 7 0 0 1-7-7v-16a7 7 0 0 1 7-7Z"/>
+    <path stroke="#151116" stroke-width="2.5" d="M637 253v30"/>
+    <g font-size="17" font-weight="850" text-anchor="middle">
+      <text x="602" y="274">8 B</text>
+      <text x="802" y="274">37 B</text>
+    </g>
+    <text x="566" y="306" font-size="14" font-weight="800">Header</text>
+    <text x="652" y="306" font-size="14" font-weight="800">SVG compressed with DEFLATE</text>
+    <text x="566" y="330" font-size="13">The header records the encoding, original size, and checksum.</text>
+  </g>
+  <g id="lookup" fill="#151116" font-family="Nunito, system-ui, sans-serif">
+    <rect width="944" height="213" x="54" y="396" fill="#151116" rx="20"/>
+    <rect width="944" height="213" x="48" y="390" fill="#fff" rx="20"/>
+    <rect width="944" height="47" x="48" y="390" fill="#c5a6fa" clip-path="url(#lookup-frame)"/>
+    <rect width="944" height="213" x="48" y="390" fill="none" stroke="#151116" stroke-width="3" rx="20"/>
+    <text x="70" y="422" font-size="23" font-weight="850">Turn 15 bits into one word</text>
+    <text x="967" y="421" font-size="17" font-weight="750" text-anchor="end">2¹⁵ = 32,768 possible values</text>
+    <text x="74" y="460" font-size="16" font-weight="600">Read the packet 15 bits at a time. Each number points to a word in a fixed list.</text>
+    <g font-size="15" font-weight="800">
+      <text x="74" y="485">15 bits</text>
+      <text x="461" y="485">Table index</text>
+      <text x="766" y="485">Word at that index</text>
+    </g>
+    <path fill="none" stroke="#ded5df" stroke-width="1.5" d="M71 494H966M71 544H966"/>
+    <g font-family="Consolas, Menlo, monospace" font-size="22" font-weight="700">
+      <text x="73" y="526">010000000000000</text>
+      <text x="461" y="526">8192</text>
+      <text x="73" y="577">000000000010011</text>
+      <text x="461" y="577">19</text>
+    </g>
+    <g fill="none" stroke="#151116" stroke-linecap="round" stroke-width="2.3" marker-end="url(#arrow)">
+      <path d="M336 517h76"/>
+      <path d="M615 517h100"/>
+      <path d="M336 569h76"/>
+      <path d="M615 569h100"/>
+    </g>
+    <rect width="190" height="35" x="749" y="501" fill="#ffd600" stroke="#151116" stroke-width="2" rx="11"/>
+    <rect width="190" height="35" x="749" y="553" fill="#1de9b6" stroke="#151116" stroke-width="2" rx="11"/>
+    <g font-family="Consolas, Menlo, monospace" font-size="22" font-weight="700">
+      <text x="766" y="526">Operand</text>
+      <text x="766" y="578">ACM</text>
+    </g>
+  </g>
+  <g id="words" fill="#fff9ee" font-family="Nunito, system-ui, sans-serif">
+    <rect width="944" height="153" x="54" y="645" fill="#151116" rx="20"/>
+    <rect width="944" height="153" x="48" y="639" fill="#281f30" stroke="#151116" stroke-width="3" rx="20"/>
+    <text x="72" y="669" font-size="18" font-weight="850">The packed text</text>
+    <text x="967" y="669" font-size="15" font-weight="750" text-anchor="end">29 tokens in o200k_base · 28 in cl100k_base</text>
+    <g id="packet-data" font-family="Consolas, Menlo, monospace" font-size="18" font-weight="700">
+      <text x="71" y="699"><tspan fill="#9df3ec">TOKENSVG1</tspan> <tspan fill="#ffd600">Operand</tspan> <tspan fill="#1de9b6">ACM</tspan> jazz Schiff visc Mund Dal Lagos empt Gust Anatomy</text>
+      <text x="71" y="723">allotted reducer aborted produto Clare AUTH customers sneakers century</text>
+      <text x="71" y="747">Ireland Vor foes CURRENT computer</text>
+    </g>
+    <text x="72" y="774" fill="#e6d5f1" font-size="15">After the version marker, each of the 25 words uses one model token with its preceding space.</text>
+  </g>
+  <g id="reverse" fill="#151116" font-family="Nunito, system-ui, sans-serif">
+    <circle cx="69" cy="852" r="18" fill="#ff9fbf" stroke="#151116" stroke-width="2"/>
+    <path fill="none" stroke="#151116" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M76 853a7 7 0 1 1-2-6m0-5v5h5"/>
+    <text x="100" y="833" font-size="19" font-weight="850">Decode to recover the SVG</text>
+    <text x="100" y="859" font-size="16" font-weight="750">Words → 15-bit values → packet bytes → SVG</text>
+    <text x="100" y="879" font-size="15" font-weight="600">A final 1 marks the end of the data. Zeros fill any leftover space.</text>
+    <text x="100" y="899" font-size="15" font-weight="600">Strip those bits, decompress, and verify the size and checksum.</text>
+    <rect width="59" height="59" x="909" y="821" fill="#fff" stroke="#151116" stroke-width="2" rx="13"/>
+    <circle cx="938.5" cy="850.5" r="18" fill="#ffd600"/>
+  </g>
+</svg>
